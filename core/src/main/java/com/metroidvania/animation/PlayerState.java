@@ -1,5 +1,8 @@
 package com.metroidvania.animation;
 
-public class PlayerState {
-    
+public enum PlayerState {
+    IDLE,
+    WALK,
+    RUN,
+    JUMP
 }
