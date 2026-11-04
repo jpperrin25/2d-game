@@ -25,4 +25,12 @@ public abstract class Entity {
         
         return new Vector2(this.position);
     }
+
+    public float getWidth() {
+        return width;
+    }
+
+    public float getHeight() {
+        return height;
+    }
 }

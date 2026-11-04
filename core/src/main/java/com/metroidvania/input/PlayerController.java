@@ -1,5 +1,27 @@
 package com.metroidvania.input;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import com.metroidvania.characters.Player;
+
 public class PlayerController {
-    
+
+    private Player player;
+
+    public PlayerController(Player player) {
+
+        this.player = player;
+    }
+
+    public void update() {
+
+        if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
+            player.setDirection(1); // Droite
+        } else if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
+            player.setDirection(-1); // Gauche
+        } else {
+            player.setDirection(0); // Arrêt
+        }
+
+    }
 }
