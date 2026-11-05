@@ -23,5 +23,11 @@ public class PlayerController {
             player.setDirection(0); // Arrêt
         }
 
+        if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE)) {
+
+            player.jump();  // Appeler la méthode jump() du joueur
+
+        }
+
     }
 }
