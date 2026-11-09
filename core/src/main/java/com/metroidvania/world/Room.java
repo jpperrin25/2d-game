@@ -1,5 +1,5 @@
 package com.metroidvania.world;
 
-public class AbilityGate {
+public class Room {
     
 }

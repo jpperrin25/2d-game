@@ -1,15 +1,14 @@
 package com.metroidvania.characters;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Vector2;
 import com.metroidvania.animation.AnimationManager;
 import com.metroidvania.animation.PlayerState;
 import com.metroidvania.input.PlayerController;
 
 public class Player extends Entity {
-
     private static final float WIDTH = 64f;
     private static final float HEIGHT = 64f;
-
     private static final float WALK_SPEED = 150f;
     private static final float RUN_SPEED = 260f;
     private static final float JUMP_SPEED = 430f;
@@ -17,58 +16,53 @@ public class Player extends Entity {
 
     private final PlayerController controller;
     private final AnimationManager animationManager;
-
     private float groundY;
-
     private boolean grounded = true;
-    private boolean facingLeft = false;
+    private boolean facingLeft;
+    private boolean manualDirectionSet;
+    private boolean manualRunningSet;
+    private boolean manualJumpRequested;
+    private float manualDirection;
+    private boolean manualRunning;
 
     public Player(float startX, float groundY) {
+        super(new Vector2(startX, groundY), WIDTH, HEIGHT);
         this.controller = new PlayerController();
         this.animationManager = new AnimationManager();
         this.groundY = groundY;
+    }
 
-        position.set(startX, groundY);
+    @Override
+    public void update(float delta) {
+        update(delta, Float.MAX_VALUE);
     }
 
     public void update(float delta, float worldWidth) {
-        float direction = controller.getHorizontalDirection();
+        float direction = manualDirectionSet ? manualDirection : controller.getHorizontalDirection();
+        boolean running = manualRunningSet ? manualRunning : controller.isRunning();
+        velocity.x = direction * (running ? RUN_SPEED : WALK_SPEED);
 
-        float speed = controller.isRunning() ? RUN_SPEED : WALK_SPEED;
-        velocity.x = direction * speed;
+        if (direction < 0f) facingLeft = true;
+        else if (direction > 0f) facingLeft = false;
 
-        if (direction < 0f) {
-            facingLeft = true;
-        } else if (direction > 0f) {
-            facingLeft = false;
-        }
-
-        if (grounded && controller.isJumpJustPressed()) {
+        boolean jumpPressed = manualJumpRequested || controller.isJumpJustPressed();
+        manualJumpRequested = false;
+        if (grounded && jumpPressed) {
             velocity.y = JUMP_SPEED;
             grounded = false;
         }
-
-        if (!grounded) {
-            velocity.y -= GRAVITY * delta;
-        }
+        if (!grounded) velocity.y -= GRAVITY * delta;
 
         position.mulAdd(velocity, delta);
-
-        if (position.x < 0f) {
-            position.x = 0f;
-        }
-
-        if (position.x > worldWidth - WIDTH) {
-            position.x = worldWidth - WIDTH;
-        }
-
+        if (position.x < 0f) position.x = 0f;
+        if (position.x > worldWidth - WIDTH) position.x = Math.max(0f, worldWidth - WIDTH);
         if (position.y <= groundY) {
             position.y = groundY;
             velocity.y = 0f;
             grounded = true;
         }
 
-        updateAnimationState(direction);
+        updateAnimationState(direction, running);
         animationManager.update(delta);
     }
 
@@ -79,7 +73,7 @@ public class Player extends Entity {
     }
 
     public boolean hasHorizontalInput() {
-        return controller.getHorizontalDirection() != 0f;
+        return (manualDirectionSet && manualDirection != 0f) || controller.getHorizontalDirection() != 0f;
     }
 
     /** Resets the player at an incoming Tiled anchor when loading another map. */
@@ -88,6 +82,8 @@ public class Player extends Entity {
         position.set(x, y);
         velocity.set(0f, 0f);
         grounded = true;
+        manualDirectionSet = false;
+        manualJumpRequested = false;
     }
 
     /** Walks the existing player sprite out of the capsule during the opening scene. */
@@ -100,7 +96,6 @@ public class Player extends Entity {
             animationManager.update(delta);
             return true;
         }
-
         float step = Math.min(WALK_SPEED * delta, remaining);
         position.x += step;
         velocity.x = step / Math.max(delta, 0.0001f);
@@ -110,27 +105,30 @@ public class Player extends Entity {
         return position.x >= targetX;
     }
 
-    private void updateAnimationState(float direction) {
-        if (!grounded) {
-            animationManager.setState(velocity.y > 0f ? PlayerState.JUMP : PlayerState.FALL);
-        } else if (direction == 0f) {
-            animationManager.setState(PlayerState.IDLE);
-        } else if (controller.isRunning()) {
-            animationManager.setState(PlayerState.RUN);
-        } else {
-            animationManager.setState(PlayerState.WALK);
-        }
+    /** Controls retained for the entity-driven input API. */
+    public void setRunning(boolean running) {
+        manualRunning = running;
+        manualRunningSet = true;
+    }
+
+    public void setDirection(float direction) {
+        manualDirection = Math.max(-1f, Math.min(1f, direction));
+        manualDirectionSet = true;
+    }
+
+    public void jump() {
+        manualJumpRequested = true;
+    }
+
+    private void updateAnimationState(float direction, boolean running) {
+        if (!grounded) animationManager.setState(velocity.y > 0f ? PlayerState.JUMP : PlayerState.FALL);
+        else if (direction == 0f) animationManager.setState(PlayerState.IDLE);
+        else if (running) animationManager.setState(PlayerState.RUN);
+        else animationManager.setState(PlayerState.WALK);
     }
 
     public void render(SpriteBatch batch) {
-        animationManager.render(
-            batch,
-            position.x,
-            position.y,
-            WIDTH,
-            HEIGHT,
-            facingLeft
-        );
+        animationManager.render(batch, position.x, position.y, WIDTH, HEIGHT, facingLeft);
     }
 
     public void dispose() {

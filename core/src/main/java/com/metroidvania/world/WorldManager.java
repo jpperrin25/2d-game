@@ -1,5 +1,5 @@
 package com.metroidvania.world;
 
-public class Gameword {
+public class WorldManager {
     
 }
