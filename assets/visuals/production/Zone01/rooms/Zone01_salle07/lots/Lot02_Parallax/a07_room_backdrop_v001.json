@@ -1,0 +1,39 @@
+{
+  "asset_id": "A07_RoomBackdrop_v001",
+  "room_id": "A07",
+  "dimensions_px": [
+    1024,
+    512
+  ],
+  "mode": "RGBA",
+  "role": "full-room architectural backdrop",
+  "style_template": "A01 a01_room_backdrop_v002",
+  "source_imagegen": "exec-7f0cb007-f0ae-4eba-9caa-eebca42887fe.png",
+  "source_reference": "../../../../backgrounds/a01_room_backdrop_v002.png",
+  "status": "draft_review_room_background_aligned_with_platforming_v004",
+  "alignment_px": [
+    0,
+    0
+  ],
+  "cutouts": {
+    "walkable_floor_row": "transparent; render Ground tile layer here",
+    "floor_gaps_px": [],
+    "drop_chutes": "transparent openings; gameplay trigger/collision remains in TMX",
+    "drop_chutes_px": [
+      [
+        384,
+        128,
+        400,
+        256
+      ],
+      [
+        816,
+        96,
+        832,
+        240
+      ]
+    ]
+  },
+  "collision": "none; collision is separate in TMX Collision objectgroup",
+  "note": "A01-style full-room architecture in its own RGBA image layer. Floor and platform tiles, animated props, gameplay markers, and collision objects remain independent TMX layers/groups."
+}

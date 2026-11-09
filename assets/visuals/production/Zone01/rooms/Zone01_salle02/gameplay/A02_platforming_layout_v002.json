@@ -1,0 +1,180 @@
+{
+  "room_id": "A02",
+  "title": "Sas de contrôle",
+  "role": "Première salle à étages : accès bas, porte haute et échelle de service.",
+  "dimensions_tiles": [
+    40,
+    18
+  ],
+  "tile_px": [
+    16,
+    16
+  ],
+  "dimensions_px": [
+    640,
+    288
+  ],
+  "floor_segments_x_tiles": [
+    [
+      0,
+      13
+    ],
+    [
+      17,
+      27
+    ],
+    [
+      32,
+      40
+    ]
+  ],
+  "platforms_x_y_length_tiles": [
+    [
+      5,
+      5,
+      8,
+      "ledge"
+    ],
+    [
+      14,
+      8,
+      8,
+      "ledge"
+    ],
+    [
+      23,
+      5,
+      8,
+      "ledge"
+    ],
+    [
+      31,
+      8,
+      7,
+      "upper"
+    ]
+  ],
+  "exits": [
+    {
+      "side": "left",
+      "position_tile": 1,
+      "height_tiles": 5,
+      "destination": "A01",
+      "door_kind": "standard_door",
+      "requires": "none"
+    },
+    {
+      "side": "right",
+      "position_tile": 7,
+      "height_tiles": 5,
+      "destination": "A03",
+      "door_kind": "elevated_door",
+      "requires": "none"
+    }
+  ],
+  "ladders": [
+    {
+      "x_tile": 10,
+      "bottom_y_tile": 3,
+      "height_tiles": 6,
+      "system": "standard",
+      "label": "ÉCHELLE DE SERVICE"
+    },
+    {
+      "x_tile": 27,
+      "bottom_y_tile": 5,
+      "height_tiles": 6,
+      "system": "standard",
+      "label": "ÉCHELLE DE RETOUR"
+    }
+  ],
+  "drop_chutes": [
+    {
+      "x_tile": 17,
+      "top_y_tile": 6,
+      "height_tiles": 5,
+      "destination": "CHUTE VERS SOL BAS",
+      "one_way": true
+    }
+  ],
+  "local_doors": [
+    {
+      "side": "upper",
+      "x_tile": 34,
+      "y_tile": 9,
+      "destination": "GALERIE OPTIONNELLE",
+      "requires": "future_access"
+    }
+  ],
+  "markers": [
+    {
+      "type": "SW",
+      "x_tile": 5,
+      "y_tile": 2,
+      "label": "ACCÈS"
+    }
+  ],
+  "main_route_points_tiles": [
+    [
+      2,
+      3
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      13,
+      6
+    ],
+    [
+      17,
+      9
+    ],
+    [
+      21,
+      6
+    ],
+    [
+      25,
+      6
+    ],
+    [
+      28,
+      9
+    ],
+    [
+      34,
+      9
+    ],
+    [
+      38,
+      9
+    ]
+  ],
+  "optional_routes_points_tiles": [
+    [
+      [
+        17,
+        9
+      ],
+      [
+        21,
+        12
+      ],
+      [
+        25,
+        9
+      ]
+    ]
+  ],
+  "combat_zone_tiles": null,
+  "interactions": [],
+  "movement_assumption": "Current Player constants imply a theoretical jump peak near 84 logical px (about 5.25 tiles); main-route rises target 4 tiles or less and pit gaps target 7 tiles or less. This is a kinematic estimate; verify with in-game collisions and real movement before extraction. No unearned ability is required on the main route.",
+  "status": "platforming_blockout_review",
+  "visual_reference_only": "The room mood art is dimmed behind exact grid geometry; it is not a final game background."
+}

@@ -1,0 +1,219 @@
+{
+  "room_id": "A08",
+  "title": "Palier des ascenseurs",
+  "role": "Puits vertical : plateformes alternées, échelle de secours et sorties hautes/basses.",
+  "size_class": "monumental_vertical",
+  "dimensions_tiles": [
+    32,
+    56
+  ],
+  "tile_px": [
+    16,
+    16
+  ],
+  "dimensions_px": [
+    512,
+    896
+  ],
+  "floor_segments_x_tiles": [
+    [
+      0,
+      8
+    ],
+    [
+      20,
+      32
+    ]
+  ],
+  "platforms_x_y_length_tiles": [
+    [
+      5,
+      7,
+      7,
+      "ledge"
+    ],
+    [
+      12,
+      7,
+      6,
+      "lift"
+    ],
+    [
+      18,
+      13,
+      8,
+      "lift"
+    ],
+    [
+      9,
+      18,
+      8,
+      "ledge"
+    ],
+    [
+      17,
+      24,
+      8,
+      "ledge"
+    ],
+    [
+      6,
+      29,
+      8,
+      "ledge"
+    ],
+    [
+      17,
+      35,
+      8,
+      "lift"
+    ],
+    [
+      8,
+      41,
+      8,
+      "ledge"
+    ],
+    [
+      18,
+      46,
+      8,
+      "upper"
+    ]
+  ],
+  "exits": [
+    {
+      "side": "left",
+      "position_tile": 6,
+      "height_tiles": 6,
+      "destination": "A07",
+      "door_kind": "elevated_door",
+      "requires": "none"
+    },
+    {
+      "side": "top",
+      "position_tile": 23,
+      "height_tiles": 5,
+      "destination": "A09",
+      "door_kind": "upper_hatch",
+      "requires": "none"
+    },
+    {
+      "side": "bottom",
+      "position_tile": 8,
+      "height_tiles": 5,
+      "destination": "RETOUR A03",
+      "door_kind": "drop_exit",
+      "requires": "elevator_power"
+    }
+  ],
+  "ladders": [
+    {
+      "x_tile": 14,
+      "bottom_y_tile": 13,
+      "height_tiles": 28,
+      "system": "ladder_system",
+      "label": "ÉCHELLE DE SECOURS"
+    }
+  ],
+  "drop_chutes": [
+    {
+      "x_tile": 11,
+      "top_y_tile": 29,
+      "height_tiles": 22,
+      "destination": "PUITS D’ASCENSEUR",
+      "one_way": true
+    }
+  ],
+  "local_doors": [],
+  "markers": [
+    {
+      "type": "LIFT",
+      "x_tile": 19,
+      "y_tile": 8,
+      "label": "ASCENSEUR"
+    },
+    {
+      "type": "UP",
+      "x_tile": 22,
+      "y_tile": 50,
+      "label": "PORTE HAUTE A09"
+    }
+  ],
+  "main_route_points_tiles": [
+    [
+      2,
+      4
+    ],
+    [
+      8,
+      8
+    ],
+    [
+      13,
+      8
+    ],
+    [
+      18,
+      14
+    ],
+    [
+      14,
+      20
+    ],
+    [
+      18,
+      25
+    ],
+    [
+      14,
+      31
+    ],
+    [
+      18,
+      36
+    ],
+    [
+      14,
+      42
+    ],
+    [
+      20,
+      48
+    ],
+    [
+      24,
+      53
+    ]
+  ],
+  "optional_routes_points_tiles": [],
+  "combat_zone_tiles": null,
+  "interactions": [],
+  "movement_assumption": "Current Player constants imply a theoretical jump peak near 84 logical px (about 5.25 tiles); main-route rises target 4 tiles or less and pit gaps target 7 tiles or less. This is a kinematic estimate; verify with in-game collisions and real movement before extraction. No unearned ability is required on the main route.",
+  "status": "platforming_blockout_review_v004",
+  "visual_reference_only": "The room mood art is dimmed behind exact grid geometry; it is not a final game background.",
+  "layout_version": "v004",
+  "ability_contract": {
+    "starting_route_abilities": [
+      "run",
+      "single_jump",
+      "standard_ladder"
+    ],
+    "main_route_requires_morph_ball": false,
+    "main_route_requires_double_jump": false,
+    "optional_ability_gates": []
+  },
+  "movement_design_notes": {
+    "player_model": "current Player.java constants; actual collision body not defined",
+    "jump_peak_estimate_px": 84,
+    "same_height_run_jump_estimate_px": 203,
+    "same_height_walk_jump_estimate_px": 117,
+    "unsupported_floor_gap_target_tiles": 6,
+    "unguided_vertical_rise_target_tiles": 4,
+    "larger_rises_use": "ladder, elevator or intermediate platform",
+    "verification": "Design estimate only; runtime collision and jump trajectory are not implemented yet."
+  },
+  "main_route_clearance_review": "Le puits alterne paliers et plateformes d’ascenseur, avec une échelle de secours. La liaison vers A09 utilise l’ascenseur déjà alimenté depuis A07; aucun double saut n’est requis.",
+  "exit_alignment_revision": "v005",
+  "exit_alignment_rule": "Vertical exit triggers occupy the edge they name; each visual airlock is centered on its trigger. Linked side doors share a center height above the floor."
+}

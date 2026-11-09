@@ -1,0 +1,13 @@
+{
+  "room_id": "A07",
+  "asset": "reference_crop_v001.png",
+  "dimensions_px": [
+    1024,
+    512
+  ],
+  "source_concept": "../../concept/A07_visual_reference_v002.png",
+  "status": "concept_crop_reference_only",
+  "use": "dimmed Tiled assembly review aid; not extracted parallax and not final game background",
+  "source_preserved": true,
+  "crop": "center-fit to match map aspect ratio; original image remains unchanged"
+}

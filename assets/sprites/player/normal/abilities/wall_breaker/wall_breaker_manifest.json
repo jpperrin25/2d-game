@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "character_state": "normal",
+  "ability": "wall_breaker",
+  "frame_size_px": [
+    64,
+    64
+  ],
+  "status": "candidate_v1_review_required",
+  "facing": "right",
+  "pivot": "inherited from approved source frames; effect layer has no player pivot",
+  "source_frames": {
+    "crouch": "assets/sprites/player/normal/crouch/",
+    "morph": "assets/sprites/player/normal/morph/",
+    "morph_roll": "assets/sprites/player/normal/morph_roll/"
+  },
+  "derivation": "approved player frames are copied through in-memory compositing; original normal/ice armor frames are never modified. Ram plate and wall effects are new pixel layers.",
+  "animations": {
+    "charge_stance": {
+      "frame_count": 6,
+      "frames": [
+        "assets/sprites/player/normal/abilities/wall_breaker/charge_stance/wall_breaker_charge_stance_01.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/charge_stance/wall_breaker_charge_stance_02.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/charge_stance/wall_breaker_charge_stance_03.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/charge_stance/wall_breaker_charge_stance_04.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/charge_stance/wall_breaker_charge_stance_05.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/charge_stance/wall_breaker_charge_stance_06.png"
+      ],
+      "spritesheet": "assets/sprites/player/normal/abilities/wall_breaker/charge_stance/wall_breaker_charge_stance_sheet.png",
+      "preview_gif": "assets/character-pipeline/previews/player_variants/wall_breaker_v1/normal/wall_breaker_charge_stance.gif",
+      "is_separate_effect": false
+    },
+    "morph_ram": {
+      "frame_count": 6,
+      "frames": [
+        "assets/sprites/player/normal/abilities/wall_breaker/morph_ram/wall_breaker_morph_ram_01.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/morph_ram/wall_breaker_morph_ram_02.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/morph_ram/wall_breaker_morph_ram_03.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/morph_ram/wall_breaker_morph_ram_04.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/morph_ram/wall_breaker_morph_ram_05.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/morph_ram/wall_breaker_morph_ram_06.png"
+      ],
+      "spritesheet": "assets/sprites/player/normal/abilities/wall_breaker/morph_ram/wall_breaker_morph_ram_sheet.png",
+      "preview_gif": "assets/character-pipeline/previews/player_variants/wall_breaker_v1/normal/wall_breaker_morph_ram.gif",
+      "is_separate_effect": false
+    },
+    "impact": {
+      "frame_count": 6,
+      "frames": [
+        "assets/sprites/player/normal/abilities/wall_breaker/impact/wall_breaker_impact_01.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/impact/wall_breaker_impact_02.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/impact/wall_breaker_impact_03.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/impact/wall_breaker_impact_04.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/impact/wall_breaker_impact_05.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/impact/wall_breaker_impact_06.png"
+      ],
+      "spritesheet": "assets/sprites/player/normal/abilities/wall_breaker/impact/wall_breaker_impact_sheet.png",
+      "preview_gif": "assets/character-pipeline/previews/player_variants/wall_breaker_v1/normal/wall_breaker_impact.gif",
+      "is_separate_effect": false
+    },
+    "recoil_recovery": {
+      "frame_count": 6,
+      "frames": [
+        "assets/sprites/player/normal/abilities/wall_breaker/recoil_recovery/wall_breaker_recoil_recovery_01.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/recoil_recovery/wall_breaker_recoil_recovery_02.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/recoil_recovery/wall_breaker_recoil_recovery_03.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/recoil_recovery/wall_breaker_recoil_recovery_04.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/recoil_recovery/wall_breaker_recoil_recovery_05.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/recoil_recovery/wall_breaker_recoil_recovery_06.png"
+      ],
+      "spritesheet": "assets/sprites/player/normal/abilities/wall_breaker/recoil_recovery/wall_breaker_recoil_recovery_sheet.png",
+      "preview_gif": "assets/character-pipeline/previews/player_variants/wall_breaker_v1/normal/wall_breaker_recoil_recovery.gif",
+      "is_separate_effect": false
+    },
+    "wall_break_effect": {
+      "frame_count": 8,
+      "frames": [
+        "assets/sprites/player/normal/abilities/wall_breaker/wall_break_effect/wall_breaker_wall_break_effect_01.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/wall_break_effect/wall_breaker_wall_break_effect_02.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/wall_break_effect/wall_breaker_wall_break_effect_03.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/wall_break_effect/wall_breaker_wall_break_effect_04.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/wall_break_effect/wall_breaker_wall_break_effect_05.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/wall_break_effect/wall_breaker_wall_break_effect_06.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/wall_break_effect/wall_breaker_wall_break_effect_07.png",
+        "assets/sprites/player/normal/abilities/wall_breaker/wall_break_effect/wall_breaker_wall_break_effect_08.png"
+      ],
+      "spritesheet": "assets/sprites/player/normal/abilities/wall_breaker/wall_break_effect/wall_breaker_wall_break_effect_sheet.png",
+      "preview_gif": "assets/character-pipeline/previews/player_variants/wall_breaker_v1/normal/wall_breaker_wall_break_effect.gif",
+      "is_separate_effect": true
+    }
+  },
+  "gameplay": {
+    "stamina_cost_event": "valid_wall_breaker_impact",
+    "stamina_regeneration": "passive via staminaRegenPerSecond",
+    "terminal_refill": false
+  },
+  "contact_sheet": "assets/character-pipeline/previews/player_variants/wall_breaker_v1/normal/wall_breaker_normal_contact_v001.png"
+}

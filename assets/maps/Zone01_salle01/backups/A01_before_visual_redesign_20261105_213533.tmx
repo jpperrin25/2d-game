@@ -1,0 +1,197 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="32" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="12" nextobjectid="17">
+ <properties>
+  <property name="room_id" value="A01" />
+  <property name="zone" value="Zone A — Complexe d’arrivée" />
+  <property name="destination" value="A02" />
+  <property name="design_status" value="draft_review" />
+  <property name="logical_size" value="512x320" />
+  <property name="notes" value="Premier sas calme; premier combat prévu plus loin en A05." />
+ </properties>
+ <tileset firstgid="1" source="../../tilesets/production/Zone01/terrain/terrain_core_v001.tsx" />
+ <tileset firstgid="17" source="../../tilesets/production/Zone01/props/debris_2x2_v001.tsx" />
+ <tileset firstgid="21" source="../../tilesets/production/Zone01/props/terminal_wall_console_3x3_v001.tsx" />
+ <tileset firstgid="22" source="../../tilesets/production/Zone01/props/crate_standard_v001.tsx" />
+ <tileset firstgid="23" source="../../tilesets/production/Zone01/props/generator_v001.tsx" />
+ <tileset firstgid="24" source="../../tilesets/production/Zone01/props/pipe_modules_v001.tsx" />
+ <tileset firstgid="27" source="../../sprites/zone1/animations/doors/airlock_opening/airlock_opening_4f_v001.tsx" />
+ <tileset firstgid="31" source="../../sprites/zone1/animations/doors/airlock_locked/airlock_locked_v001.tsx" />
+ <tileset firstgid="32" source="../../sprites/zone1/animations/objects/terminal_4f/terminal_states_4f_v001.tsx" />
+ <tileset firstgid="36" source="../../sprites/zone1/animations/objects/steam_vent_4f/steam_4f_v001.tsx" />
+ <imagelayer id="1" name="Background — Sky" offsetx="0" offsety="0">
+  <image source="../../visuals/production/Zone01/backgrounds/a01_sky_v001.png" width="512" height="320" />
+ </imagelayer>
+ <imagelayer id="2" name="Background — Station" offsetx="0" offsety="0">
+  <image source="../../visuals/production/Zone01/backgrounds/a01_station_v001.png" width="512" height="320" />
+ </imagelayer>
+ <imagelayer id="3" name="Background — Mountains" offsetx="0" offsety="0">
+  <image source="../../visuals/production/Zone01/backgrounds/a01_mountains_v001.png" width="512" height="320" />
+ </imagelayer>
+ <imagelayer id="4" name="Background — Midground" offsetx="0" offsety="0">
+  <image source="../../visuals/production/Zone01/backgrounds/a01_midground_v001.png" width="512" height="320" />
+ </imagelayer>
+ <layer id="5" name="Ground" width="32" height="20">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+1,4,3,2,1,4,3,2,1,4,3,5,6,7,8,2,1,4,3,2,1,4,3,2,1,4,3,2,1,4,3,2,
+1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2
+</data>
+ </layer>
+ <layer id="6" name="Structures" width="32" height="20">
+  <data encoding="csv">
+9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,
+9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,
+9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,
+9,9,9,9,9,9,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,9,9,9,9,9,9,9,
+9,9,9,9,9,9,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,9,9,12,9,9,9,9,
+9,9,9,9,10,9,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,9,9,9,9,9,9,9,
+9,9,9,9,9,9,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,9,9,9,9,9,9,9,
+9,9,9,9,9,9,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,9,9,9,9,9,9,9,
+9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,
+9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,
+9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,
+9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,
+0,0,0,0,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,0,0,0,0,
+0,0,0,0,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,0,0,0,0,
+0,0,0,0,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,0,0,0,0,
+0,0,0,0,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,0,0,0,0,
+0,0,0,0,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,0,0,0,0,
+0,0,0,0,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <layer id="7" name="Details" width="32" height="20">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,13,14,0,0,0,0,0,0,0,0,0,0,0,13,14,0,0,0,0,0,0,0,0,
+0,0,0,0,0,11,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,11,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="8" name="Gameplay" draworder="topdown">
+  <object id="1" name="ArrivalDoor" class="Door" gid="27" x="0" y="288" width="64" height="96">
+   <properties>
+    <property name="state" value="opening" />
+    <property name="destination" value="A00" />
+   </properties>
+  </object>
+  <object id="2" name="ExitToA02" class="Door" gid="31" x="448" y="288" width="64" height="96">
+   <properties>
+    <property name="state" value="locked" />
+    <property name="destination" value="A02" />
+   </properties>
+  </object>
+  <object id="3" name="Terminal_A01" class="Interactive" gid="32" x="160" y="272" width="48" height="48">
+   <properties>
+    <property name="interaction" value="archive_terminal" />
+    <property name="archive_id" value="A01_LOG_01" />
+   </properties>
+  </object>
+  <object id="4" name="Crate_A01" class="Prop" gid="22" x="112" y="288" width="32" height="32">
+   <properties>
+    <property name="solid" value="true" />
+   </properties>
+  </object>
+  <object id="5" name="Generator_A01" class="Prop" gid="23" x="368" y="288" width="64" height="64">
+   <properties>
+    <property name="solid" value="true" />
+    <property name="state" value="inactive" />
+   </properties>
+  </object>
+  <object id="6" name="SteamVent_A01" class="Effect" gid="36" x="320" y="256" width="16" height="32">
+   <properties>
+    <property name="loop" value="true" />
+    <property name="fps" value="6" />
+   </properties>
+  </object>
+  <object id="7" name="PipeTJunction_A01" class="Prop" gid="26" x="304" y="160" width="32" height="32">
+   <properties>
+    <property name="solid" value="false" />
+   </properties>
+  </object>
+  <object id="8" name="PlayerSpawn_A01" class="Spawn" x="80" y="272" width="0" height="0">
+   <point />
+  </object>
+  <object id="9" name="Exit_A02_Trigger" class="RoomTransition" x="464" y="208" width="48" height="80">
+   <properties>
+    <property name="destination" value="A02" />
+    <property name="transition" value="door" />
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="9" name="Collision" draworder="index">
+  <object id="10" name="FloorSolid" class="Solid" x="0" y="288" width="512" height="32">
+   <properties>
+    <property name="collision" value="solid" />
+   </properties>
+  </object>
+  <object id="11" name="WindowGlass" class="Solid" x="128" y="48" width="256" height="96">
+   <properties>
+    <property name="collision" value="solid" />
+   </properties>
+  </object>
+  <object id="12" name="Platform_A" class="Platform" x="144" y="256" width="32" height="16">
+   <properties>
+    <property name="collision" value="solid" />
+   </properties>
+  </object>
+  <object id="13" name="Platform_B" class="Platform" x="240" y="240" width="32" height="16">
+   <properties>
+    <property name="collision" value="solid" />
+   </properties>
+  </object>
+  <object id="14" name="Platform_C" class="Platform" x="352" y="256" width="32" height="16">
+   <properties>
+    <property name="collision" value="solid" />
+   </properties>
+  </object>
+  <object id="15" name="Crate_A01" class="SolidProp" x="112" y="256" width="32" height="32">
+   <properties>
+    <property name="collision" value="solid" />
+   </properties>
+  </object>
+  <object id="16" name="Generator_A01" class="SolidProp" x="368" y="224" width="64" height="64">
+   <properties>
+    <property name="collision" value="solid" />
+   </properties>
+  </object>
+ </objectgroup>
+ <imagelayer id="10" name="Foreground — Cables" offsetx="0" offsety="0">
+  <image source="../../visuals/production/Zone01/foreground/a01_cables_v001.png" width="512" height="320" />
+ </imagelayer>
+ <objectgroup id="11" name="DesignNotes" visible="0" draworder="index" />
+</map>

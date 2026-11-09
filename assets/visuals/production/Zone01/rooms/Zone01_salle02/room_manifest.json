@@ -1,0 +1,66 @@
+{
+  "room_id": "A02",
+  "folder": "Zone01_salle02",
+  "title": "Sas de contrôle",
+  "role": "Sas d’accès et décontamination",
+  "connections": "A01 ↔ A03",
+  "visual_pitch": "sas à deux portes, consoles d’accès, vitre d’observation, capteurs, bandes de sécurité",
+  "visual_status": "visual_concept_for_review",
+  "concept_source": "concept/A02_concept_source_v001.png",
+  "concept_preview": "concept/A02_visual_reference_v001.png",
+  "concept_source_size_px": [
+    2172,
+    724
+  ],
+  "concept_preview_size_px": [
+    768,
+    320
+  ],
+  "target_map_size_px": [
+    384,
+    224
+  ],
+  "tile_size_px": [
+    16,
+    16
+  ],
+  "concept_preview_note": "Composition reference only; resampled to match A01 canvas and not approved as production art.",
+  "art_direction": "ORPHEUS Zone 1: blue/blue-gray steel, amber safety lights, cyan powered lights; organic details increase toward A10.",
+  "lots": [
+    {
+      "name": "Lot 1 — Terrain et architecture",
+      "directory": "lots/Lot01_Terrain",
+      "status": "planned_for_extraction"
+    },
+    {
+      "name": "Lot 2 — Profondeur et parallaxe",
+      "directory": "lots/Lot02_Parallax",
+      "status": "planned_for_extraction"
+    },
+    {
+      "name": "Lot 3 — Objets et machines",
+      "directory": "lots/Lot03_Objects_Machines",
+      "status": "planned_for_extraction"
+    },
+    {
+      "name": "Lot 4 — Avant-plan et immersion",
+      "directory": "lots/Lot04_Foreground_Immersion",
+      "status": "planned_for_extraction"
+    }
+  ],
+  "character_enemy_art": "not produced",
+  "sha256_source": "95d380ba14f11f2557ff87300f5561f8df2f9ca0ea97458a7082744dbb8c6307",
+  "sha256_preview": "a6bef8ae98fcba115018d9cd2e78bf37c41bbc02a8a9b26375c7d04a5e717286",
+  "next_step": "Review concept composition, then extract assets into the four prepared lot folders.",
+  "dimensions_tiles": [
+    24,
+    14
+  ],
+  "status": "production_in_progress",
+  "platforming_layout": "gameplay/A02_platforming_layout_v003.png",
+  "platforming_layout_json": "gameplay/A02_platforming_layout_v003.json",
+  "lots_status": "shared_assets_staged_room_specific_extraction_pending",
+  "visual_concept_v002": "concept/A02_visual_reference_v002.png",
+  "size_class": "tiny",
+  "asset_kit_manifest": "../../ZONE01_SHARED_ASSET_KIT_v001.json"
+}

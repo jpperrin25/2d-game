@@ -1,0 +1,22 @@
+{
+  "asset_id": "A06_BackgroundFar_v001",
+  "room_id": "A06",
+  "dimensions_px": [
+    576,
+    576
+  ],
+  "mode": "RGB opaque",
+  "role": "far parallax background",
+  "source_imagegen": "exec-d1da5b31-4ec4-4451-95f9-2ed22ed9ee17.png",
+  "style_reference": "../../concept/A06_visual_reference_v002.png",
+  "status": "draft_review_exact_room_dimensions",
+  "crop_alignment": [
+    0.5,
+    0.5
+  ],
+  "layers_remaining": [
+    "midground silhouette",
+    "near foreground trim"
+  ],
+  "note": "Opaque backdrop with no foreground collision; source concept remains unchanged."
+}

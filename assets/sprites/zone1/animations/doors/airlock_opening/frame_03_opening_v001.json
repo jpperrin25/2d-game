@@ -1,0 +1,25 @@
+{
+  "id": "airlock_opening_f03_v001",
+  "source": [
+    "Lot 3 interactive objects/machines",
+    "Zone A/A01 blueprint",
+    "airlock frame references"
+  ],
+  "size_px": [
+    64,
+    96
+  ],
+  "frame_grid_tiles": [
+    4,
+    6
+  ],
+  "format": "RGBA PNG individual LibGDX animation frame",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "sha256": "7b0615f63a5d9b74303c6eddd1884c7c8a6f8936f04fa3fcb61f1336421cb245",
+  "status": "draft_review",
+  "map_attached": false,
+  "notes": "Frame 03: door leaves separated, narrow central opening. Centered on a shared 64×96 canvas."
+}

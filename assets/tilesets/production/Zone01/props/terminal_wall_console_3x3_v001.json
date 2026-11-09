@@ -1,0 +1,35 @@
+{
+  "id": "terminal_wall_console_3x3_v001",
+  "status": "draft_review",
+  "reference_boards": [
+    "assets/visuals/references/lot_03_interactive_objects_machines.png",
+    "assets/visuals/references/zone_a_a01_blueprint.png"
+  ],
+  "generated_source": "/home/cobras/.codex/generated_images/01a1ab22-54f7-7ff2-8bca-00278a462b86/exec-a2c5de3e-42f2-4db5-b15e-07543e294a49.png",
+  "source_px": [
+    1536,
+    1024
+  ],
+  "crop_xyxy": [
+    384,
+    128,
+    1152,
+    896
+  ],
+  "frame_px": [
+    48,
+    48
+  ],
+  "tile_grid": [
+    3,
+    3
+  ],
+  "normalization": "crop 768x768 then nearest-neighbor to 48x48; alpha preserved",
+  "format": "RGBA PNG + image-collection TSX",
+  "alpha_extrema": [
+    0,
+    254
+  ],
+  "sha256": "e80d38a6761e29dd994b4a5ef7a898826157cd52f3f3680348485f0313147a72",
+  "map_attached": false
+}

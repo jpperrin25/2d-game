@@ -1,0 +1,16 @@
+{
+  "asset_id": "a10_room_backdrop_open_cavemouth_v002",
+  "room_id": "A10",
+  "dimensions_px": [
+    768,
+    448
+  ],
+  "mode": "RGBA",
+  "role": "Tiled architecture layer: industrial observation room opening into a natural Zone B cave arch; transparent lower field keeps platforms and pits visible",
+  "source_file": "source/a10_open_cavemouth_backdrop_v002_source.png",
+  "source_reference": "concept/A10_visual_reference_v001.png",
+  "collision": "none",
+  "status": "draft_review",
+  "preserves_gameplay_geometry": true,
+  "notes": "Replaces only the architectural backdrop image layer in a versioned A10 TMX. No floor/platform/door sprites are baked into the layer."
+}

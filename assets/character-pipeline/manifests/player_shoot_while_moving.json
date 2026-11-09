@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "status": "validated",
+  "character_id": "player",
+  "kind": "player",
+  "animation": "shoot_while_moving",
+  "source": {
+    "type": "regions",
+    "provenance": "Verified frame crops from the supplied complete player reference sheet. Original source is preserved unchanged.",
+    "records": [
+      {
+        "path": "assets/sprites/player/Metroid-Style Pixel Art Spritesheet.png",
+        "sha256": "61cd8c1686bd2eb7e3319f9c5456f58f3fee7e0cf3df946750743d22dd35fe47",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887,
+        "mode": "RGBA",
+        "alpha_channel": true,
+        "opaque_bounds_xyxy": [
+          0,
+          0,
+          1774,
+          887
+        ],
+        "regions_xyxy": [
+          [
+            1124,
+            360,
+            1185,
+            421
+          ],
+          [
+            1214,
+            360,
+            1278,
+            420
+          ],
+          [
+            1310,
+            360,
+            1376,
+            422
+          ],
+          [
+            1403,
+            360,
+            1482,
+            421
+          ],
+          [
+            1513,
+            360,
+            1589,
+            422
+          ],
+          [
+            1619,
+            360,
+            1676,
+            422
+          ]
+        ],
+        "normalization": {
+          "alpha_threshold": 160,
+          "fit_within_px": [
+            60,
+            60
+          ],
+          "anchor": "bottom_center",
+          "anchor_px": [
+            32,
+            61
+          ],
+          "resampling": "nearest",
+          "alpha_output": "binary",
+          "remove_detached_alpha": true
+        }
+      }
+    ]
+  },
+  "frame_offsets_px": null,
+  "checks": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "alpha": "present",
+    "frame_size_px": [
+      64,
+      64
+    ],
+    "frame_count": 6,
+    "grid_alignment": "explicit verified source regions",
+    "source_unchanged": true
+  },
+  "outputs": {
+    "processed_frames": [
+      "assets/sprites/player/normal/shoot_while_moving/player_shoot_while_moving_01.png",
+      "assets/sprites/player/normal/shoot_while_moving/player_shoot_while_moving_02.png",
+      "assets/sprites/player/normal/shoot_while_moving/player_shoot_while_moving_03.png",
+      "assets/sprites/player/normal/shoot_while_moving/player_shoot_while_moving_04.png",
+      "assets/sprites/player/normal/shoot_while_moving/player_shoot_while_moving_05.png",
+      "assets/sprites/player/normal/shoot_while_moving/player_shoot_while_moving_06.png"
+    ],
+    "spritesheet": "assets/character-pipeline/spritesheets/player/player_shoot_while_moving.png",
+    "contact_sheet": "assets/character-pipeline/contact-sheets/player/player_shoot_while_moving_contact.png",
+    "gif_preview": "/home/cobras/pré-msc jean-philippe perrin/2D Game/previews/characters/player/shoot_while_moving.gif",
+    "validation_report": "assets/character-pipeline/reports/player_shoot_while_moving_validation.md"
+  },
+  "backup_created": null
+}

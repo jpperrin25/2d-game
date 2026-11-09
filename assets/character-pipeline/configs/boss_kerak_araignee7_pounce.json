@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "character_id": "kerak_araignee7",
+  "kind": "canonical_boss",
+  "animation": "pounce",
+  "frame_size_px": [
+    256,
+    256
+  ],
+  "expected_frames": 4,
+  "filename_prefix": "kerak_araignee7_pounce_",
+  "require_sequential_names": true,
+  "source": {
+    "type": "regions",
+    "file": "assets/character-pipeline/sources/bosses/kerak_araignee7/kerak_araignee7_full_sheet_concept_v1.png",
+    "regions": [
+      [
+        0,
+        711,
+        237,
+        948
+      ],
+      [
+        237,
+        711,
+        474,
+        948
+      ],
+      [
+        474,
+        711,
+        711,
+        948
+      ],
+      [
+        711,
+        711,
+        948,
+        948
+      ]
+    ],
+    "provenance": "Original canonical boss concept generated with ImageGen; SHA-256 61c05f2717ecb515dd513c6510f99559f0bd4afad93451b357d6fb7f343126cc; explicit 4x7 grid, row 4/7: bond puis retombée."
+  },
+  "normalization": {
+    "mode": "fit_content",
+    "alpha_threshold": 100,
+    "fit_within_px": [
+      224,
+      224
+    ],
+    "anchor": "center",
+    "resampling": "nearest",
+    "alpha_output": "preserve",
+    "remove_detached_alpha": false
+  },
+  "outputs": {
+    "processed_frames": "assets/sprites",
+    "spritesheets": "assets/character-pipeline/spritesheets/bosses",
+    "contact_sheets": "assets/character-pipeline/contact-sheets/bosses",
+    "manifests": "assets/character-pipeline/manifests/bosses",
+    "reports": "assets/character-pipeline/reports/bosses",
+    "backups": "assets/character-pipeline/backups/bosses",
+    "preview_parent": "../previews/characters/bosses",
+    "processed_character_subdir": "bosses/kerak_araignee7"
+  },
+  "contact_columns": 4,
+  "preview_scale": 1,
+  "gif_scale": 1,
+  "frame_duration_ms": 120
+}

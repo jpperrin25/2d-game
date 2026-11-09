@@ -1,0 +1,70 @@
+{
+  "created_utc": "20261105T150814Z",
+  "files": [
+    {
+      "original": "assets/sprites/player/fall/player_fall_01.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/fall/20261105T150814Z/assets/sprites/player/fall/player_fall_01.png",
+      "sha256": "7125ff3e255ae18397a85d7839cad16e23cd699a23ee5c1d5f04c961df7bcd3d"
+    },
+    {
+      "original": "assets/sprites/player/fall/player_fall_02.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/fall/20261105T150814Z/assets/sprites/player/fall/player_fall_02.png",
+      "sha256": "995c6fef83253873352f1ef7ec587d2450d0d24c2e34d599defe5ce22bac063b"
+    },
+    {
+      "original": "assets/sprites/player/fall/player_fall_03.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/fall/20261105T150814Z/assets/sprites/player/fall/player_fall_03.png",
+      "sha256": "162c11efaaecdd84a1e4cf0378422e76e6996e5305646b88f742df23b7c12dcd"
+    },
+    {
+      "original": "assets/sprites/player/fall/player_fall_04.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/fall/20261105T150814Z/assets/sprites/player/fall/player_fall_04.png",
+      "sha256": "e36fedc1850b66345e63fbe56b8a3a27a80fda27aeb3ca0ac65681e97df584e5"
+    },
+    {
+      "original": "assets/sprites/player/fall/player_fall_05.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/fall/20261105T150814Z/assets/sprites/player/fall/player_fall_05.png",
+      "sha256": "30024c9e27f6a5685e805abab198a5985e97a889db884ac0a49c8a9391169299"
+    },
+    {
+      "original": "assets/sprites/player/fall/player_fall_06.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/fall/20261105T150814Z/assets/sprites/player/fall/player_fall_06.png",
+      "sha256": "57dde768151b90909127d338ee85c8560ef0642c8df860c04abec6bc4b57f566"
+    },
+    {
+      "original": "assets/sprites/player/fall/player_fall_07.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/fall/20261105T150814Z/assets/sprites/player/fall/player_fall_07.png",
+      "sha256": "d675b8a179dad1672021ab3c313402c178ecf1669fc03ad2ce5bde852164f85f"
+    },
+    {
+      "original": "assets/sprites/player/fall/player_fall_08.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/fall/20261105T150814Z/assets/sprites/player/fall/player_fall_08.png",
+      "sha256": "6badaccd87a9c889891028a879243aef427c8377f9cbb6c4b6c377bf22d41009"
+    },
+    {
+      "original": "assets/character-pipeline/spritesheets/player/player_fall.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/fall/20261105T150814Z/assets/character-pipeline/spritesheets/player/player_fall.png",
+      "sha256": "bd6c1b9706cc257cfddd4e13976ce99fc3fa85f1631dd093f140eb65c0ebae59"
+    },
+    {
+      "original": "assets/character-pipeline/contact-sheets/player/player_fall_contact.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/fall/20261105T150814Z/assets/character-pipeline/contact-sheets/player/player_fall_contact.png",
+      "sha256": "11ea354910796e48f9460f87cd60226529f259a5e66f206f097dc3876cb5f0bd"
+    },
+    {
+      "original": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/previews/characters/player/fall.gif",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/fall/20261105T150814Z/external/fall.gif",
+      "sha256": "72e7e39ddc5f3b898b04a96f199e1f3200be9a34ec634ab8c0811499ab41800d"
+    },
+    {
+      "original": "assets/character-pipeline/manifests/player_fall.json",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/fall/20261105T150814Z/assets/character-pipeline/manifests/player_fall.json",
+      "sha256": "989fe41cfab650895d5e1e53234c3d350817616589b7e9702c788e775c9f0d96"
+    },
+    {
+      "original": "assets/character-pipeline/reports/player_fall_validation.md",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/fall/20261105T150814Z/assets/character-pipeline/reports/player_fall_validation.md",
+      "sha256": "52485e32a89a22c1fcfb3101a0d0ffc8cc3d1a8a1d6d64393190322e0843c464"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "pipe_straight_32x16_v001",
+  "source": [
+    "Lot 4 foreground/immersion",
+    "pipe elbow palette/style reference"
+  ],
+  "size_px": [
+    32,
+    16
+  ],
+  "tile_size_px": [
+    16,
+    16
+  ],
+  "format": "RGBA PNG + Tiled image-collection TSX + JSON",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "sha256": "1a004aa5db20be6808864f4e58d572bfaa02cdf756f7fdc0c18f5b8622690e97",
+  "status": "draft_review",
+  "map_attached": false,
+  "notes": "Single horizontal straight pipe segment, 2 tiles wide × 1 tile high."
+}

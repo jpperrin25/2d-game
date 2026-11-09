@@ -1,0 +1,303 @@
+{
+  "room_id": "A03",
+  "title": "Nœud des opérations",
+  "role": "Hub vertical sûr : porte haute vers les archives et boucle ascenseur.",
+  "size_class": "monumental",
+  "dimensions_tiles": [
+    80,
+    32
+  ],
+  "tile_px": [
+    16,
+    16
+  ],
+  "dimensions_px": [
+    1280,
+    512
+  ],
+  "floor_segments_x_tiles": [
+    [
+      0,
+      80
+    ]
+  ],
+  "platforms_x_y_length_tiles": [
+    [
+      5,
+      7,
+      16,
+      "ledge"
+    ],
+    [
+      24,
+      8,
+      16,
+      "ledge"
+    ],
+    [
+      47,
+      7,
+      13,
+      "ledge"
+    ],
+    [
+      65,
+      8,
+      11,
+      "ledge"
+    ],
+    [
+      16,
+      13,
+      11,
+      "upper"
+    ],
+    [
+      31,
+      13,
+      12,
+      "upper"
+    ],
+    [
+      45,
+      17,
+      12,
+      "upper"
+    ],
+    [
+      59,
+      13,
+      11,
+      "upper"
+    ],
+    [
+      8,
+      23,
+      9,
+      "secret"
+    ],
+    [
+      31,
+      23,
+      11,
+      "lift"
+    ],
+    [
+      56,
+      23,
+      11,
+      "lift"
+    ],
+    [
+      7,
+      25,
+      5,
+      "door_landing"
+    ],
+    [
+      55,
+      25,
+      5,
+      "door_landing"
+    ]
+  ],
+  "exits": [
+    {
+      "side": "left",
+      "position_tile": 5,
+      "height_tiles": 4,
+      "destination": "A02",
+      "door_kind": "elevated_door",
+      "requires": "none"
+    },
+    {
+      "side": "right",
+      "position_tile": 1,
+      "height_tiles": 6,
+      "destination": "A05",
+      "door_kind": "standard_door",
+      "requires": "none"
+    },
+    {
+      "side": "top",
+      "position_tile": 9,
+      "height_tiles": 5,
+      "destination": "A04",
+      "door_kind": "upper_hatch",
+      "requires": "none"
+    },
+    {
+      "side": "top",
+      "position_tile": 57,
+      "height_tiles": 5,
+      "destination": "RETOUR A08",
+      "door_kind": "upper_hatch",
+      "requires": "elevator_power"
+    }
+  ],
+  "ladders": [
+    {
+      "x_tile": 20,
+      "bottom_y_tile": 4,
+      "height_tiles": 9,
+      "system": "standard",
+      "label": "ÉCHELLE VERS MEZZANINE"
+    },
+    {
+      "x_tile": 36,
+      "bottom_y_tile": 4,
+      "height_tiles": 9,
+      "system": "standard",
+      "label": "ÉCHELLE DU HUB"
+    },
+    {
+      "x_tile": 53,
+      "bottom_y_tile": 4,
+      "height_tiles": 9,
+      "system": "standard",
+      "label": "ÉCHELLE VERS ASCENSEUR"
+    }
+  ],
+  "drop_chutes": [
+    {
+      "x_tile": 39,
+      "top_y_tile": 13,
+      "height_tiles": 9,
+      "destination": "TRÉMIE DE SERVICE",
+      "one_way": true
+    }
+  ],
+  "local_doors": [],
+  "markers": [
+    {
+      "type": "SAVE",
+      "x_tile": 12,
+      "y_tile": 3,
+      "label": "SAUVEGARDE"
+    },
+    {
+      "type": "MAP",
+      "x_tile": 41,
+      "y_tile": 3,
+      "label": "CARTE"
+    }
+  ],
+  "main_route_points_tiles": [
+    [
+      3,
+      4
+    ],
+    [
+      11,
+      4
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      28,
+      11
+    ],
+    [
+      36,
+      16
+    ],
+    [
+      44,
+      16
+    ],
+    [
+      53,
+      11
+    ],
+    [
+      63,
+      11
+    ],
+    [
+      69,
+      4
+    ],
+    [
+      77,
+      4
+    ]
+  ],
+  "optional_routes_points_tiles": [
+    [
+      [
+        36,
+        16
+      ],
+      [
+        35,
+        21
+      ],
+      [
+        32,
+        27
+      ],
+      [
+        13,
+        27
+      ]
+    ],
+    [
+      [
+        53,
+        11
+      ],
+      [
+        57,
+        16
+      ],
+      [
+        61,
+        21
+      ],
+      [
+        60,
+        28
+      ]
+    ]
+  ],
+  "combat_zone_tiles": null,
+  "interactions": [],
+  "movement_assumption": "Current Player constants imply a theoretical jump peak near 84 logical px (about 5.25 tiles); main-route rises target 4 tiles or less and pit gaps target 7 tiles or less. This is a kinematic estimate; verify with in-game collisions and real movement before extraction. No unearned ability is required on the main route.",
+  "status": "platforming_blockout_review_v006_door_support",
+  "visual_reference_only": "The room mood art is dimmed behind exact grid geometry; it is not a final game background.",
+  "layout_version": "v004",
+  "ability_contract": {
+    "starting_route_abilities": [
+      "run",
+      "single_jump",
+      "standard_ladder"
+    ],
+    "main_route_requires_morph_ball": false,
+    "main_route_requires_double_jump": false,
+    "optional_ability_gates": [
+      {
+        "id": "OptionalLowerHubLift_A03",
+        "requires": "elevator_power",
+        "purpose": "optional lower maintenance lift"
+      }
+    ]
+  },
+  "movement_design_notes": {
+    "player_model": "current Player.java constants; actual collision body not defined",
+    "jump_peak_estimate_px": 84,
+    "same_height_run_jump_estimate_px": 203,
+    "same_height_walk_jump_estimate_px": 117,
+    "unsupported_floor_gap_target_tiles": 6,
+    "unguided_vertical_rise_target_tiles": 4,
+    "larger_rises_use": "ladder, elevator or intermediate platform",
+    "verification": "Design estimate only; runtime collision and jump trajectory are not implemented yet."
+  },
+  "main_route_clearance_review": "Hub au sol continu; les changements de niveau passent par trois échelles et les plateformes intermédiaires. Le niveau inférieur facultatif s’ouvre avec elevator_power.",
+  "exit_alignment_revision": "v005",
+  "exit_alignment_rule": "Vertical exit triggers occupy the edge they name; each visual airlock is centered on its trigger. Linked side doors share a center height above the floor.",
+  "platform_edge_trim_revision": "v005",
+  "door_support_revision": "v006",
+  "door_support_rule": "Every visible door must rest on a full-width Solid floor or Platform collision surface; upper hatches use an exact-width landing platform."
+}

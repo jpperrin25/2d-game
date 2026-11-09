@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "status": "validated",
+  "character_id": "player",
+  "kind": "player",
+  "animation": "jump",
+  "source": {
+    "type": "regions",
+    "provenance": "Palette-aligned replacement extracted from the user-supplied complete player reference board; manually verified character-only regions, original board preserved.",
+    "records": [
+      {
+        "path": "assets/sprites/player/Metroid-Style Pixel Art Spritesheet.png",
+        "sha256": "61cd8c1686bd2eb7e3319f9c5456f58f3fee7e0cf3df946750743d22dd35fe47",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887,
+        "mode": "RGBA",
+        "alpha_channel": true,
+        "opaque_bounds_xyxy": [
+          0,
+          0,
+          1774,
+          887
+        ],
+        "regions_xyxy": [
+          [
+            357,
+            254,
+            391,
+            314
+          ],
+          [
+            434,
+            243,
+            468,
+            298
+          ],
+          [
+            493,
+            220,
+            545,
+            282
+          ],
+          [
+            573,
+            215,
+            624,
+            281
+          ],
+          [
+            650,
+            225,
+            700,
+            285
+          ],
+          [
+            735,
+            249,
+            772,
+            313
+          ],
+          [
+            807,
+            268,
+            842,
+            316
+          ]
+        ],
+        "normalization": {
+          "mode": "fit_content",
+          "alpha_threshold": 160,
+          "fit_within_px": [
+            50,
+            58
+          ],
+          "anchor": "bottom_center",
+          "anchor_px": [
+            32,
+            61
+          ],
+          "resampling": "nearest",
+          "alpha_output": "binary",
+          "remove_detached_alpha": true,
+          "remove_edge_background_rgb_ranges": [
+            [
+              35,
+              125
+            ],
+            [
+              15,
+              85
+            ],
+            [
+              10,
+              70
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "frame_offsets_px": null,
+  "checks": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "alpha": "present",
+    "frame_size_px": [
+      64,
+      64
+    ],
+    "frame_count": 7,
+    "grid_alignment": "explicit verified source regions",
+    "source_unchanged": true
+  },
+  "outputs": {
+    "processed_frames": [
+      "assets/sprites/player/normal/jump/player_jump_01.png",
+      "assets/sprites/player/normal/jump/player_jump_02.png",
+      "assets/sprites/player/normal/jump/player_jump_03.png",
+      "assets/sprites/player/normal/jump/player_jump_04.png",
+      "assets/sprites/player/normal/jump/player_jump_05.png",
+      "assets/sprites/player/normal/jump/player_jump_06.png",
+      "assets/sprites/player/normal/jump/player_jump_07.png"
+    ],
+    "spritesheet": "assets/character-pipeline/spritesheets/player/player_jump.png",
+    "contact_sheet": "assets/character-pipeline/contact-sheets/player/player_jump_contact.png",
+    "gif_preview": "/home/cobras/pré-msc jean-philippe perrin/2D Game/previews/characters/player/jump.gif",
+    "validation_report": "assets/character-pipeline/reports/player_jump_validation.md"
+  },
+  "backup_created": "/home/cobras/pré-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/jump/20261105T161304Z"
+}

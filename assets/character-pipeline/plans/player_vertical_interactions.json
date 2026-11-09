@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "character_id": "player",
+  "purpose": "Vertical traversal and reusable scenery interaction",
+  "ladder_climb": {
+    "status": "source_art_pending",
+    "frame_size_px": [
+      64,
+      64
+    ],
+    "frame_count": 8,
+    "loop": true,
+    "states": [
+      {
+        "id": "normal",
+        "source_dir": "assets/character-pipeline/sources/player_vertical_interactions/normal/ladder_climb/",
+        "output_dir": "assets/sprites/player/normal/ladder_climb/"
+      },
+      {
+        "id": "ice_armor",
+        "source_dir": "assets/character-pipeline/sources/player_vertical_interactions/ice_armor/ladder_climb/",
+        "output_dir": "assets/sprites/player/ice_armor/ladder_climb/"
+      }
+    ],
+    "art_constraints": [
+      "Keep the current player silhouette, 64x64 canvas, baseline, and frame scale.",
+      "Alternate hands and knees in a readable, loopable vertical climbing cycle.",
+      "Keep the ladder as a separate 16x16 environment tile; do not bake it into player frames.",
+      "Ice armor is a separate palette state and must not replace normal frames."
+    ],
+    "verified_sheet_required_before_extraction": true
+  },
+  "terminal_interaction": {
+    "status": "reused_existing_animation",
+    "frame_count": 6,
+    "normal_sheet": "assets/sprites/player/normal/interact/player_terminal_interact_6f_v001.png",
+    "ice_armor_sheet": "assets/sprites/player/ice_armor/interact/ice_armor_terminal_interact_6f_v001.png",
+    "normal_manifest": "assets/sprites/player/normal/interact/player_terminal_interact_6f_v001.json",
+    "ice_armor_manifest": "assets/sprites/player/ice_armor/interact/ice_armor_terminal_interact_6f_v001.json",
+    "reuse_for": [
+      "elevator_unlock",
+      "portal_unlock",
+      "missile_system_unlock",
+      "charged_plasma_shot_unlock"
+    ],
+    "requires_key": true,
+    "note": "Each terminal instance has its own key and unlock event. This shared player animation is not a refill action."
+  },
+  "environment_ladder_tileset": "assets/tilesets/production/Zone01/traversal/ladder_core_v001.tsx"
+}

@@ -1,0 +1,66 @@
+{
+  "room_id": "A06",
+  "folder": "Zone01_salle06",
+  "title": "Maintenance",
+  "role": "Couloir de maintenance et liaison technique",
+  "connections": "A05 ↔ A06 ↔ A07; conduit de retour à prévoir",
+  "visual_pitch": "vannes, pompes, trappes, passerelles, conduits étroits visibles comme futur raccourci",
+  "visual_status": "visual_concept_for_review",
+  "concept_source": "concept/A06_concept_source_v001.png",
+  "concept_preview": "concept/A06_visual_reference_v001.png",
+  "concept_source_size_px": [
+    1942,
+    809
+  ],
+  "concept_preview_size_px": [
+    768,
+    320
+  ],
+  "target_map_size_px": [
+    576,
+    576
+  ],
+  "tile_size_px": [
+    16,
+    16
+  ],
+  "concept_preview_note": "Composition reference only; resampled to match A01 canvas and not approved as production art.",
+  "art_direction": "ORPHEUS Zone 1: blue/blue-gray steel, amber safety lights, cyan powered lights; organic details increase toward A10.",
+  "lots": [
+    {
+      "name": "Lot 1 — Terrain et architecture",
+      "directory": "lots/Lot01_Terrain",
+      "status": "planned_for_extraction"
+    },
+    {
+      "name": "Lot 2 — Profondeur et parallaxe",
+      "directory": "lots/Lot02_Parallax",
+      "status": "planned_for_extraction"
+    },
+    {
+      "name": "Lot 3 — Objets et machines",
+      "directory": "lots/Lot03_Objects_Machines",
+      "status": "planned_for_extraction"
+    },
+    {
+      "name": "Lot 4 — Avant-plan et immersion",
+      "directory": "lots/Lot04_Foreground_Immersion",
+      "status": "planned_for_extraction"
+    }
+  ],
+  "character_enemy_art": "not produced",
+  "sha256_source": "d68e569ec67ac1a35fadad804f8e8bc9aab22fc1a34affabd33c3859a8ce8d9c",
+  "sha256_preview": "de01b2710c81e5e271fcc6b10b14633a6f6da791f427c6c168368896ebc64b71",
+  "next_step": "Review concept composition, then extract assets into the four prepared lot folders.",
+  "dimensions_tiles": [
+    36,
+    36
+  ],
+  "status": "production_in_progress",
+  "platforming_layout": "gameplay/A06_platforming_layout_v003.png",
+  "platforming_layout_json": "gameplay/A06_platforming_layout_v003.json",
+  "lots_status": "shared_assets_staged_room_specific_extraction_pending",
+  "visual_concept_v002": "concept/A06_visual_reference_v002.png",
+  "size_class": "tall_medium",
+  "asset_kit_manifest": "../../ZONE01_SHARED_ASSET_KIT_v001.json"
+}

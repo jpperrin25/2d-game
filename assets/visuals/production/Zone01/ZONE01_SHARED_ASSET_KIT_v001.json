@@ -1,0 +1,213 @@
+{
+  "name": "Zone01 shared extracted kit",
+  "version": "v001",
+  "status": "draft_assets_present_in_maps_for_review",
+  "grid_px": [
+    16,
+    16
+  ],
+  "asset_groups": {
+    "Lot01_Terrain": [
+      {
+        "path": "assets/tilesets/production/Zone01/terrain/terrain_core_v001.png",
+        "dimensions_px": [
+          64,
+          64
+        ],
+        "mode": "RGBA",
+        "status": "present_review"
+      },
+      {
+        "path": "assets/tilesets/production/Zone01/terrain/floor_panel_2x2_v001.png",
+        "dimensions_px": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "status": "present_review"
+      },
+      {
+        "path": "assets/tilesets/production/Zone01/terrain/floor_safety_panel_2x2_v001.png",
+        "dimensions_px": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "status": "present_review"
+      },
+      {
+        "path": "assets/tilesets/production/Zone01/terrain/grate_surface_16_v001.png",
+        "dimensions_px": [
+          16,
+          16
+        ],
+        "mode": "RGB",
+        "status": "present_review"
+      },
+      {
+        "path": "assets/tilesets/production/Zone01/terrain/platform_lip_32x16_v001.png",
+        "dimensions_px": [
+          32,
+          16
+        ],
+        "mode": "RGBA",
+        "status": "present_review"
+      },
+      {
+        "path": "assets/tilesets/production/Zone01/traversal/ladder_core_v001.png",
+        "dimensions_px": [
+          48,
+          16
+        ],
+        "mode": "RGBA",
+        "status": "present_review"
+      }
+    ],
+    "Lot02_Parallax": [],
+    "Lot03_Objects_Machines": [
+      {
+        "path": "assets/tilesets/production/Zone01/props/crate_standard_v001.png",
+        "dimensions_px": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "status": "present_review"
+      },
+      {
+        "path": "assets/tilesets/production/Zone01/props/generator_v001.png",
+        "dimensions_px": [
+          64,
+          64
+        ],
+        "mode": "RGBA",
+        "status": "present_review"
+      },
+      {
+        "path": "assets/tilesets/production/Zone01/props/terminal_wall_console_3x3_v001.png",
+        "dimensions_px": [
+          48,
+          48
+        ],
+        "mode": "RGBA",
+        "status": "present_review"
+      },
+      {
+        "path": "assets/tilesets/production/Zone01/props/pipe_straight_32x16_v001.png",
+        "dimensions_px": [
+          32,
+          16
+        ],
+        "mode": "RGBA",
+        "status": "present_review"
+      },
+      {
+        "path": "assets/tilesets/production/Zone01/props/pipe_elbow_module_v001.png",
+        "dimensions_px": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "status": "present_review"
+      },
+      {
+        "path": "assets/tilesets/production/Zone01/props/pipe_t_junction_32_v001.png",
+        "dimensions_px": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "status": "present_review"
+      },
+      {
+        "path": "assets/sprites/zone1/animations/elevators/elevator_platform_8x2_v001.png",
+        "dimensions_px": [
+          128,
+          32
+        ],
+        "mode": "RGBA",
+        "status": "present_review"
+      },
+      {
+        "path": "assets/sprites/zone1/animations/doors/airlock_opening_4f_v001.png",
+        "status": "present_review",
+        "dimensions_px": [
+          256,
+          96
+        ],
+        "mode": "RGBA"
+      },
+      {
+        "path": "assets/sprites/zone1/animations/objects/terminal_4f/terminal_states_4f_v001.png",
+        "dimensions_px": [
+          192,
+          48
+        ],
+        "mode": "RGBA",
+        "status": "present_review"
+      },
+      {
+        "path": "assets/sprites/zone1/animations/objects/steam_vent_4f/steam_4f_v001.png",
+        "dimensions_px": [
+          64,
+          32
+        ],
+        "mode": "RGBA",
+        "status": "present_review"
+      }
+    ],
+    "Lot04_Foreground_Immersion": [
+      {
+        "path": "assets/tilesets/production/Zone01/terrain/wall_brace_16_v001.png",
+        "dimensions_px": [
+          16,
+          16
+        ],
+        "mode": "RGB",
+        "status": "present_review"
+      },
+      {
+        "path": "assets/tilesets/production/Zone01/terrain/wall_panel_single_16_v001.png",
+        "dimensions_px": [
+          16,
+          16
+        ],
+        "mode": "RGB",
+        "status": "present_review"
+      },
+      {
+        "path": "assets/tilesets/production/Zone01/terrain/wall_vent_16_v001.png",
+        "dimensions_px": [
+          16,
+          16
+        ],
+        "mode": "RGB",
+        "status": "present_review"
+      },
+      {
+        "path": "assets/tilesets/production/Zone01/props/debris_scrap_16_v001.png",
+        "dimensions_px": [
+          16,
+          16
+        ],
+        "mode": "RGBA",
+        "status": "present_review"
+      },
+      {
+        "path": "assets/tilesets/production/Zone01/props/cable_scrap_16_v001.png",
+        "dimensions_px": [
+          16,
+          16
+        ],
+        "mode": "RGBA",
+        "status": "present_review"
+      }
+    ]
+  },
+  "rules": [
+    "All source visual concepts remain unchanged.",
+    "Lot 2 backgrounds/parallax and room-specific foreground still need extraction from approved visual boards.",
+    "The elevator platform is a generated draft, not final-approved art.",
+    "Collision is separate from the visual sprites."
+  ]
+}

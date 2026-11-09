@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "status": "validated",
+  "character_id": "player",
+  "kind": "player",
+  "animation": "morph",
+  "source": {
+    "type": "regions",
+    "provenance": "Four transformation poses extracted from the supplied MORPH BALL panel. The final flare pose is excluded; this animation reverses to return from ball to standing.",
+    "records": [
+      {
+        "path": "assets/sprites/player/Metroid-Style Pixel Art Spritesheet.png",
+        "sha256": "61cd8c1686bd2eb7e3319f9c5456f58f3fee7e0cf3df946750743d22dd35fe47",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887,
+        "mode": "RGBA",
+        "alpha_channel": true,
+        "opaque_bounds_xyxy": [
+          0,
+          0,
+          1774,
+          887
+        ],
+        "regions_xyxy": [
+          [
+            773,
+            565,
+            806,
+            615
+          ],
+          [
+            832,
+            573,
+            869,
+            613
+          ],
+          [
+            896,
+            580,
+            929,
+            613
+          ],
+          [
+            955,
+            582,
+            986,
+            613
+          ]
+        ],
+        "normalization": {
+          "mode": "fixed_scale",
+          "alpha_threshold": 160,
+          "scale_factor": 1.16,
+          "anchor": "bottom_center",
+          "anchor_px": [
+            32,
+            61
+          ],
+          "resampling": "nearest",
+          "alpha_output": "binary",
+          "remove_detached_alpha": true
+        }
+      }
+    ]
+  },
+  "frame_offsets_px": null,
+  "checks": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "alpha": "present",
+    "frame_size_px": [
+      64,
+      64
+    ],
+    "frame_count": 4,
+    "grid_alignment": "explicit verified source regions",
+    "source_unchanged": true
+  },
+  "outputs": {
+    "processed_frames": [
+      "assets/sprites/player/normal/morph/player_morph_01.png",
+      "assets/sprites/player/normal/morph/player_morph_02.png",
+      "assets/sprites/player/normal/morph/player_morph_03.png",
+      "assets/sprites/player/normal/morph/player_morph_04.png"
+    ],
+    "spritesheet": "assets/character-pipeline/spritesheets/player/player_morph.png",
+    "contact_sheet": "assets/character-pipeline/contact-sheets/player/player_morph_contact.png",
+    "gif_preview": "/home/cobras/pré-msc jean-philippe perrin/2D Game/previews/characters/player/morph.gif",
+    "validation_report": "assets/character-pipeline/reports/player_morph_validation.md"
+  },
+  "backup_created": null
+}

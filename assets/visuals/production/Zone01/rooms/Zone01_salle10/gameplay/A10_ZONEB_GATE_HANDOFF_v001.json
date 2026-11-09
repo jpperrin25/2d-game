@@ -1,0 +1,36 @@
+{
+  "revision": "v001",
+  "status": "A10_side_ready_zoneB_counterpart_pending",
+  "map": "assets/maps/Zone01_salle10/A10.tmx",
+  "tile_size_px": 16,
+  "a10_dimensions_tiles": [
+    48,
+    28
+  ],
+  "forward": {
+    "trigger_object": "Exit_2_right",
+    "side": "right/east",
+    "destination": "ZONE B",
+    "visual": "large open industrial-to-organic cave arch",
+    "trigger": "overlap on approach",
+    "transition": "black handoff with loading progress bar",
+    "arrival_anchor_in_zone_b": "ZoneB_FromA10_CaveEntrance",
+    "mechanical_door_leaf": false
+  },
+  "return": {
+    "source": "ZONE B",
+    "visual": "side-view cave exit cut into the left/west wall; broken rock edge echoes the A10 cave arch",
+    "trigger": "walk back through opening; same short loading handoff",
+    "destination": "A10",
+    "arrival_anchor": "A10_FromZoneB_Return",
+    "arrival_facing": "left",
+    "mechanical_door_leaf": false
+  },
+  "gameplay": {
+    "a10_route_source": "A10_platforming_layout_v005.json",
+    "platform_geometry": "v003 coordinates retained; only the Zone B endpoint moved to the right arch",
+    "a10_cave_platform_tileset": "assets/tilesets/production/Zone01/terrain/a10_cavern_platform_lip_v001/a10_cavern_platform_lip_v001.tsx",
+    "collision": "existing OneWayPlatform and Floor objects; new art is visual only"
+  },
+  "pending_zone_b_work": "Place the matching broken cave return opening and anchor on the Zone B map when that room is built; runtime transition and loading bar remain to be connected/tested."
+}

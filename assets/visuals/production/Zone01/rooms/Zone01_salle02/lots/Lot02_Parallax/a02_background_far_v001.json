@@ -1,0 +1,18 @@
+{
+  "asset_id": "A02_BackgroundFar_v001",
+  "room_id": "A02",
+  "dimensions_px": [
+    384,
+    224
+  ],
+  "mode": "RGB opaque",
+  "role": "far parallax background",
+  "source": "Generated from approved A02 visual reference; original concept preserved",
+  "status": "background_draft_for_visual_review",
+  "grid_alignment": "exact room pixel dimensions; no tile collision",
+  "layers_remaining": [
+    "midground silhouette",
+    "room-specific foreground trim"
+  ],
+  "note": "No platforms, walls, doors, props or characters; keep gameplay objects on separate Tiled layers."
+}

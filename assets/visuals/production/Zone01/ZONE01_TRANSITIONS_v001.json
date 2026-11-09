@@ -1,0 +1,127 @@
+{
+  "status": "room_and_separate_corridor_tmx_drafts_ready_runtime_pending",
+  "room_change_policy": "Use short fades only for sealed doors and elevator transfers. Open thresholds use seamless camera handoff; no hard pause between every room.",
+  "corridor_geometry": "Horizontal modules 16x8 tiles; vertical elevator modules 8x16. Keep traversal footprint consistent, vary local lights, pipes, panels and wear.",
+  "transitions": [
+    {
+      "from": "A01",
+      "to": "A02",
+      "connector": "C01",
+      "kind": "automatic_pressure_door",
+      "interaction": "Aucune; détecteur de proximité",
+      "screen": "Fondu noir très bref entre les salles, puis fondu d’entrée.",
+      "corridor_look": "Tube pressurisé, joints doubles, bande de guidage cyan et lampes ambre",
+      "return": "La porte s’ouvre automatiquement depuis les deux côtés.",
+      "connector_map": "assets/maps/Zone01_couloirs/C01_A01_A02/C01_A01_A02.tmx",
+      "handoff": "room_to_connector_to_room"
+    },
+    {
+      "from": "A02",
+      "to": "A03",
+      "connector": "C02",
+      "kind": "automatic_sliding_door",
+      "interaction": "Aucune; détecteur de proximité",
+      "screen": "Volet sombre en iris pendant le passage vers la galerie des lecteurs.",
+      "corridor_look": "Lecteurs muraux, fins câbles de données et panneaux cyan.",
+      "connector_map": "assets/maps/Zone01_couloirs/C02_A02_A03/C02_A02_A03.tmx",
+      "handoff": "room_to_connector_to_room"
+    },
+    {
+      "from": "A03",
+      "to": "A04",
+      "connector": "C03",
+      "kind": "upper_archive_hatch",
+      "interaction": "Ouverture automatique à l’approche",
+      "screen": "Fondu noir bref; arrivée sur le palier haut des archives.",
+      "corridor_look": "Court escalier vertical, fentes vitrées d’observation et lampes douces",
+      "return": "La trappe basse d’A04 redescend au palier archive d’A03.",
+      "connector_map": "assets/maps/Zone01_couloirs/C03_A03_A04/C03_A03_A04.tmx",
+      "handoff": "room_to_connector_to_room"
+    },
+    {
+      "from": "A03",
+      "to": "A05",
+      "connector": "C04",
+      "kind": "open_threshold",
+      "interaction": "Aucune",
+      "screen": "Passage caméra continu, sans écran noir.",
+      "corridor_look": "Galerie de quarantaine ouverte, déflecteurs ambre et aucune porte.",
+      "handoff": "direct_room_or_elevator_transfer"
+    },
+    {
+      "from": "A05",
+      "to": "A06",
+      "connector": "C05",
+      "kind": "automatic_quarantine_airlock",
+      "interaction": "Aucune; capteur d’approche",
+      "screen": "Alerte ambre, fermeture du sas derrière le joueur et fondu noir court.",
+      "corridor_look": "Double cadre pressurisé, hublot scellé et léger rejet de vapeur.",
+      "connector_map": "assets/maps/Zone01_couloirs/C05_A05_A06/C05_A05_A06.tmx",
+      "handoff": "room_to_connector_to_room"
+    },
+    {
+      "from": "A06",
+      "to": "A07",
+      "connector": "C06",
+      "kind": "open_service_passage",
+      "interaction": "Aucune",
+      "screen": "Passage continu; l’éclairage de service devient progressivement plus cyan.",
+      "corridor_look": "Galerie ouverte de conduites, gros tuyaux de puissance, caillebotis et condensation.",
+      "handoff": "direct_room_or_elevator_transfer"
+    },
+    {
+      "from": "A07",
+      "to": "A08",
+      "connector": "C07",
+      "kind": "powered_automatic_access_door",
+      "interaction": "Le terminal d’A07 alimente le réseau; la porte s’ouvre ensuite automatiquement.",
+      "screen": "Ouverture automatique de la porte; pas de transfert d’ascenseur sur C07.",
+      "corridor_look": "Galerie de service horizontale, câbles de contrepoids, grille et lampes de sécurité.",
+      "condition": "Énergie activée par le terminal d’A07.",
+      "handoff": "direct_room_or_elevator_transfer"
+    },
+    {
+      "from": "A08",
+      "to": "A09",
+      "connector": "C08",
+      "kind": "freight_elevator",
+      "interaction": "Interaction au panneau d’appel de chacun des deux paliers; réseau alimenté requis.",
+      "screen": "La plateforme vient au palier, le joueur embarque, fondu noir bref pendant le transfert, arrivée au point de sortie et réouverture des portes.",
+      "corridor_look": "Cage de fret verticale, lampes de quai et acier usé.",
+      "condition": "Panneau d’A08 ↔ panneau d’A09; points de départ et d’arrivée définis dans le TMX.",
+      "handoff": "direct_room_or_elevator_transfer"
+    },
+    {
+      "from": "A09",
+      "to": "A10",
+      "connector": "C09",
+      "kind": "automatic_bulkhead",
+      "interaction": "Aucune; détecteur de proximité",
+      "screen": "Balayage lumineux ambre, ouverture et fondu sombre court; le bleu-violet apparaît ensuite.",
+      "corridor_look": "Passage d’acier aux premières racines fines et à une brume plus froide.",
+      "connector_map": "assets/maps/Zone01_couloirs/C09_A09_A10/C09_A09_A10.tmx",
+      "handoff": "room_to_connector_to_room"
+    },
+    {
+      "from": "A10",
+      "to": "Zone B",
+      "connector": "open_cave_mouth",
+      "kind": "open_threshold",
+      "interaction": "Aucune",
+      "screen": "Transition continue; le bleu industriel glisse vers l’indigo de la caverne.",
+      "corridor_look": "Pas de porte ni de couloir mécanique séparé; la caverne commence dans la salle.",
+      "handoff": "direct_room_or_elevator_transfer"
+    },
+    {
+      "from": "A08",
+      "to": "A03",
+      "connector": "C10",
+      "kind": "return_elevator",
+      "interaction": "Panneaux d’appel à A08 et A03; raccourci retour rétabli par le terminal d’A07.",
+      "screen": "Fermeture des portes, bref noir, puis fondu à A03 près de la trappe haute du hub.",
+      "corridor_look": "Même famille d’ascenseur que C08, avec flèche de retour cyan",
+      "condition": "Les deux stations et les quatre points d’embarquement/arrivée sont définis dans les brouillons TMX.",
+      "handoff": "direct_room_or_elevator_transfer"
+    }
+  ]
+}

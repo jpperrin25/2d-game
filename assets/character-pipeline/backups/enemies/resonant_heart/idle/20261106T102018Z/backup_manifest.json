@@ -1,0 +1,50 @@
+{
+  "created_utc": "20261106T102018Z",
+  "files": [
+    {
+      "original": "assets/sprites/enemies/resonant_heart/idle/resonant_heart_idle_01.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/idle/20261106T102018Z/assets/sprites/enemies/resonant_heart/idle/resonant_heart_idle_01.png",
+      "sha256": "cd235d33ed504c8119969c152184784c044f6c02bf4a09c5e8e36159dd010cd8"
+    },
+    {
+      "original": "assets/sprites/enemies/resonant_heart/idle/resonant_heart_idle_02.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/idle/20261106T102018Z/assets/sprites/enemies/resonant_heart/idle/resonant_heart_idle_02.png",
+      "sha256": "8d18db3043b02a044bc3c695928dfe71596e95acfa630c412a6cd5fff939e99e"
+    },
+    {
+      "original": "assets/sprites/enemies/resonant_heart/idle/resonant_heart_idle_03.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/idle/20261106T102018Z/assets/sprites/enemies/resonant_heart/idle/resonant_heart_idle_03.png",
+      "sha256": "091abb7c1b73147fff0ae3c461524231e04ea10004b281941b3330e3ca4bc368"
+    },
+    {
+      "original": "assets/sprites/enemies/resonant_heart/idle/resonant_heart_idle_04.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/idle/20261106T102018Z/assets/sprites/enemies/resonant_heart/idle/resonant_heart_idle_04.png",
+      "sha256": "013e5369512daaa99ee33322a11afb72cb91f5a9d76bde363f71746538b7cc5d"
+    },
+    {
+      "original": "assets/character-pipeline/spritesheets/enemies/resonant_heart/resonant_heart_idle.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/idle/20261106T102018Z/assets/character-pipeline/spritesheets/enemies/resonant_heart/resonant_heart_idle.png",
+      "sha256": "a7a1f622d08607a4cd09314704b0ebceb023aa73963d74ff009f3841810ca4e8"
+    },
+    {
+      "original": "assets/character-pipeline/contact-sheets/enemies/resonant_heart/resonant_heart_idle_contact.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/idle/20261106T102018Z/assets/character-pipeline/contact-sheets/enemies/resonant_heart/resonant_heart_idle_contact.png",
+      "sha256": "5941c8120d32e2ad0dc822bba4b780c6fa64eeba0fed9c49a461b0605dae8ba0"
+    },
+    {
+      "original": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/previews/characters/enemies/resonant_heart/idle.gif",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/idle/20261106T102018Z/external/idle.gif",
+      "sha256": "f8f4d3ca3be785a943a4ab73290fa7b31dd800a203db63818c9d46c7c2dd691c"
+    },
+    {
+      "original": "assets/character-pipeline/manifests/enemies/resonant_heart_idle.json",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/idle/20261106T102018Z/assets/character-pipeline/manifests/enemies/resonant_heart_idle.json",
+      "sha256": "1cb3e48e41e3b4386577ad34cc7eede78d5b359b3aa185d6057d2d427b6f74aa"
+    },
+    {
+      "original": "assets/character-pipeline/reports/enemies/resonant_heart_idle_validation.md",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/idle/20261106T102018Z/assets/character-pipeline/reports/enemies/resonant_heart_idle_validation.md",
+      "sha256": "e44a1c241061be5f0e7ff1d2a9ed589adc2ca8b2e88d4ad60ab4311252bb43e9"
+    }
+  ]
+}

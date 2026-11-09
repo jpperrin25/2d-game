@@ -1,0 +1,255 @@
+{
+  "room_id": "A09",
+  "title": "Dépôt logistique",
+  "role": "Fret à plusieurs niveaux : descente par trappes, échelles et cache haute.",
+  "size_class": "monumental_wide",
+  "dimensions_tiles": [
+    80,
+    24
+  ],
+  "tile_px": [
+    16,
+    16
+  ],
+  "dimensions_px": [
+    1280,
+    384
+  ],
+  "floor_segments_x_tiles": [
+    [
+      0,
+      17
+    ],
+    [
+      21,
+      33
+    ],
+    [
+      37,
+      39
+    ],
+    [
+      44,
+      60
+    ],
+    [
+      66,
+      80
+    ]
+  ],
+  "platforms_x_y_length_tiles": [
+    [
+      11,
+      5,
+      9,
+      "crate"
+    ],
+    [
+      23,
+      8,
+      10,
+      "crate"
+    ],
+    [
+      37,
+      5,
+      11,
+      "crate"
+    ],
+    [
+      53,
+      10,
+      11,
+      "crate"
+    ],
+    [
+      67,
+      6,
+      9,
+      "ledge"
+    ],
+    [
+      31,
+      12,
+      10,
+      "upper"
+    ],
+    [
+      26,
+      17,
+      19,
+      "secret"
+    ]
+  ],
+  "exits": [
+    {
+      "side": "bottom",
+      "position_tile": 33,
+      "height_tiles": 7,
+      "destination": "A08",
+      "door_kind": "drop_exit",
+      "requires": "none"
+    },
+    {
+      "side": "right",
+      "position_tile": 1,
+      "height_tiles": 6,
+      "destination": "A10",
+      "door_kind": "standard_door",
+      "requires": "none"
+    }
+  ],
+  "ladders": [
+    {
+      "x_tile": 17,
+      "bottom_y_tile": 4,
+      "height_tiles": 8,
+      "system": "standard",
+      "label": "ÉCHELLE DE SANGLE"
+    },
+    {
+      "x_tile": 41,
+      "bottom_y_tile": 4,
+      "height_tiles": 8,
+      "system": "standard",
+      "label": "ÉCHELLE DE FRET"
+    },
+    {
+      "x_tile": 61,
+      "bottom_y_tile": 4,
+      "height_tiles": 8,
+      "system": "standard",
+      "label": "ÉCHELLE DE QUAI"
+    }
+  ],
+  "drop_chutes": [
+    {
+      "x_tile": 19,
+      "top_y_tile": 12,
+      "height_tiles": 10,
+      "destination": "TRAPPE CARGO",
+      "one_way": true
+    },
+    {
+      "x_tile": 41,
+      "top_y_tile": 12,
+      "height_tiles": 10,
+      "destination": "TRAPPE CARGO",
+      "one_way": true
+    },
+    {
+      "x_tile": 61,
+      "top_y_tile": 12,
+      "height_tiles": 10,
+      "destination": "TRAPPE CARGO",
+      "one_way": true
+    }
+  ],
+  "local_doors": [],
+  "markers": [
+    {
+      "type": "CACHE",
+      "x_tile": 30,
+      "y_tile": 19,
+      "label": "CACHE OPTIONNELLE"
+    },
+    {
+      "type": "CARGO",
+      "x_tile": 50,
+      "y_tile": 2,
+      "label": "CONVOYEUR"
+    }
+  ],
+  "main_route_points_tiles": [
+    [
+      3,
+      19
+    ],
+    [
+      13,
+      6
+    ],
+    [
+      23,
+      10
+    ],
+    [
+      31,
+      10
+    ],
+    [
+      40,
+      6
+    ],
+    [
+      49,
+      6
+    ],
+    [
+      57,
+      11
+    ],
+    [
+      69,
+      7
+    ],
+    [
+      76,
+      4
+    ]
+  ],
+  "optional_routes_points_tiles": [
+    [
+      [
+        26,
+        10
+      ],
+      [
+        33,
+        13
+      ],
+      [
+        37,
+        18
+      ]
+    ]
+  ],
+  "combat_zone_tiles": [
+    39,
+    2,
+    14,
+    8
+  ],
+  "interactions": [],
+  "movement_assumption": "Current Player constants imply a theoretical jump peak near 84 logical px (about 5.25 tiles); main-route rises target 4 tiles or less and pit gaps target 7 tiles or less. This is a kinematic estimate; verify with in-game collisions and real movement before extraction. No unearned ability is required on the main route.",
+  "status": "platforming_blockout_review_v004",
+  "visual_reference_only": "The room mood art is dimmed behind exact grid geometry; it is not a final game background.",
+  "layout_version": "v004",
+  "ability_contract": {
+    "starting_route_abilities": [
+      "run",
+      "single_jump",
+      "standard_ladder"
+    ],
+    "main_route_requires_morph_ball": false,
+    "main_route_requires_double_jump": false,
+    "optional_ability_gates": [
+      {
+        "id": "OptionalCargoLoft_A09",
+        "requires": "double_jump",
+        "purpose": "upper freight cache"
+      }
+    ]
+  },
+  "movement_design_notes": {
+    "player_model": "current Player.java constants; actual collision body not defined",
+    "jump_peak_estimate_px": 84,
+    "same_height_run_jump_estimate_px": 203,
+    "same_height_walk_jump_estimate_px": 117,
+    "unsupported_floor_gap_target_tiles": 6,
+    "unguided_vertical_rise_target_tiles": 4,
+    "larger_rises_use": "ladder, elevator or intermediate platform",
+    "verification": "Design estimate only; runtime collision and jump trajectory are not implemented yet."
+  },
+  "main_route_clearance_review": "Les fossés de fret mesurent au plus 6 tuiles et sont séparés par quais, échelles et caisses franchissables. La cache haute est un détour double saut."
+}

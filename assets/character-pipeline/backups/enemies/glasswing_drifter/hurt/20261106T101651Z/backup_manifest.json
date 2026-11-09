@@ -1,0 +1,50 @@
+{
+  "created_utc": "20261106T101651Z",
+  "files": [
+    {
+      "original": "assets/sprites/enemies/glasswing_drifter/hurt/glasswing_drifter_hurt_01.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/hurt/20261106T101651Z/assets/sprites/enemies/glasswing_drifter/hurt/glasswing_drifter_hurt_01.png",
+      "sha256": "d612feb6e6ba9dc3689fd141b4473fd5db7f75689c820723e374a2bf5b064edc"
+    },
+    {
+      "original": "assets/sprites/enemies/glasswing_drifter/hurt/glasswing_drifter_hurt_02.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/hurt/20261106T101651Z/assets/sprites/enemies/glasswing_drifter/hurt/glasswing_drifter_hurt_02.png",
+      "sha256": "43f855c6be50b4521831985f40fbb592654ff0efcb414161a37da50c1e8c440d"
+    },
+    {
+      "original": "assets/sprites/enemies/glasswing_drifter/hurt/glasswing_drifter_hurt_03.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/hurt/20261106T101651Z/assets/sprites/enemies/glasswing_drifter/hurt/glasswing_drifter_hurt_03.png",
+      "sha256": "8c6120cbf702c8f0b3c1fe892493cff80c275765c51c35b4a2f0827748ab9a31"
+    },
+    {
+      "original": "assets/sprites/enemies/glasswing_drifter/hurt/glasswing_drifter_hurt_04.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/hurt/20261106T101651Z/assets/sprites/enemies/glasswing_drifter/hurt/glasswing_drifter_hurt_04.png",
+      "sha256": "f4b7158a446e7d43d35eba1348574f958e631c642f1502d5c7fa7f36551a2a84"
+    },
+    {
+      "original": "assets/character-pipeline/spritesheets/enemies/glasswing_drifter/glasswing_drifter_hurt.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/hurt/20261106T101651Z/assets/character-pipeline/spritesheets/enemies/glasswing_drifter/glasswing_drifter_hurt.png",
+      "sha256": "1a3634c8e8245429ba701dd7653a105b24c7e4b3a1e52e53a32ba705b750e94d"
+    },
+    {
+      "original": "assets/character-pipeline/contact-sheets/enemies/glasswing_drifter/glasswing_drifter_hurt_contact.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/hurt/20261106T101651Z/assets/character-pipeline/contact-sheets/enemies/glasswing_drifter/glasswing_drifter_hurt_contact.png",
+      "sha256": "2b5c476e7588a1f1352986b81bd6436bf687fd64ee544bb42bab03bc034d626f"
+    },
+    {
+      "original": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/previews/characters/enemies/glasswing_drifter/hurt.gif",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/hurt/20261106T101651Z/external/hurt.gif",
+      "sha256": "ec5b9dae08d32f25a3a3be6920566d4f4f3c561d6116064b62d8d0a7e67fe4c5"
+    },
+    {
+      "original": "assets/character-pipeline/manifests/enemies/glasswing_drifter_hurt.json",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/hurt/20261106T101651Z/assets/character-pipeline/manifests/enemies/glasswing_drifter_hurt.json",
+      "sha256": "75ba7b7b8e595d6304530fbf15356ff2f3866e402853137d4307daa19566e4fc"
+    },
+    {
+      "original": "assets/character-pipeline/reports/enemies/glasswing_drifter_hurt_validation.md",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/hurt/20261106T101651Z/assets/character-pipeline/reports/enemies/glasswing_drifter_hurt_validation.md",
+      "sha256": "86b35765b9cf956b8a16e177b0f143d5a775bcad630b4795b911e9b52dba6ed7"
+    }
+  ]
+}

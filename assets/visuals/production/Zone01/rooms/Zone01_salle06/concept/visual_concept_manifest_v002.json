@@ -1,0 +1,15 @@
+{
+  "room_id": "A06",
+  "title": "Couloir de maintenance",
+  "role": "Pompes, réseaux verticaux, échelles et route en hauteur.",
+  "source_reference": "attached A01 visual",
+  "path": "assets/visuals/production/Zone01/rooms/Zone01_salle06/concept/A06_visual_reference_v002.png",
+  "dimensions_px": [
+    1920,
+    819
+  ],
+  "mode": "RGB",
+  "status": "visual_concept_for_review",
+  "sha256": "f07c9ac144e828e7449b7f6fa5a6371b8344b237c2eacb2af2fb11959229fa32",
+  "note": "Mood concept only; not a tile atlas, sprite sheet, or Tiled map."
+}

@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "status": "validated",
+  "character_id": "player",
+  "kind": "player",
+  "animation": "crouch",
+  "source": {
+    "type": "regions",
+    "provenance": "Verified frame crops from the supplied complete player reference sheet. Original source is preserved unchanged.",
+    "records": [
+      {
+        "path": "assets/sprites/player/Metroid-Style Pixel Art Spritesheet.png",
+        "sha256": "61cd8c1686bd2eb7e3319f9c5456f58f3fee7e0cf3df946750743d22dd35fe47",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887,
+        "mode": "RGBA",
+        "alpha_channel": true,
+        "opaque_bounds_xyxy": [
+          0,
+          0,
+          1774,
+          887
+        ],
+        "regions_xyxy": [
+          [
+            1273,
+            462,
+            1320,
+            526
+          ],
+          [
+            1346,
+            473,
+            1385,
+            526
+          ],
+          [
+            1421,
+            473,
+            1459,
+            526
+          ],
+          [
+            1496,
+            473,
+            1534,
+            526
+          ],
+          [
+            1568,
+            470,
+            1609,
+            526
+          ]
+        ],
+        "normalization": {
+          "alpha_threshold": 160,
+          "fit_within_px": [
+            50,
+            58
+          ],
+          "anchor": "bottom_center",
+          "anchor_px": [
+            32,
+            61
+          ],
+          "resampling": "nearest",
+          "alpha_output": "binary",
+          "remove_detached_alpha": true
+        }
+      }
+    ]
+  },
+  "frame_offsets_px": null,
+  "checks": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "alpha": "present",
+    "frame_size_px": [
+      64,
+      64
+    ],
+    "frame_count": 5,
+    "grid_alignment": "explicit verified source regions",
+    "source_unchanged": true
+  },
+  "outputs": {
+    "processed_frames": [
+      "assets/sprites/player/normal/crouch/player_crouch_01.png",
+      "assets/sprites/player/normal/crouch/player_crouch_02.png",
+      "assets/sprites/player/normal/crouch/player_crouch_03.png",
+      "assets/sprites/player/normal/crouch/player_crouch_04.png",
+      "assets/sprites/player/normal/crouch/player_crouch_05.png"
+    ],
+    "spritesheet": "assets/character-pipeline/spritesheets/player/player_crouch.png",
+    "contact_sheet": "assets/character-pipeline/contact-sheets/player/player_crouch_contact.png",
+    "gif_preview": "/home/cobras/pré-msc jean-philippe perrin/2D Game/previews/characters/player/crouch.gif",
+    "validation_report": "assets/character-pipeline/reports/player_crouch_validation.md"
+  },
+  "backup_created": null
+}

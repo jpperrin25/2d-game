@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="16" height="8" tilewidth="16" tileheight="16" infinite="0" nextlayerid="8" nextobjectid="8">
+ <properties>
+  <property name="connector_id" value="C05_A05_A06" />
+  <property name="from_room" value="A05" />
+  <property name="to_room" value="A06" />
+  <property name="transition_kind" value="automatic_quarantine_airlock" />
+  <property name="screen_effect" value="short_black" />
+  <property name="design_status" value="corridor_blockout_draft" />
+  <property name="decor" value="quarantine porthole, pressure seams, purge mist" />
+ </properties>
+ <tileset firstgid="1" source="../../../tilesets/production/Zone01/terrain/terrain_core_v001.tsx" />
+ <tileset firstgid="17" source="../../../sprites/zone1/animations/doors/airlock_opening/airlock_opening_4f_v001.tsx" />
+ <tileset firstgid="21" source="../../../tilesets/production/Zone01/props/pipe_modules_v001.tsx" />
+ <tileset firstgid="24" source="../../../sprites/zone1/animations/objects/steam_vent_4f/steam_4f_v001.tsx" />
+ <tileset firstgid="28" source="../../../tilesets/production/Zone01/props/debris_scrap_16_v001.tsx" />
+ <imagelayer id="1" name="Reference only — corridor layout" visible="0">
+  <image source="C05_A05_A06_layout_v001.png" />
+ </imagelayer>
+ <layer id="2" name="Walkway — modular floor" width="16" height="8" visible="1">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,
+7,8,7,8,7,8,7,8,7,8,7,8,7,8,7,8
+</data>
+ </layer>
+ <layer id="3" name="Walls and ceiling — shell" width="16" height="8" visible="1">
+  <data encoding="csv">
+4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <layer id="4" name="Decor — per-corridor accents" width="16" height="8" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="5" name="Visuals" draworder="topdown">
+  <object id="1" name="Airlock_left_A05" class="AnimatedAirlock" x="0" y="32" width="64" height="96" gid="17">
+   <properties>
+    <property name="destination" value="A05" />
+    <property name="opens_automatically" value="True" />
+   </properties>
+  </object>
+  <object id="2" name="Airlock_right_A06" class="AnimatedAirlock" x="192" y="32" width="64" height="96" gid="17">
+   <properties>
+    <property name="destination" value="A06" />
+    <property name="opens_automatically" value="True" />
+   </properties>
+  </object>
+  <object id="7" name="PurgeVent_C05" class="CorridorProp" x="112" y="48" width="16" height="32" gid="24">
+   <properties>
+    <property name="collision" value="False" />
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="6" name="Transitions and spawn points" draworder="topdown">
+  <object id="3" name="Transition_left_to_A05" class="RoomTransition" x="0" y="32" width="16" height="64">
+   <properties>
+    <property name="destination" value="A05" />
+    <property name="connector" value="C05_A05_A06" />
+    <property name="trigger" value="overlap" />
+    <property name="door_kind" value="automatic_quarantine_airlock" />
+    <property name="fade" value="short_black" />
+   </properties>
+  </object>
+  <object id="4" name="Spawn_left_A05" class="SpawnAnchor" x="16" y="96" width="16" height="16">
+   <properties>
+    <property name="anchor_id" value="C05_A05_A06_A05_Entry" />
+    <property name="facing" value="right" />
+   </properties>
+  </object>
+  <object id="5" name="Transition_right_to_A06" class="RoomTransition" x="240" y="32" width="16" height="64">
+   <properties>
+    <property name="destination" value="A06" />
+    <property name="connector" value="C05_A05_A06" />
+    <property name="trigger" value="overlap" />
+    <property name="door_kind" value="automatic_quarantine_airlock" />
+    <property name="fade" value="short_black" />
+   </properties>
+  </object>
+  <object id="6" name="Spawn_right_A06" class="SpawnAnchor" x="240" y="32" width="16" height="16">
+   <properties>
+    <property name="anchor_id" value="C05_A05_A06_A06_Entry" />
+    <property name="facing" value="left" />
+   </properties>
+  </object>
+ </objectgroup>
+</map>

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "validated",
+  "character_id": "aeralith",
+  "kind": "canonical_boss",
+  "animation": "death",
+  "source": {
+    "type": "regions",
+    "provenance": "Original canonical boss concept generated with ImageGen; SHA-256 1e8e12dc2fecc11e5f1ab6718da5495b57769b6d8e49f92c2c000ade3bd90fe0; explicit 4x6 grid, row 6/6: spirale et extinction.",
+    "records": [
+      {
+        "path": "assets/character-pipeline/sources/bosses/aeralith/aeralith_full_sheet_concept_v1.png",
+        "sha256": "1e8e12dc2fecc11e5f1ab6718da5495b57769b6d8e49f92c2c000ade3bd90fe0",
+        "format": "PNG",
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "alpha_channel": true,
+        "opaque_bounds_xyxy": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "regions_xyxy": [
+          [
+            0,
+            1280,
+            256,
+            1536
+          ],
+          [
+            256,
+            1280,
+            512,
+            1536
+          ],
+          [
+            512,
+            1280,
+            768,
+            1536
+          ],
+          [
+            768,
+            1280,
+            1024,
+            1536
+          ]
+        ],
+        "normalization": {
+          "mode": "fit_content",
+          "alpha_threshold": 100,
+          "fit_within_px": [
+            224,
+            224
+          ],
+          "anchor": "center",
+          "resampling": "nearest",
+          "alpha_output": "preserve",
+          "remove_detached_alpha": false
+        }
+      }
+    ]
+  },
+  "frame_offsets_px": null,
+  "checks": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "alpha": "present",
+    "frame_size_px": [
+      256,
+      256
+    ],
+    "frame_count": 4,
+    "grid_alignment": "explicit verified source regions",
+    "source_unchanged": true
+  },
+  "outputs": {
+    "processed_frames": [
+      "assets/sprites/bosses/aeralith/death/aeralith_death_01.png",
+      "assets/sprites/bosses/aeralith/death/aeralith_death_02.png",
+      "assets/sprites/bosses/aeralith/death/aeralith_death_03.png",
+      "assets/sprites/bosses/aeralith/death/aeralith_death_04.png"
+    ],
+    "spritesheet": "assets/character-pipeline/spritesheets/bosses/aeralith/aeralith_death.png",
+    "contact_sheet": "assets/character-pipeline/contact-sheets/bosses/aeralith/aeralith_death_contact.png",
+    "gif_preview": "/home/cobras/pré-msc jean-philippe perrin/2D Game/previews/characters/bosses/aeralith/death.gif",
+    "validation_report": "assets/character-pipeline/reports/bosses/aeralith_death_validation.md"
+  },
+  "backup_created": null
+}

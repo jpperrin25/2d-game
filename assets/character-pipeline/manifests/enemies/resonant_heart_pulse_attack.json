@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "validated",
+  "character_id": "resonant_heart",
+  "kind": "boss",
+  "animation": "pulse_attack",
+  "source": {
+    "type": "regions",
+    "provenance": "ImageGen layout-repaired concept source v2; SHA-256 65c3978fe3c0444dca0f01a9887cb419ae1424fddc86350193b2e022bdb82204; explicit 4x6 cell layout. Previous v1 retained at assets/character-pipeline/sources/enemies/resonant_heart/resonant_heart_full_sheet_concept_v1.png. Row action: décharge du noyau.",
+    "records": [
+      {
+        "path": "assets/character-pipeline/sources/enemies/resonant_heart/resonant_heart_full_sheet_concept_v2.png",
+        "sha256": "65c3978fe3c0444dca0f01a9887cb419ae1424fddc86350193b2e022bdb82204",
+        "format": "PNG",
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "alpha_channel": true,
+        "opaque_bounds_xyxy": [
+          23,
+          19,
+          1007,
+          1536
+        ],
+        "regions_xyxy": [
+          [
+            0,
+            512,
+            256,
+            768
+          ],
+          [
+            256,
+            512,
+            512,
+            768
+          ],
+          [
+            512,
+            512,
+            768,
+            768
+          ],
+          [
+            768,
+            512,
+            1024,
+            768
+          ]
+        ],
+        "normalization": {
+          "mode": "fit_content",
+          "alpha_threshold": 80,
+          "fit_within_px": [
+            184,
+            184
+          ],
+          "anchor": "center",
+          "resampling": "nearest",
+          "alpha_output": "preserve",
+          "remove_detached_alpha": false
+        }
+      }
+    ]
+  },
+  "frame_offsets_px": null,
+  "checks": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "alpha": "present",
+    "frame_size_px": [
+      192,
+      192
+    ],
+    "frame_count": 4,
+    "grid_alignment": "explicit verified source regions",
+    "source_unchanged": true
+  },
+  "outputs": {
+    "processed_frames": [
+      "assets/sprites/enemies/resonant_heart/pulse_attack/resonant_heart_pulse_attack_01.png",
+      "assets/sprites/enemies/resonant_heart/pulse_attack/resonant_heart_pulse_attack_02.png",
+      "assets/sprites/enemies/resonant_heart/pulse_attack/resonant_heart_pulse_attack_03.png",
+      "assets/sprites/enemies/resonant_heart/pulse_attack/resonant_heart_pulse_attack_04.png"
+    ],
+    "spritesheet": "assets/character-pipeline/spritesheets/enemies/resonant_heart/resonant_heart_pulse_attack.png",
+    "contact_sheet": "assets/character-pipeline/contact-sheets/enemies/resonant_heart/resonant_heart_pulse_attack_contact.png",
+    "gif_preview": "/home/cobras/pré-msc jean-philippe perrin/2D Game/previews/characters/enemies/resonant_heart/pulse_attack.gif",
+    "validation_report": "assets/character-pipeline/reports/enemies/resonant_heart_pulse_attack_validation.md"
+  },
+  "backup_created": "/home/cobras/pré-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/pulse_attack/20261106T102018Z"
+}

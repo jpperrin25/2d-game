@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "project": "ORPHEUS",
+  "status": "three canonical bosses extracted and validated; runtime gameplay integration pending",
+  "entries": [
+    {
+      "id": "kerak_araignee7",
+      "display_name": "Kérak, l’Aranéide-7",
+      "tier": "canonical_boss",
+      "biome": "04 Cavernes profondes",
+      "reward": "Morph Ball",
+      "grid": [
+        4,
+        7
+      ],
+      "frame_size_px": [
+        256,
+        256
+      ],
+      "rows": [
+        "idle_guard",
+        "crawl",
+        "silk_snare",
+        "pounce",
+        "ball_roll",
+        "uncoil_stagger",
+        "death"
+      ],
+      "row_notes": [
+        "garde respirante",
+        "grimpe sol et paroi",
+        "soie télégraphiée",
+        "bond puis retombée",
+        "repli en sphère, roulade, rebond et freinage",
+        "déroulement étourdi avec noyau exposé",
+        "effondrement et extinction"
+      ],
+      "gameplay": "Deux phases. Phase 1 : crawl mural, fil annoncé par la poche qui pulse, bond vers la dernière position. Phase 2 : sphère blindée qui roule en ligne, rebondit au mur puis se déroule vulnérable. Les roulades ont des lignes de fuite lisibles; pattes décoratives sans hitbox hors attaques.",
+      "arena": {
+        "world_units": [
+          768,
+          384
+        ],
+        "notes": "Salle horizontale large, parois grimpables, alcôves de repos; caméra élargie. La forme boule est une hitbox séparée."
+      },
+      "silhouette": {
+        "normal_px": [
+          224,
+          192
+        ],
+        "ball_diameter_px": 160,
+        "hurtbox_px": [
+          128,
+          96
+        ]
+      },
+      "source_sheet": "assets/character-pipeline/sources/bosses/kerak_araignee7/kerak_araignee7_full_sheet_concept_v1.png",
+      "source_dimensions_px": [
+        948,
+        1659
+      ],
+      "grid_cell_edges_px": {
+        "x": [
+          0,
+          237,
+          474,
+          711,
+          948
+        ],
+        "y": [
+          0,
+          237,
+          474,
+          711,
+          948,
+          1185,
+          1422,
+          1659
+        ]
+      },
+      "source_sheet_sha256": "61c05f2717ecb515dd513c6510f99559f0bd4afad93451b357d6fb7f343126cc",
+      "configs": [
+        "assets/character-pipeline/configs/boss_kerak_araignee7_idle_guard.json",
+        "assets/character-pipeline/configs/boss_kerak_araignee7_crawl.json",
+        "assets/character-pipeline/configs/boss_kerak_araignee7_silk_snare.json",
+        "assets/character-pipeline/configs/boss_kerak_araignee7_pounce.json",
+        "assets/character-pipeline/configs/boss_kerak_araignee7_ball_roll.json",
+        "assets/character-pipeline/configs/boss_kerak_araignee7_uncoil_stagger.json",
+        "assets/character-pipeline/configs/boss_kerak_araignee7_death.json"
+      ],
+      "validation_status": "4 frames per animation extracted; RGBA dimensions validated; contact sheets reviewed; gameplay integration pending"
+    },
+    {
+      "id": "aeralith",
+      "display_name": "Aeralith, le Porte-Courant",
+      "tier": "canonical_boss",
+      "biome": "04 Cavernes profondes / puits vertical du Réseau",
+      "reward": "Double saut",
+      "grid": [
+        4,
+        6
+      ],
+      "frame_size_px": [
+        256,
+        256
+      ],
+      "rows": [
+        "hover_idle",
+        "flight_reposition",
+        "wing_sweep",
+        "dive_attack",
+        "stagger_vulnerable",
+        "death"
+      ],
+      "row_notes": [
+        "vol stationnaire",
+        "repositionnement aérien",
+        "balayage bas",
+        "piqué diagonal télégraphié",
+        "ailes repliées, thorax exposé",
+        "spirale et extinction"
+      ],
+      "gameplay": "Boss vertical entièrement gagnable au saut simple. Phase 1 : orbite entre deux corniches et piqués punissables à l’atterrissage. Phase 2 : balayage bas avec saut simple, courant ascendant lent avec zone sûre au sol, puis piqué sur une seule corniche à la fois. Après victoire, le double saut ouvre la corniche haute et des raccourcis de revisite.",
+      "arena": {
+        "world_units": [
+          768,
+          448
+        ],
+        "notes": "Sol et deux corniches accessibles sans double saut; voies sûres indépendantes, hauteur caméra élargie."
+      },
+      "silhouette": {
+        "normal_px": [
+          190,
+          150
+        ],
+        "wingspan_px": 224,
+        "hurtbox_px": [
+          112,
+          80
+        ]
+      },
+      "source_sheet": "assets/character-pipeline/sources/bosses/aeralith/aeralith_full_sheet_concept_v1.png",
+      "source_dimensions_px": [
+        1024,
+        1536
+      ],
+      "grid_cell_edges_px": {
+        "x": [
+          0,
+          256,
+          512,
+          768,
+          1024
+        ],
+        "y": [
+          0,
+          256,
+          512,
+          768,
+          1024,
+          1280,
+          1536
+        ]
+      },
+      "source_sheet_sha256": "1e8e12dc2fecc11e5f1ab6718da5495b57769b6d8e49f92c2c000ade3bd90fe0",
+      "configs": [
+        "assets/character-pipeline/configs/boss_aeralith_hover_idle.json",
+        "assets/character-pipeline/configs/boss_aeralith_flight_reposition.json",
+        "assets/character-pipeline/configs/boss_aeralith_wing_sweep.json",
+        "assets/character-pipeline/configs/boss_aeralith_dive_attack.json",
+        "assets/character-pipeline/configs/boss_aeralith_stagger_vulnerable.json",
+        "assets/character-pipeline/configs/boss_aeralith_death.json"
+      ],
+      "validation_status": "4 frames per animation extracted; RGBA dimensions validated; contact sheets reviewed; gameplay integration pending"
+    },
+    {
+      "id": "echo_sans_reponse",
+      "display_name": "L’Écho sans réponse",
+      "tier": "canonical_final_boss",
+      "biome": "07 Cœur énergétique / 08 Sanctuaire ancien",
+      "reward": "Conclusion narrative / accès final",
+      "grid": [
+        4,
+        7
+      ],
+      "frame_size_px": [
+        320,
+        320
+      ],
+      "rows": [
+        "dormant_wake",
+        "phase1_pulse",
+        "phase1_sweep",
+        "phase_transition",
+        "phase2_beam",
+        "core_vulnerable",
+        "death"
+      ],
+      "row_notes": [
+        "éveil ambigu",
+        "impulsion au sol",
+        "balayage d’appendice",
+        "coque qui se fracture",
+        "faisceau ciblé",
+        "noyau exposé",
+        "extinction et effondrement"
+      ],
+      "gameplay": "Trois phases apprenables. P1 alterne impulsion au sol et balayage, toujours avec une bande sûre annoncée. Transition ouvre la coque. P2 cible une bande par faisceau après délai. P3 combine les patterns à vitesse accrue; Morph Ball passe sous certains balayages et double saut franchit ceux qui occupent le sol. Fenêtres courtes sur le noyau; les appendices ont des hitboxes seulement pendant leurs attaques. L’identité du Réseau reste non résolue.",
+      "arena": {
+        "world_units": [
+          1024,
+          640
+        ],
+        "notes": "Arène à trois bandes; cadrage combat dézoomé en plusieurs étapes. Les effets restent en dessous du joueur en contraste et n’occupent jamais la voie sûre."
+      },
+      "silhouette": {
+        "normal_px": [
+          288,
+          288
+        ],
+        "hurtbox_core_px": [
+          96,
+          96
+        ]
+      },
+      "source_sheet": "assets/character-pipeline/sources/bosses/echo_sans_reponse/echo_sans_reponse_full_sheet_concept_v1.png",
+      "source_dimensions_px": [
+        948,
+        1659
+      ],
+      "grid_cell_edges_px": {
+        "x": [
+          0,
+          237,
+          474,
+          711,
+          948
+        ],
+        "y": [
+          0,
+          237,
+          474,
+          711,
+          948,
+          1185,
+          1422,
+          1659
+        ]
+      },
+      "source_sheet_sha256": "b6c132981952f9345c3fc616b04c86878455b0b42185f7c07a1fa1f31e3fa4ee",
+      "configs": [
+        "assets/character-pipeline/configs/boss_echo_sans_reponse_dormant_wake.json",
+        "assets/character-pipeline/configs/boss_echo_sans_reponse_phase1_pulse.json",
+        "assets/character-pipeline/configs/boss_echo_sans_reponse_phase1_sweep.json",
+        "assets/character-pipeline/configs/boss_echo_sans_reponse_phase_transition.json",
+        "assets/character-pipeline/configs/boss_echo_sans_reponse_phase2_beam.json",
+        "assets/character-pipeline/configs/boss_echo_sans_reponse_core_vulnerable.json",
+        "assets/character-pipeline/configs/boss_echo_sans_reponse_death.json"
+      ],
+      "validation_status": "4 frames per animation extracted; RGBA dimensions validated; contact sheets reviewed; gameplay integration pending"
+    }
+  ],
+  "future_boss_design_hooks": [
+    {
+      "reward": "wall-breaking module",
+      "gameplay_seed": "bait a burrowing boss charge into marked cracked surfaces; later upgrade Morph Ball to break visibly signposted walls",
+      "status": "design later"
+    },
+    {
+      "reward": "ice armor / cryogenic protection",
+      "gameplay_seed": "survive alternating cold zones and short warmth windows; decide whether the reward is ice armor or cryogenic protection wording",
+      "status": "design later"
+    }
+  ]
+}

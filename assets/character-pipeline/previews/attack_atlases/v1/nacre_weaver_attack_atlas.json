@@ -1,0 +1,41 @@
+{
+  "character": "nacre_weaver",
+  "category": "enemies",
+  "frame_size_px": {
+    "width": 128,
+    "height": 128
+  },
+  "columns": 4,
+  "rows": 2,
+  "sheet_size_px": {
+    "width": 512,
+    "height": 256
+  },
+  "atlas": "assets/character-pipeline/previews/attack_atlases/v1/nacre_weaver_attack_atlas.png",
+  "contact_preview": "assets/character-pipeline/previews/attack_atlases/v1/nacre_weaver_attack_contact.png",
+  "source_animations": [
+    {
+      "animation": "web_attack",
+      "source_frames": [
+        "assets/sprites/enemies/nacre_weaver/web_attack/nacre_weaver_web_attack_01.png",
+        "assets/sprites/enemies/nacre_weaver/web_attack/nacre_weaver_web_attack_02.png",
+        "assets/sprites/enemies/nacre_weaver/web_attack/nacre_weaver_web_attack_03.png",
+        "assets/sprites/enemies/nacre_weaver/web_attack/nacre_weaver_web_attack_04.png"
+      ],
+      "row": 0,
+      "columns": 4
+    },
+    {
+      "animation": "pounce",
+      "source_frames": [
+        "assets/sprites/enemies/nacre_weaver/pounce/nacre_weaver_pounce_01.png",
+        "assets/sprites/enemies/nacre_weaver/pounce/nacre_weaver_pounce_02.png",
+        "assets/sprites/enemies/nacre_weaver/pounce/nacre_weaver_pounce_03.png",
+        "assets/sprites/enemies/nacre_weaver/pounce/nacre_weaver_pounce_04.png"
+      ],
+      "row": 1,
+      "columns": 4
+    }
+  ],
+  "notes": "Existing frames grouped for review only. Planned new attack patterns are not synthesized or implied complete."
+}

@@ -1,0 +1,198 @@
+{
+  "room_id": "A05",
+  "title": "Couloir de quarantaine",
+  "role": "Arène à deux niveaux, trous de combat et traversées par échelle.",
+  "size_class": "large_wide",
+  "dimensions_tiles": [
+    64,
+    20
+  ],
+  "tile_px": [
+    16,
+    16
+  ],
+  "dimensions_px": [
+    1024,
+    320
+  ],
+  "floor_segments_x_tiles": [
+    [
+      0,
+      16
+    ],
+    [
+      22,
+      38
+    ],
+    [
+      44,
+      64
+    ]
+  ],
+  "platforms_x_y_length_tiles": [
+    [
+      5,
+      7,
+      10,
+      "ledge"
+    ],
+    [
+      16,
+      10,
+      9,
+      "cover"
+    ],
+    [
+      28,
+      6,
+      10,
+      "ledge"
+    ],
+    [
+      38,
+      10,
+      9,
+      "cover"
+    ],
+    [
+      49,
+      7,
+      10,
+      "ledge"
+    ]
+  ],
+  "exits": [
+    {
+      "side": "left",
+      "position_tile": 1,
+      "height_tiles": 6,
+      "destination": "A03",
+      "door_kind": "standard_door",
+      "requires": "none"
+    },
+    {
+      "side": "right",
+      "position_tile": 7,
+      "height_tiles": 6,
+      "destination": "A06",
+      "door_kind": "elevated_door",
+      "requires": "none"
+    }
+  ],
+  "ladders": [
+    {
+      "x_tile": 12,
+      "bottom_y_tile": 3,
+      "height_tiles": 7,
+      "system": "standard",
+      "label": "ÉCHELLE DE FLANC"
+    },
+    {
+      "x_tile": 42,
+      "bottom_y_tile": 3,
+      "height_tiles": 7,
+      "system": "standard",
+      "label": "ÉCHELLE DE FLANC"
+    }
+  ],
+  "drop_chutes": [
+    {
+      "x_tile": 17,
+      "top_y_tile": 10,
+      "height_tiles": 7,
+      "destination": "FOSSE DE COMBAT",
+      "one_way": true
+    },
+    {
+      "x_tile": 39,
+      "top_y_tile": 10,
+      "height_tiles": 7,
+      "destination": "FOSSE DE COMBAT",
+      "one_way": true
+    }
+  ],
+  "local_doors": [],
+  "markers": [
+    {
+      "type": "COMBAT",
+      "x_tile": 25,
+      "y_tile": 2,
+      "label": "ARÈNE LISIBLE"
+    }
+  ],
+  "main_route_points_tiles": [
+    [
+      2,
+      3
+    ],
+    [
+      10,
+      3
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      31,
+      7
+    ],
+    [
+      37,
+      11
+    ],
+    [
+      42,
+      9
+    ],
+    [
+      50,
+      3
+    ],
+    [
+      62,
+      3
+    ]
+  ],
+  "optional_routes_points_tiles": [],
+  "combat_zone_tiles": [
+    22,
+    2,
+    22,
+    11
+  ],
+  "interactions": [],
+  "movement_assumption": "Current Player constants imply a theoretical jump peak near 84 logical px (about 5.25 tiles); main-route rises target 4 tiles or less and pit gaps target 7 tiles or less. This is a kinematic estimate; verify with in-game collisions and real movement before extraction. No unearned ability is required on the main route.",
+  "status": "platforming_blockout_review_v004",
+  "visual_reference_only": "The room mood art is dimmed behind exact grid geometry; it is not a final game background.",
+  "layout_version": "v004",
+  "ability_contract": {
+    "starting_route_abilities": [
+      "run",
+      "single_jump",
+      "standard_ladder"
+    ],
+    "main_route_requires_morph_ball": false,
+    "main_route_requires_double_jump": false,
+    "optional_ability_gates": []
+  },
+  "movement_design_notes": {
+    "player_model": "current Player.java constants; actual collision body not defined",
+    "jump_peak_estimate_px": 84,
+    "same_height_run_jump_estimate_px": 203,
+    "same_height_walk_jump_estimate_px": 117,
+    "unsupported_floor_gap_target_tiles": 6,
+    "unguided_vertical_rise_target_tiles": 4,
+    "larger_rises_use": "ladder, elevator or intermediate platform",
+    "verification": "Design estimate only; runtime collision and jump trajectory are not implemented yet."
+  },
+  "main_route_clearance_review": "Les deux fosses de 6 tuiles ont des plateformes de couverture et des échelles de flanc. Les hauteurs de combat ne demandent pas de saut amélioré."
+}

@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="8" height="16" tilewidth="16" tileheight="16" infinite="0" nextlayerid="8" nextobjectid="8">
+ <properties>
+  <property name="connector_id" value="C03_A03_A04" />
+  <property name="from_room" value="A03" />
+  <property name="to_room" value="A04" />
+  <property name="transition_kind" value="upper_archive_hatch" />
+  <property name="screen_effect" value="short_black" />
+  <property name="design_status" value="corridor_blockout_draft" />
+  <property name="decor" value="archive glass, quiet amber work lights" />
+ </properties>
+ <tileset firstgid="1" source="../../../tilesets/production/Zone01/terrain/terrain_core_v001.tsx" />
+ <tileset firstgid="17" source="../../../sprites/zone1/animations/doors/airlock_opening/airlock_opening_4f_v001.tsx" />
+ <tileset firstgid="21" source="../../../tilesets/production/Zone01/props/pipe_modules_v001.tsx" />
+ <tileset firstgid="24" source="../../../sprites/zone1/animations/objects/steam_vent_4f/steam_4f_v001.tsx" />
+ <tileset firstgid="28" source="../../../tilesets/production/Zone01/props/debris_scrap_16_v001.tsx" />
+ <imagelayer id="1" name="Reference only — corridor layout" visible="0">
+  <image source="C03_A03_A04_layout_v001.png" />
+ </imagelayer>
+ <layer id="2" name="Walkway — modular floor" width="8" height="16" visible="1">
+  <data encoding="csv">
+3,4,0,0,0,0,4,3,
+3,4,0,0,0,0,4,3,
+3,4,0,0,0,0,4,3,
+3,4,0,0,0,0,4,3,
+3,4,0,0,0,0,4,3,
+3,4,0,0,0,0,4,3,
+3,4,0,0,0,0,4,3,
+3,4,0,0,0,0,4,3,
+3,4,0,0,0,0,4,3,
+3,4,0,0,0,0,4,3,
+3,4,0,0,0,0,4,3,
+3,4,0,0,0,0,4,3,
+3,4,0,0,0,0,4,3,
+3,4,0,0,0,0,4,3,
+3,4,3,3,3,3,4,3,
+3,4,7,7,7,7,4,3
+</data>
+ </layer>
+ <layer id="3" name="Walls and ceiling — shell" width="8" height="16" visible="1">
+  <data encoding="csv">
+4,4,4,4,4,4,4,4,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+3,3,3,3,3,3,3,3
+</data>
+ </layer>
+ <layer id="4" name="Decor — per-corridor accents" width="8" height="16" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="5" name="Visuals" draworder="topdown">
+  <object id="1" name="Airlock_top_A03" class="AnimatedAirlock" x="32" y="0" width="64" height="96" gid="17">
+   <properties>
+    <property name="destination" value="A03" />
+    <property name="opens_automatically" value="True" />
+   </properties>
+  </object>
+  <object id="2" name="Airlock_bottom_A04" class="AnimatedAirlock" x="32" y="160" width="64" height="96" gid="17">
+   <properties>
+    <property name="destination" value="A04" />
+    <property name="opens_automatically" value="True" />
+   </properties>
+  </object>
+  <object id="7" name="ArchiveSteam_C03" class="CorridorProp" x="48" y="112" width="16" height="32" gid="24">
+   <properties>
+    <property name="collision" value="False" />
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="6" name="Transitions and spawn points" draworder="topdown">
+  <object id="3" name="Transition_top_to_A03" class="RoomTransition" x="32" y="0" width="64" height="16">
+   <properties>
+    <property name="destination" value="A03" />
+    <property name="connector" value="C03_A03_A04" />
+    <property name="trigger" value="overlap" />
+    <property name="door_kind" value="upper_archive_hatch" />
+    <property name="fade" value="short_black" />
+   </properties>
+  </object>
+  <object id="4" name="Spawn_top_A03" class="SpawnAnchor" x="96" y="16" width="16" height="16">
+   <properties>
+    <property name="anchor_id" value="C03_A03_A04_A03_Entry" />
+    <property name="facing" value="right" />
+   </properties>
+  </object>
+  <object id="5" name="Transition_bottom_to_A04" class="RoomTransition" x="32" y="240" width="64" height="16">
+   <properties>
+    <property name="destination" value="A04" />
+    <property name="connector" value="C03_A03_A04" />
+    <property name="trigger" value="overlap" />
+    <property name="door_kind" value="upper_archive_hatch" />
+    <property name="fade" value="short_black" />
+   </properties>
+  </object>
+  <object id="6" name="Spawn_bottom_A04" class="SpawnAnchor" x="32" y="240" width="16" height="16">
+   <properties>
+    <property name="anchor_id" value="C03_A03_A04_A04_Entry" />
+    <property name="facing" value="left" />
+   </properties>
+  </object>
+ </objectgroup>
+</map>

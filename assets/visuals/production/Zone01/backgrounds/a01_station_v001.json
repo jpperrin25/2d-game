@@ -1,0 +1,21 @@
+{
+  "id": "parallax_station_a01_v001",
+  "source": [
+    "Lot 2 parallax backgrounds",
+    "Zone A/A01 blueprint",
+    "A01 sky style reference"
+  ],
+  "size_px": [
+    512,
+    320
+  ],
+  "format": "RGBA PNG; transparent upper sky",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "sha256": "36919ea616749b05b3b8e57690b4081e8eadd522d691c792ea6ff99ed5e49b7b",
+  "status": "draft_review",
+  "map_attached": false,
+  "notes": "Separate distant station silhouette, previewed behind the mountain layer."
+}

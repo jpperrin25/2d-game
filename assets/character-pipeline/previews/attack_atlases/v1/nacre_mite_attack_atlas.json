@@ -1,0 +1,30 @@
+{
+  "character": "nacre_mite",
+  "category": "enemies",
+  "frame_size_px": {
+    "width": 64,
+    "height": 64
+  },
+  "columns": 4,
+  "rows": 1,
+  "sheet_size_px": {
+    "width": 256,
+    "height": 64
+  },
+  "atlas": "assets/character-pipeline/previews/attack_atlases/v1/nacre_mite_attack_atlas.png",
+  "contact_preview": "assets/character-pipeline/previews/attack_atlases/v1/nacre_mite_attack_contact.png",
+  "source_animations": [
+    {
+      "animation": "attack",
+      "source_frames": [
+        "assets/sprites/enemies/nacre_mite/attack/nacre_mite_attack_01.png",
+        "assets/sprites/enemies/nacre_mite/attack/nacre_mite_attack_02.png",
+        "assets/sprites/enemies/nacre_mite/attack/nacre_mite_attack_03.png",
+        "assets/sprites/enemies/nacre_mite/attack/nacre_mite_attack_04.png"
+      ],
+      "row": 0,
+      "columns": 4
+    }
+  ],
+  "notes": "Existing frames grouped for review only. Planned new attack patterns are not synthesized or implied complete."
+}
