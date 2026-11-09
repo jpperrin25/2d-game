@@ -1,0 +1,30 @@
+# Zone01_salle02
+
+Salle prévue : **Sas de contrôle**.
+
+- Référence d’ambiance : [`A02_visual_reference_v002.png`](../../visuals/production/Zone01/rooms/Zone01_salle02/concept/A02_visual_reference_v002.png)
+- Plan de platforming : [`A02_platforming_layout_v003.png`](./A02_platforming_layout_v003.png)
+- Coordonnées exactes (JSON) : `../../visuals/production/Zone01/rooms/Zone01_salle02/gameplay/A02_platforming_layout_v004.json`
+- Dimensions prévues : **minuscule — 24 × 14 tuiles** de 16 px.
+- Échelles : 2; trappes/chutes : 1; portes locales : 1.
+
+La référence d’ambiance n’est pas une planche de sprites. Les lots de décor et la carte Tiled sont préparés à partir des modules extraits, dans des versions séparées.
+
+## Assets placés / disponibles
+
+- Terrain et échelles : modules communs `assets/tilesets/production/Zone01/` (voir `ZONE01_SHARED_ASSET_KIT_v001.json`).
+- Props et terminaux : mêmes modules communs; détails par lot dans `assets/visuals/production/Zone01/rooms/Zone01_salle02/lots/`.
+- Les cartes TMX utilisent les tuiles terrain, les échelles et, pour A07–A09, le terminal/ascenseur. Les planches de référence restent dans leurs dossiers de source et ne sont pas modifiées.
+
+## Parcours et capacités
+
+La route principale est prévue pour course, saut simple et échelles. Aucune sortie principale ne demande la Morph Ball ni le double saut. Les détours de capacité sont optionnels et repérés comme `AbilityGate` dans Tiled. Les amplitudes sont estimées depuis les constantes actuelles du joueur; collisions et trajectoires devront être confirmées une fois la physique reliée.
+
+## Architecture Tiled v005
+
+Le fond plein cadre [`a02_room_backdrop_v001.png`](../../visuals/production/Zone01/rooms/Zone01_salle02/lots/Lot02_Parallax/a02_room_backdrop_v001.png) reprend la composition de A01 aux dimensions exactes (384 × 224 px). Le TMX sépare `Background — Far Scene`, `Background — Architecture`, `Ground`, `Structures`, `Ladders`, `Details`, `Gameplay`, `AnimatedProps` et le groupe `Collision` masqué. Les trous du parcours restent des ouvertures transparentes; les collisions ne sont pas dessinées dans le fond. Ouvrir la carte et confirmer la lecture visuelle dans Tiled.
+
+
+## Porte et parcours — révision v005
+
+Les ouvertures et sprites de porte sont centrés ensemble; pour les salles reliées par une porte latérale, le centre est à la même hauteur au-dessus du sol. Les portes hautes/basses utilisent un déclencheur placé sur le bon bord avec une zone d’approche de 5 tuiles. Le groupe `Collision` est masqué dans Tiled comme sur A01; les collisions d’ascenseur suivent l’objet animé correspondant. Les labels gris visibles sur tes captures sont des aides de l’éditeur Tiled, pas des éléments dessinés dans le jeu.

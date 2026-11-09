@@ -18,7 +18,7 @@ public class Player extends Entity {
     private final PlayerController controller;
     private final AnimationManager animationManager;
 
-    private final float groundY;
+    private float groundY;
 
     private boolean grounded = true;
     private boolean facingLeft = false;
@@ -72,9 +72,47 @@ public class Player extends Entity {
         animationManager.update(delta);
     }
 
+    public void updateIntroIdle(float delta) {
+        velocity.set(0f, 0f);
+        animationManager.setState(PlayerState.IDLE);
+        animationManager.update(delta);
+    }
+
+    public boolean hasHorizontalInput() {
+        return controller.getHorizontalDirection() != 0f;
+    }
+
+    /** Resets the player at an incoming Tiled anchor when loading another map. */
+    public void setMapPosition(float x, float y) {
+        groundY = y;
+        position.set(x, y);
+        velocity.set(0f, 0f);
+        grounded = true;
+    }
+
+    /** Walks the existing player sprite out of the capsule during the opening scene. */
+    public boolean walkOut(float delta, float targetX) {
+        float remaining = targetX - position.x;
+        if (remaining <= 0.5f) {
+            position.x = targetX;
+            velocity.x = 0f;
+            animationManager.setState(PlayerState.IDLE);
+            animationManager.update(delta);
+            return true;
+        }
+
+        float step = Math.min(WALK_SPEED * delta, remaining);
+        position.x += step;
+        velocity.x = step / Math.max(delta, 0.0001f);
+        facingLeft = false;
+        animationManager.setState(PlayerState.WALK);
+        animationManager.update(delta);
+        return position.x >= targetX;
+    }
+
     private void updateAnimationState(float direction) {
         if (!grounded) {
-            animationManager.setState(PlayerState.JUMP);
+            animationManager.setState(velocity.y > 0f ? PlayerState.JUMP : PlayerState.FALL);
         } else if (direction == 0f) {
             animationManager.setState(PlayerState.IDLE);
         } else if (controller.isRunning()) {

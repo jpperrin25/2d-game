@@ -24,10 +24,11 @@ public class AnimationManager {
     private float stateTime = 0f;
 
     public AnimationManager() {
-        loadAnimation(PlayerState.IDLE, "idle", "player_idle_", 4, 0.18f, true);
+        loadAnimation(PlayerState.IDLE, "idle", "player_idle_", 6, 0.18f, true);
         loadAnimation(PlayerState.WALK, "walk", "player_walk_", 8, 0.10f, true);
-        loadAnimation(PlayerState.RUN, "run", "player_run_", 8, 0.075f, true);
-        loadAnimation(PlayerState.JUMP, "jump", "player_jump_", 8, 0.10f, false);
+        loadAnimation(PlayerState.RUN, "run", "player_run_", 7, 0.075f, true);
+        loadAnimation(PlayerState.JUMP, "jump", "player_jump_", 7, 0.10f, false);
+        loadAnimation(PlayerState.FALL, "fall", "player_fall_", 5, 0.10f, false);
     }
 
     private void loadAnimation(
@@ -42,7 +43,7 @@ public class AnimationManager {
 
         for (int i = 0; i < frameCount; i++) {
             String filename = String.format("%s%02d.png", prefix, i + 1);
-            String path = "sprites/player/" + folder + "/" + filename;
+            String path = "sprites/player/normal/" + folder + "/" + filename;
 
             Texture texture = new Texture(Gdx.files.internal(path));
             texture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);

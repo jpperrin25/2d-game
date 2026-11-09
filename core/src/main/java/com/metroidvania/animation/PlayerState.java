@@ -4,5 +4,6 @@ public enum PlayerState {
     IDLE,
     WALK,
     RUN,
-    JUMP
+    JUMP,
+    FALL
 }
