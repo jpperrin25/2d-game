@@ -4,7 +4,9 @@ import com.badlogic.gdx.math.Vector2;
 
 public class Player extends Entity {
 
-    private float speed = 150f;
+    private float walkSpeed = 150f;
+    private float runSpeed = 250f;
+    private boolean isRunning;
     private float gravity = -1600f;
     private float jumpStrength = 540f;
     private boolean onGround;
@@ -13,7 +15,7 @@ public class Player extends Entity {
 
         super(position, width, height);
     }
- 
+
     @Override
     public void update(float delta) {
 
@@ -28,12 +30,20 @@ public class Player extends Entity {
         }
     }
 
+    public void setRunning(boolean running) {
+        this.isRunning = running;
+    }
+
     public void setDirection(float direction) {
-        velocity.x = direction * speed;
+        if (isRunning) {
+            velocity.x = direction * runSpeed;
+        } else {
+            velocity.x = direction * walkSpeed;
+        }
     }
 
     public void jump() {
-        
+
         if (onGround) {
             velocity.y = jumpStrength;
             onGround = false;

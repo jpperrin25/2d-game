@@ -15,6 +15,8 @@ public class PlayerController {
 
     public void update() {
 
+        player.setRunning(Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT));
+        
         if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
             player.setDirection(1); // Droite
         } else if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {

@@ -15,7 +15,7 @@ public abstract class Enemy extends Entity {
         super(position, width, height);
 
         this.health = health;
-        velocity.x = -speed;
+        
     }    
 
     public void takeDamage(int damage) {
@@ -34,20 +34,6 @@ public abstract class Enemy extends Entity {
         return health == 0;
     }
 
-    @Override
-    public void update(float delta) {
-
-        
-        position.x += velocity.x * delta;
-
-        if (position.x >= 400) {
-            position.x = 400;
-            velocity.x = -velocity.x;
-        }
-        else if (position.x <= 200) {
-            position.x = 200;
-            velocity.x = -velocity.x;
-        }
-    }   
+   
 } 
 
