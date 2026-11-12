@@ -17,6 +17,7 @@ import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.metroidvania.characters.Player;
+import com.metroidvania.physics.CollisionManager;
 import com.metroidvania.world.CompatibleTmxMapLoader;
 import com.metroidvania.world.GameMapRenderer;
 import com.metroidvania.world.MapCatalog;
@@ -63,10 +64,13 @@ public class GameScreen extends ScreenAdapter {
     private int[] foregroundLayers = new int[0];
     private String mapPath = "maps/Zone01_salle01/A01.tmx";
     private boolean introActive;
+    private CollisionManager collisionManager;
 
     public GameScreen() {
         batch = new SpriteBatch();
         map = new CompatibleTmxMapLoader().load(mapPath);
+        collisionManager = new CollisionManager(map);
+        collisionManager.loadCollisions();
         mapRenderer = new GameMapRenderer(map);
         updateMapDimensions();
         updateLayerGroups();
