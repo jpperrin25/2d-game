@@ -55,6 +55,7 @@ public class GameScreen extends ScreenAdapter {
     private float introTime = 0f;
     private float animationTime = 0f;
     private float transitionCooldown = 0f;
+    private boolean transitionLocked = false;
     private float mapWidth;
     private float mapHeight;
     private boolean waitingForMovementRelease;
@@ -104,7 +105,8 @@ public class GameScreen extends ScreenAdapter {
 
     private void setLayerVisible(String name, boolean visible) {
         MapLayer layer = map.getLayers().get(name);
-        if (layer != null) layer.setVisible(visible);
+        if (layer != null)
+            layer.setVisible(visible);
     }
 
     @Override
@@ -123,15 +125,24 @@ public class GameScreen extends ScreenAdapter {
         } else {
             if (waitingForMovementRelease) {
                 player.updateIntroIdle(safeDelta);
-                if (!player.hasHorizontalInput()) waitingForMovementRelease = false;
+                if (!player.hasHorizontalInput())
+                    waitingForMovementRelease = false;
             } else {
                 player.update(safeDelta, mapWidth);
             }
             transitionCooldown = Math.max(0f, transitionCooldown - safeDelta);
+
             collectOverlappingItems();
             activateNearbyTerminals();
-            if (transitionCooldown == 0f) enterOverlappingTransition();
-        }
+
+            if (transitionLocked && !isPlayerInsideTransition()) {
+            transitionLocked = false;
+            }
+
+            if (!transitionLocked && transitionCooldown == 0f) {
+            enterOverlappingTransition();
+            }
+        }    
 
         viewport.apply();
         OrthographicCamera camera = (OrthographicCamera) viewport.getCamera();
@@ -149,26 +160,34 @@ public class GameScreen extends ScreenAdapter {
         Gdx.gl.glClearColor(0.025f, 0.045f, 0.075f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        if (worldLayers.length > 0) mapRenderer.render(worldLayers);
+        if (worldLayers.length > 0)
+            mapRenderer.render(worldLayers);
 
         batch.begin();
         if (isA01Map()) {
             drawCapsule();
             drawAnimatedProps();
         }
-        if (!introActive || introTime >= 1.35f) player.render(batch);
+        if (!introActive || introTime >= 1.35f)
+            player.render(batch);
         batch.end();
 
-        if (foregroundLayers.length > 0) mapRenderer.render(foregroundLayers);
+        if (foregroundLayers.length > 0)
+            mapRenderer.render(foregroundLayers);
     }
 
     private void drawCapsule() {
         int frame;
-        if (!introActive) frame = 3;
-        else if (introTime < 0.80f) frame = 0;
-        else if (introTime < 1.10f) frame = 1;
-        else if (introTime < 1.40f) frame = 2;
-        else frame = 3;
+        if (!introActive)
+            frame = 3;
+        else if (introTime < 0.80f)
+            frame = 0;
+        else if (introTime < 1.10f)
+            frame = 1;
+        else if (introTime < 1.40f)
+            frame = 2;
+        else
+            frame = 3;
 
         batch.setColor(1f, 1f, 1f, 1f);
         batch.draw(capsuleFrames[frame], CAPSULE_X, GROUND_HEIGHT, CAPSULE_WIDTH, CAPSULE_HEIGHT);
@@ -185,7 +204,7 @@ public class GameScreen extends ScreenAdapter {
             float alpha = Math.max(0f, Math.min(fadeIn, fadeOut));
             batch.setColor(1f, 1f, 1f, alpha);
             batch.draw(steamAnimation.getKeyFrame(introTime - 1.20f), CAPSULE_X + 80f,
-                GROUND_HEIGHT, 16f, 32f);
+                    GROUND_HEIGHT, 16f, 32f);
             batch.setColor(1f, 1f, 1f, 1f);
         }
     }
@@ -222,7 +241,8 @@ public class GameScreen extends ScreenAdapter {
     private void collectOverlappingItems() {
         forEachMapObject(object -> {
             String action = MapCatalog.property(object, "action");
-            if (!"collect_security_key_a".equals(action) || preferences.getBoolean("securityKeyA", false)) return;
+            if (!"collect_security_key_a".equals(action) || preferences.getBoolean("securityKeyA", false))
+                return;
             if (overlapsPlayer(object)) {
                 preferences.putBoolean("securityKeyA", true).flush();
                 Gdx.app.log("GameScreen", "Security key A collected.");
@@ -231,26 +251,54 @@ public class GameScreen extends ScreenAdapter {
     }
 
     private void activateNearbyTerminals() {
-        if (!Gdx.input.isKeyJustPressed(Input.Keys.E)) return;
+        if (!Gdx.input.isKeyJustPressed(Input.Keys.E))
+            return;
         forEachMapObject(object -> {
-            if (!"activate_elevator_network".equals(MapCatalog.property(object, "action"))) return;
-            if (!overlapsPlayer(object, 96f) || !preferences.getBoolean("securityKeyA", false)) return;
+            if (!"activate_elevator_network".equals(MapCatalog.property(object, "action")))
+                return;
+            if (!overlapsPlayer(object, 96f) || !preferences.getBoolean("securityKeyA", false))
+                return;
             preferences.putBoolean("elevator_power", true).flush();
             Gdx.app.log("GameScreen", "Elevator network activated.");
         });
     }
 
-    private void enterOverlappingTransition() {
-        final MapObject[] selected = {null};
+    private boolean isPlayerInsideTransition() {
+
+        final boolean[] inside = { false };
+
         forEachMapObject(object -> {
-            if (selected[0] != null || object.getName() == null || !object.getName().startsWith("Exit")) return;
-            if (MapCatalog.property(object, "destination") == null || !overlapsPlayer(object)) return;
+
+            if (object.getName() == null ||
+                    !object.getName().startsWith("Exit")) {
+                return;
+            }
+
+            if (overlapsPlayer(object)) {
+                inside[0] = true;
+            }
+
+        });
+
+        return inside[0];
+    }
+
+    private void enterOverlappingTransition() {
+        final MapObject[] selected = { null };
+        forEachMapObject(object -> {
+            if (selected[0] != null || object.getName() == null || !object.getName().startsWith("Exit"))
+                return;
+            if (MapCatalog.property(object, "destination") == null || !overlapsPlayer(object))
+                return;
             String requirement = MapCatalog.property(object, "requires");
-            if ("elevator_power".equals(requirement) && !preferences.getBoolean("elevator_power", false)) return;
-            if ("securityKeyA".equals(requirement) && !preferences.getBoolean("securityKeyA", false)) return;
+            if ("elevator_power".equals(requirement) && !preferences.getBoolean("elevator_power", false))
+                return;
+            if ("securityKeyA".equals(requirement) && !preferences.getBoolean("securityKeyA", false))
+                return;
             selected[0] = object;
         });
-        if (selected[0] == null) return;
+        if (selected[0] == null)
+            return;
 
         MapObject transition = selected[0];
         String handoff = MapCatalog.property(transition, "handoff");
@@ -260,13 +308,15 @@ public class GameScreen extends ScreenAdapter {
         String destinationPath;
 
         if ("corridor_map".equals(handoff)) {
-            if (connector == null || connector.isBlank()) connector = MapCatalog.property(transition, "connector_id");
+            if (connector == null || connector.isBlank())
+                connector = MapCatalog.property(transition, "connector_id");
             destinationPath = MapCatalog.connectorPath(connector);
         } else if ("room_map".equals(handoff)) {
             String roomMap = MapCatalog.property(transition, "room_map");
             destinationPath = roomMap == null ? null : (roomMap.startsWith("maps/") ? roomMap : "maps/" + roomMap);
         } else if ("elevator_station_transfer".equals(handoff)) {
-            if (connector == null || connector.isBlank()) connector = MapCatalog.property(transition, "connector_id");
+            if (connector == null || connector.isBlank())
+                connector = MapCatalog.property(transition, "connector_id");
             destinationPath = MapCatalog.roomPath(destination);
             arrivalAnchor = MapCatalog.elevatorArrivalAnchor(connector, destination);
         } else {
@@ -307,6 +357,7 @@ public class GameScreen extends ScreenAdapter {
         player.setMapPosition(Math.max(0f, Math.min(mapWidth - PLAYER_SIZE, spawn[0])), spawn[1]);
         introActive = false;
         waitingForMovementRelease = true;
+        transitionLocked = true;
         transitionCooldown = 0.35f;
         Gdx.app.log("GameScreen", "Entered " + nextMapPath + " at " + anchorId);
     }
@@ -314,7 +365,8 @@ public class GameScreen extends ScreenAdapter {
     private void forEachMapObject(java.util.function.Consumer<MapObject> consumer) {
         for (int i = 0; i < map.getLayers().size(); i++) {
             MapLayer layer = map.getLayers().get(i);
-            for (int j = 0; j < layer.getObjects().getCount(); j++) consumer.accept(layer.getObjects().get(j));
+            for (int j = 0; j < layer.getObjects().getCount(); j++)
+                consumer.accept(layer.getObjects().get(j));
         }
     }
 
@@ -323,8 +375,10 @@ public class GameScreen extends ScreenAdapter {
     }
 
     private boolean overlapsPlayer(MapObject object, float margin) {
-        if (!(object instanceof RectangleMapObject rectangleObject)) return false;
-        Rectangle playerBounds = new Rectangle(player.getPosition().x, player.getPosition().y, PLAYER_SIZE, PLAYER_SIZE);
+        if (!(object instanceof RectangleMapObject rectangleObject))
+            return false;
+        Rectangle playerBounds = new Rectangle(player.getPosition().x, player.getPosition().y, PLAYER_SIZE,
+                PLAYER_SIZE);
         Rectangle target = rectangleObject.getRectangle();
         return playerBounds.overlaps(new Rectangle(target.x - margin, target.y - margin,
                 target.width + margin * 2f, target.height + margin * 2f));
