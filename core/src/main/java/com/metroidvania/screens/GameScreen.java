@@ -70,7 +70,6 @@ public class GameScreen extends ScreenAdapter {
         batch = new SpriteBatch();
         map = new CompatibleTmxMapLoader().load(mapPath);
         collisionManager = new CollisionManager(map);
-        collisionManager.loadCollisions();
         mapRenderer = new GameMapRenderer(map);
         updateMapDimensions();
         updateLayerGroups();
@@ -78,6 +77,7 @@ public class GameScreen extends ScreenAdapter {
         preferences = Gdx.app.getPreferences("ORPHEUS");
         introActive = !preferences.getBoolean(INTRO_PREFERENCE, false);
         player = new Player(introActive ? PLAYER_START_X : PLAYER_EXIT_X, GROUND_HEIGHT);
+        player.setCollisionManager(collisionManager);
 
         capsuleTexture = loadNearest("sprites/zone1/animations/objects/wake_capsule_4f/capsule_wakeup_4f_v001.png");
         terminalTexture = loadNearest("sprites/zone1/animations/objects/terminal_4f/terminal_states_4f_v001.png");
@@ -352,6 +352,7 @@ public class GameScreen extends ScreenAdapter {
         mapRenderer.dispose();
         map.dispose();
         map = nextMap;
+        collisionManager.setMap(map);
         mapPath = nextMapPath;
         mapRenderer = new GameMapRenderer(map);
         setLayerVisible("IntroSequence", false);

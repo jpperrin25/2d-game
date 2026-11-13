@@ -8,22 +8,24 @@ import com.badlogic.gdx.math.Rectangle;
 
 import java.util.ArrayList;
 
-import com.badlogic.gdx.Gdx;
-
 public class CollisionManager {
 
-    private TiledMap map;
     private MapLayer collisionLayer;
     private ArrayList<Rectangle> solidRectangles = new ArrayList<>();
 
     public CollisionManager(TiledMap map) {
 
-        this.map =  map;
-        collisionLayer = map.getLayers().get("Collision");
+        setMap(map);
 
     }
 
     public void loadCollisions() {
+
+        solidRectangles.clear();
+
+        if (collisionLayer == null) {
+            return;
+        }
 
         for (MapObject object: collisionLayer.getObjects()) {
 
@@ -33,10 +35,29 @@ public class CollisionManager {
 
                 solidRectangles.add(rectangle);
 
-                Gdx.app.log("CollisionManager", "Coordonné Y : " + rectangle.y);
-
             }
 
         }
+    }
+
+    public void setMap(TiledMap map) {
+
+        collisionLayer = map.getLayers().get("Collision");
+
+        loadCollisions();
+    }
+
+    public boolean hasCollision(Rectangle entityBounds) {
+
+        for (Rectangle rectangle : solidRectangles) {
+
+            if (rectangle.overlaps(entityBounds)) {
+                return true;
+
+            }
+        }
+
+        return false;
+
     }
 }

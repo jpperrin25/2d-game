@@ -1,6 +1,7 @@
 package com.metroidvania.characters;
 
 import com.badlogic.gdx.math.Vector2;
+import com.metroidvania.physics.CollisionManager;
 
 /** Shared position and velocity state for playable and enemy entities. */
 public abstract class Entity {
@@ -8,6 +9,7 @@ public abstract class Entity {
     protected final Vector2 velocity = new Vector2();
     protected float width;
     protected float height;
+    protected CollisionManager collisionManager;
 
     protected Entity(Vector2 initialPosition, float width, float height) {
         position.set(initialPosition);
@@ -31,5 +33,10 @@ public abstract class Entity {
 
     public float getHeight() {
         return height;
+    }
+
+    public void setCollisionManager(CollisionManager collisionManager){
+
+        this.collisionManager = collisionManager;
     }
 }

@@ -5,6 +5,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.metroidvania.animation.AnimationManager;
 import com.metroidvania.animation.PlayerState;
 import com.metroidvania.input.PlayerController;
+import com.badlogic.gdx.math.Rectangle;
 
 public class Player extends Entity {
     private static final float WIDTH = 64f;
@@ -53,7 +54,14 @@ public class Player extends Entity {
         }
         if (!grounded) velocity.y -= GRAVITY * delta;
 
-        position.mulAdd(velocity, delta);
+        float nextX = position.x + velocity.x * delta;
+        Rectangle nextBoundsX = new Rectangle(nextX, position.y, WIDTH, HEIGHT);
+
+        if ( !collisionManager.hasCollision(nextBoundsX) ) {
+            position.x = nextX;
+        }
+
+        position.y += velocity.y * delta;
         if (position.x < 0f) position.x = 0f;
         if (position.x > worldWidth - WIDTH) position.x = Math.max(0f, worldWidth - WIDTH);
         if (position.y <= groundY) {
@@ -134,4 +142,8 @@ public class Player extends Entity {
     public void dispose() {
         animationManager.dispose();
     }
+
+    
+
+    
 }
