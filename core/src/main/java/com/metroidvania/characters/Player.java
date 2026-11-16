@@ -43,8 +43,10 @@ public class Player extends Entity {
         boolean running = manualRunningSet ? manualRunning : controller.isRunning();
         velocity.x = direction * (running ? RUN_SPEED : WALK_SPEED);
 
-        if (direction < 0f) facingLeft = true;
-        else if (direction > 0f) facingLeft = false;
+        if (direction < 0f)
+            facingLeft = true;
+        else if (direction > 0f)
+            facingLeft = false;
 
         boolean jumpPressed = manualJumpRequested || controller.isJumpJustPressed();
         manualJumpRequested = false;
@@ -52,18 +54,28 @@ public class Player extends Entity {
             velocity.y = JUMP_SPEED;
             grounded = false;
         }
-        if (!grounded) velocity.y -= GRAVITY * delta;
+        if (!grounded)
+            velocity.y -= GRAVITY * delta;
 
         float nextX = position.x + velocity.x * delta;
-        Rectangle nextBoundsX = new Rectangle(nextX, position.y, WIDTH, HEIGHT);
+        Rectangle currentBounds = new Rectangle(position.x, position.y, WIDTH, HEIGHT);
+        Rectangle obstacle = collisionManager.getHorizontalCollision(currentBounds, nextX);
 
-        if ( !collisionManager.hasCollision(nextBoundsX) ) {
+        if (obstacle == null) {
             position.x = nextX;
+        } else {
+            if (velocity.x > 0) {
+                position.x = obstacle.x - WIDTH;
+            }else if (velocity.x < 0) {
+                position.x = obstacle.x + obstacle.width;
+            }
         }
 
         position.y += velocity.y * delta;
-        if (position.x < 0f) position.x = 0f;
-        if (position.x > worldWidth - WIDTH) position.x = Math.max(0f, worldWidth - WIDTH);
+        if (position.x < 0f)
+            position.x = 0f;
+        if (position.x > worldWidth - WIDTH)
+            position.x = Math.max(0f, worldWidth - WIDTH);
         if (position.y <= groundY) {
             position.y = groundY;
             velocity.y = 0f;
@@ -94,7 +106,9 @@ public class Player extends Entity {
         manualJumpRequested = false;
     }
 
-    /** Walks the existing player sprite out of the capsule during the opening scene. */
+    /**
+     * Walks the existing player sprite out of the capsule during the opening scene.
+     */
     public boolean walkOut(float delta, float targetX) {
         float remaining = targetX - position.x;
         if (remaining <= 0.5f) {
@@ -129,10 +143,14 @@ public class Player extends Entity {
     }
 
     private void updateAnimationState(float direction, boolean running) {
-        if (!grounded) animationManager.setState(velocity.y > 0f ? PlayerState.JUMP : PlayerState.FALL);
-        else if (direction == 0f) animationManager.setState(PlayerState.IDLE);
-        else if (running) animationManager.setState(PlayerState.RUN);
-        else animationManager.setState(PlayerState.WALK);
+        if (!grounded)
+            animationManager.setState(velocity.y > 0f ? PlayerState.JUMP : PlayerState.FALL);
+        else if (direction == 0f)
+            animationManager.setState(PlayerState.IDLE);
+        else if (running)
+            animationManager.setState(PlayerState.RUN);
+        else
+            animationManager.setState(PlayerState.WALK);
     }
 
     public void render(SpriteBatch batch) {
@@ -143,7 +161,4 @@ public class Player extends Entity {
         animationManager.dispose();
     }
 
-    
-
-    
 }

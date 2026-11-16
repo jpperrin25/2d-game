@@ -27,7 +27,7 @@ public class CollisionManager {
             return;
         }
 
-        for (MapObject object: collisionLayer.getObjects()) {
+        for (MapObject object : collisionLayer.getObjects()) {
 
             if (object instanceof RectangleMapObject rectangleMapObject) {
 
@@ -59,5 +59,31 @@ public class CollisionManager {
 
         return false;
 
+    }
+
+    public Rectangle getHorizontalCollision(Rectangle entityBounds, float nextX) {
+
+        float currentRight = entityBounds.x + entityBounds.width;
+        float nextRight = nextX + entityBounds.width;
+
+        for (Rectangle rectangle : solidRectangles) {
+
+            boolean verticalOverlap = entityBounds.y < rectangle.y + rectangle.height &&
+                    entityBounds.y + entityBounds.height > rectangle.y;
+
+            if (!verticalOverlap) {
+                continue;
+            }
+
+            if (nextX > entityBounds.x && currentRight <= rectangle.x && nextRight > rectangle.x) {
+
+                return rectangle;
+            }
+
+            if (nextX < entityBounds.x && entityBounds.x >= rectangle.x + rectangle.width && nextX < rectangle.x + rectangle.width) {
+                return rectangle;
+            }
+        }
+        return null;
     }
 }
