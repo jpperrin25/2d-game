@@ -80,9 +80,41 @@ public class CollisionManager {
                 return rectangle;
             }
 
-            if (nextX < entityBounds.x && entityBounds.x >= rectangle.x + rectangle.width && nextX < rectangle.x + rectangle.width) {
+            if (nextX < entityBounds.x && entityBounds.x >= rectangle.x + rectangle.width
+                    && nextX < rectangle.x + rectangle.width) {
                 return rectangle;
             }
+        }
+        return null;
+    }
+
+    public Rectangle getVerticalCollision(Rectangle entityBounds, float nextY) {
+
+        float currentBottom = entityBounds.y;
+        float currentTop = entityBounds.y + entityBounds.height;
+
+        float nextBottom = nextY;
+        float nextTop = nextY + entityBounds.height;
+
+        for (Rectangle rectangle : solidRectangles) {
+
+            boolean horizontalOverlap = 
+                entityBounds.x < rectangle.x + rectangle.width &&
+                entityBounds.x + entityBounds.width > rectangle.x;
+            
+            if (!horizontalOverlap) {
+                continue;
+            }    
+
+            if (nextY < entityBounds.y && currentBottom >= rectangle.y + rectangle.height && nextBottom < rectangle.y + rectangle.height) {
+                return rectangle;
+            }
+
+            if (nextY > entityBounds.y && currentTop <= rectangle.y && nextTop >= rectangle.y) {
+
+            return rectangle;
+            }
+
         }
         return null;
     }

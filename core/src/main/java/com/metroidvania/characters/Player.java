@@ -17,8 +17,7 @@ public class Player extends Entity {
 
     private final PlayerController controller;
     private final AnimationManager animationManager;
-    private float groundY;
-    private boolean grounded = true;
+    private boolean grounded = false;
     private boolean facingLeft;
     private boolean manualDirectionSet;
     private boolean manualRunningSet;
@@ -26,11 +25,11 @@ public class Player extends Entity {
     private float manualDirection;
     private boolean manualRunning;
 
-    public Player(float startX, float groundY) {
-        super(new Vector2(startX, groundY), WIDTH, HEIGHT);
+    public Player(float startX, float startY) {
+        super(new Vector2(startX, startY), WIDTH, HEIGHT);
         this.controller = new PlayerController();
         this.animationManager = new AnimationManager();
-        this.groundY = groundY;
+        
     }
 
     @Override
@@ -54,8 +53,8 @@ public class Player extends Entity {
             velocity.y = JUMP_SPEED;
             grounded = false;
         }
-        if (!grounded)
-            velocity.y -= GRAVITY * delta;
+        
+        velocity.y -= GRAVITY * delta;
 
         float nextX = position.x + velocity.x * delta;
         Rectangle currentBounds = new Rectangle(position.x, position.y, WIDTH, HEIGHT);
@@ -66,23 +65,42 @@ public class Player extends Entity {
         } else {
             if (velocity.x > 0) {
                 position.x = obstacle.x - WIDTH;
-            }else if (velocity.x < 0) {
+            } else if (velocity.x < 0) {
                 position.x = obstacle.x + obstacle.width;
             }
         }
 
-        position.y += velocity.y * delta;
-        if (position.x < 0f)
-            position.x = 0f;
-        if (position.x > worldWidth - WIDTH)
-            position.x = Math.max(0f, worldWidth - WIDTH);
-        if (position.y <= groundY) {
-            position.y = groundY;
-            velocity.y = 0f;
-            grounded = true;
-        }
+        float nextY = position.y + velocity.y * delta;
 
-        updateAnimationState(direction, running);
+        currentBounds.setPosition(position.x, position.y);
+
+        Rectangle verticalObstacle = collisionManager.getVerticalCollision(currentBounds, nextY);
+        grounded = false;
+
+        if (verticalObstacle == null) {
+            position.y = nextY;
+        } else {
+            if (velocity.y < 0) {
+                position.y = verticalObstacle.y + verticalObstacle.height;
+                velocity.y = 0f;
+                grounded = true;
+            } else if (velocity.y > 0) {
+                    position.y = verticalObstacle.y - HEIGHT;
+                    velocity.y = 0f;
+                }
+            }
+        
+        
+
+        if(position.x < 0f)
+           position.x = 0f;
+    
+        if(position.x > worldWidth-WIDTH)
+           position.x = Math.max(0f,worldWidth-WIDTH);
+    
+        
+
+    updateAnimationState(direction, running);
         animationManager.update(delta);
     }
 
@@ -98,10 +116,9 @@ public class Player extends Entity {
 
     /** Resets the player at an incoming Tiled anchor when loading another map. */
     public void setMapPosition(float x, float y) {
-        groundY = y;
         position.set(x, y);
         velocity.set(0f, 0f);
-        grounded = true;
+        grounded = false;
         manualDirectionSet = false;
         manualJumpRequested = false;
     }
