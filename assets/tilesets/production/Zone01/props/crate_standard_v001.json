@@ -1,0 +1,24 @@
+{
+  "id": "crate_standard_v001",
+  "source": [
+    "Lot 3 interactive objects/machines",
+    "terminal wall console style reference"
+  ],
+  "size_px": [
+    32,
+    32
+  ],
+  "tile_size_px": [
+    16,
+    16
+  ],
+  "format": "RGBA PNG + Tiled image-collection TSX + JSON",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "sha256": "6f00b042b93e1158f8e8e3426f62c19a2567df001b2fea7aa03c5cde6c915728",
+  "status": "draft_review",
+  "map_attached": false,
+  "notes": "Single 2×2 tile static prop. Centered on 32×32 canvas."
+}

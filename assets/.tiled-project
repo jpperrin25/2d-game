@@ -1,0 +1,10 @@
+{
+  "automappingRulesFile": "",
+  "commands": [],
+  "extensions": [],
+  "folders": [
+    { "path": "maps", "type": "map" },
+    { "path": "tilesets", "type": "tileset" }
+  ],
+  "objectTypes": []
+}

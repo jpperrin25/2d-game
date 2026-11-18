@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "character_id": "player",
+  "kind": "player",
+  "animation": "morph_roll",
+  "frame_size_px": [
+    64,
+    64
+  ],
+  "expected_frames": 5,
+  "filename_prefix": "player_morph_roll_",
+  "require_sequential_names": false,
+  "source": {
+    "type": "regions",
+    "file": "assets/sprites/player/Metroid-Style Pixel Art Spritesheet.png",
+    "regions": [
+      [
+        1110,
+        580,
+        1143,
+        610
+      ],
+      [
+        1166,
+        580,
+        1202,
+        610
+      ],
+      [
+        1225,
+        580,
+        1262,
+        610
+      ],
+      [
+        1290,
+        580,
+        1322,
+        610
+      ],
+      [
+        1349,
+        580,
+        1381,
+        610
+      ]
+    ],
+    "provenance": "Five rolling poses extracted from the supplied MORPH BALL ROLL panel; separate ground shadow pixels are excluded."
+  },
+  "normalization": {
+    "mode": "fixed_scale",
+    "alpha_threshold": 160,
+    "source_reference_height_px": 30,
+    "target_reference_height_px": 42,
+    "anchor": "bottom_center",
+    "anchor_px": [
+      32,
+      61
+    ],
+    "resampling": "nearest",
+    "alpha_output": "binary",
+    "remove_detached_alpha": true
+  },
+  "outputs": {
+    "processed_character_subdir": "player/normal",
+    "processed_frames": "assets/sprites",
+    "spritesheets": "assets/character-pipeline/spritesheets",
+    "contact_sheets": "assets/character-pipeline/contact-sheets",
+    "manifests": "assets/character-pipeline/manifests",
+    "reports": "assets/character-pipeline/reports",
+    "backups": "assets/character-pipeline/backups",
+    "preview_parent": "../previews/characters"
+  },
+  "contact_columns": 4,
+  "preview_scale": 4,
+  "gif_scale": 4,
+  "frame_duration_ms": 90
+}

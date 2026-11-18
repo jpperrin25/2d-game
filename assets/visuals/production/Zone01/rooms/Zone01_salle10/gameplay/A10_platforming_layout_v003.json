@@ -1,0 +1,168 @@
+{
+  "room_id": "A10",
+  "title": "Seuil des cavités",
+  "role": "Transition descendante vers les cavités organiques de la Zone B.",
+  "size_class": "medium_transition",
+  "dimensions_tiles": [
+    48,
+    28
+  ],
+  "tile_px": [
+    16,
+    16
+  ],
+  "dimensions_px": [
+    768,
+    448
+  ],
+  "floor_segments_x_tiles": [
+    [
+      0,
+      15
+    ],
+    [
+      21,
+      29
+    ],
+    [
+      37,
+      48
+    ]
+  ],
+  "platforms_x_y_length_tiles": [
+    [
+      5,
+      7,
+      8,
+      "ledge"
+    ],
+    [
+      14,
+      8,
+      9,
+      "ledge"
+    ],
+    [
+      24,
+      5,
+      9,
+      "organic"
+    ],
+    [
+      34,
+      8,
+      8,
+      "organic"
+    ],
+    [
+      40,
+      4,
+      7,
+      "organic"
+    ]
+  ],
+  "exits": [
+    {
+      "side": "left",
+      "position_tile": 1,
+      "height_tiles": 6,
+      "destination": "A09",
+      "door_kind": "standard_door",
+      "requires": "none"
+    },
+    {
+      "side": "bottom",
+      "position_tile": 29,
+      "height_tiles": 7,
+      "destination": "ZONE B",
+      "door_kind": "drop_exit",
+      "requires": "none"
+    }
+  ],
+  "ladders": [
+    {
+      "x_tile": 19,
+      "bottom_y_tile": 4,
+      "height_tiles": 8,
+      "system": "standard",
+      "label": "ÉCHELLE DU SAS"
+    }
+  ],
+  "drop_chutes": [
+    {
+      "x_tile": 15,
+      "top_y_tile": 10,
+      "height_tiles": 10,
+      "destination": "CHUTE VERS SAS BAS",
+      "one_way": true
+    }
+  ],
+  "local_doors": [],
+  "markers": [
+    {
+      "type": "SEAL",
+      "x_tile": 38,
+      "y_tile": 2,
+      "label": "SAS BIOLOGIQUE"
+    }
+  ],
+  "main_route_points_tiles": [
+    [
+      2,
+      4
+    ],
+    [
+      8,
+      8
+    ],
+    [
+      15,
+      9
+    ],
+    [
+      22,
+      6
+    ],
+    [
+      28,
+      6
+    ],
+    [
+      31,
+      16
+    ],
+    [
+      33,
+      9
+    ],
+    [
+      40,
+      9
+    ],
+    [
+      46,
+      4
+    ]
+  ],
+  "optional_routes_points_tiles": [
+    [
+      [
+        34,
+        9
+      ],
+      [
+        37,
+        14
+      ],
+      [
+        41,
+        19
+      ]
+    ]
+  ],
+  "combat_zone_tiles": null,
+  "interactions": [],
+  "movement_assumption": "Current Player constants imply a theoretical jump peak near 84 logical px (about 5.25 tiles); main-route rises target 4 tiles or less and pit gaps target 7 tiles or less. This is a kinematic estimate; verify with in-game collisions and real movement before extraction. No unearned ability is required on the main route.",
+  "status": "platforming_blockout_review",
+  "visual_reference_only": "The room mood art is dimmed behind exact grid geometry; it is not a final game background."
+}

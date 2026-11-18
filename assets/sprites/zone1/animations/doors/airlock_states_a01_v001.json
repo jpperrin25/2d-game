@@ -1,0 +1,44 @@
+{
+  "id": "airlock_states_a01_v001",
+  "states": {
+    "locked": {
+      "frames": [
+        "assets/sprites/zone1/animations/doors/airlock_locked/frame_01_locked_v001.png"
+      ],
+      "loop": true
+    },
+    "opening": {
+      "frames": [
+        "assets/sprites/zone1/animations/doors/airlock_opening/frame_01_closed_v001.png",
+        "assets/sprites/zone1/animations/doors/airlock_opening/frame_02_opening_v001.png",
+        "assets/sprites/zone1/animations/doors/airlock_opening/frame_03_opening_v001.png",
+        "assets/sprites/zone1/animations/doors/airlock_opening/frame_04_open_v001.png"
+      ],
+      "loop": false,
+      "fps": 8
+    },
+    "open": {
+      "frames": [
+        "assets/sprites/zone1/animations/doors/airlock_opening/frame_04_open_v001.png"
+      ],
+      "loop": true
+    },
+    "closing": {
+      "frames": [
+        "assets/sprites/zone1/animations/doors/airlock_opening/frame_04_open_v001.png",
+        "assets/sprites/zone1/animations/doors/airlock_opening/frame_03_opening_v001.png",
+        "assets/sprites/zone1/animations/doors/airlock_opening/frame_02_opening_v001.png",
+        "assets/sprites/zone1/animations/doors/airlock_opening/frame_01_closed_v001.png"
+      ],
+      "loop": false,
+      "fps": 8
+    }
+  },
+  "frame_size_px": [
+    64,
+    96
+  ],
+  "status": "draft_review",
+  "map_attached": false,
+  "notes": "Closing reuses the opening frames in reverse order; no duplicate source pixels."
+}

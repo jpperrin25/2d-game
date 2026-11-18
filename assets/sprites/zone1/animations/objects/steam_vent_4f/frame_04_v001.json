@@ -1,0 +1,20 @@
+{
+  "id": "steam_loop_f04_v001",
+  "source": [
+    "Lot 4 foreground/immersion",
+    "Zone01 midground/style reference"
+  ],
+  "size_px": [
+    16,
+    32
+  ],
+  "format": "RGBA PNG individual LibGDX animation frame",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "sha256": "a22cff1350cbf19195d1f321de7b383b51f8f8d5313d56783aede3d946bae870",
+  "status": "draft_review",
+  "map_attached": false,
+  "notes": "Steam vent animation frame 4/4; fixed vent base aligned to bottom baseline."
+}

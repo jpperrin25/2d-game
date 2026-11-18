@@ -1,0 +1,24 @@
+{
+  "id": "steam_loop_a01_v001",
+  "size_px": [
+    64,
+    32
+  ],
+  "frame_size_px": [
+    16,
+    32
+  ],
+  "frame_count": 4,
+  "fps": 6,
+  "loop": true,
+  "format": "RGBA PNG horizontal strip for LibGDX Animation<TextureRegion>",
+  "frames": [
+    "assets/sprites/zone1/animations/objects/steam_vent_4f/frame_01_v001.png",
+    "assets/sprites/zone1/animations/objects/steam_vent_4f/frame_02_v001.png",
+    "assets/sprites/zone1/animations/objects/steam_vent_4f/frame_03_v001.png",
+    "assets/sprites/zone1/animations/objects/steam_vent_4f/frame_04_v001.png"
+  ],
+  "sha256": "1a34555b84dc885548b013853222714e39d62fe219bf1795f6ea5a0d1929a426",
+  "status": "draft_review",
+  "map_attached": false
+}

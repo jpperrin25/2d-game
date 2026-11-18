@@ -1,0 +1,50 @@
+{
+  "created_utc": "20261106T101650Z",
+  "files": [
+    {
+      "original": "assets/sprites/enemies/glasswing_drifter/attack/glasswing_drifter_attack_01.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/attack/20261106T101650Z/assets/sprites/enemies/glasswing_drifter/attack/glasswing_drifter_attack_01.png",
+      "sha256": "4833af76fbe4116db3d2b98bf715676c8d5c5deacb8ca13cfbccd4a96e8cfd88"
+    },
+    {
+      "original": "assets/sprites/enemies/glasswing_drifter/attack/glasswing_drifter_attack_02.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/attack/20261106T101650Z/assets/sprites/enemies/glasswing_drifter/attack/glasswing_drifter_attack_02.png",
+      "sha256": "38ad61393e0344c07a42a8d37c58c63cb5870db00bfff8558af1d457e2217909"
+    },
+    {
+      "original": "assets/sprites/enemies/glasswing_drifter/attack/glasswing_drifter_attack_03.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/attack/20261106T101650Z/assets/sprites/enemies/glasswing_drifter/attack/glasswing_drifter_attack_03.png",
+      "sha256": "09981bf1b95a998973d61451163066d72e83fe3413cd1730bcd937c7da1c89d2"
+    },
+    {
+      "original": "assets/sprites/enemies/glasswing_drifter/attack/glasswing_drifter_attack_04.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/attack/20261106T101650Z/assets/sprites/enemies/glasswing_drifter/attack/glasswing_drifter_attack_04.png",
+      "sha256": "2eb115db707ee2bd3bd72cc99a6c7e3e0ce7caf517fd59a6d38ca5ff89250d2d"
+    },
+    {
+      "original": "assets/character-pipeline/spritesheets/enemies/glasswing_drifter/glasswing_drifter_attack.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/attack/20261106T101650Z/assets/character-pipeline/spritesheets/enemies/glasswing_drifter/glasswing_drifter_attack.png",
+      "sha256": "a90a47e9b92b8a4d0cd6093c6f1840d4b83014dfe04d66c757a785b495cce4d3"
+    },
+    {
+      "original": "assets/character-pipeline/contact-sheets/enemies/glasswing_drifter/glasswing_drifter_attack_contact.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/attack/20261106T101650Z/assets/character-pipeline/contact-sheets/enemies/glasswing_drifter/glasswing_drifter_attack_contact.png",
+      "sha256": "b6bea3ef5a518c9786b80bd23ccddaa7e114f6f6213045752b561d366803de64"
+    },
+    {
+      "original": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/previews/characters/enemies/glasswing_drifter/attack.gif",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/attack/20261106T101650Z/external/attack.gif",
+      "sha256": "79b5206a56f136681117ee7080b423381e0b2d4282cee656b23294550b0175d4"
+    },
+    {
+      "original": "assets/character-pipeline/manifests/enemies/glasswing_drifter_attack.json",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/attack/20261106T101650Z/assets/character-pipeline/manifests/enemies/glasswing_drifter_attack.json",
+      "sha256": "e706c3591eb302af52197c475bcb1efb0157a634964e772f8cbf6e5db4dcee28"
+    },
+    {
+      "original": "assets/character-pipeline/reports/enemies/glasswing_drifter_attack_validation.md",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/attack/20261106T101650Z/assets/character-pipeline/reports/enemies/glasswing_drifter_attack_validation.md",
+      "sha256": "36c567cacd18a558074cdfb27bfe15398c3163454526e5c87e1ba1cd8f4e2c4c"
+    }
+  ]
+}

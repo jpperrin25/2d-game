@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "validated",
+  "character_id": "nacre_weaver",
+  "kind": "miniboss",
+  "animation": "stagger",
+  "source": {
+    "type": "regions",
+    "provenance": "Original generated concept sheet by OpenAI ImageGen; SHA-256 ca2b11432bd7025627fbe2277ac88cebf7fbf1662de8a867b8e7d1688e8f22db; row 5/6 (sac faible exposé). Grid boundaries measured from the 1024x1536 source, not inferred at runtime.",
+    "records": [
+      {
+        "path": "assets/character-pipeline/sources/enemies/nacre_weaver/nacre_weaver_full_sheet_concept_v1.png",
+        "sha256": "ca2b11432bd7025627fbe2277ac88cebf7fbf1662de8a867b8e7d1688e8f22db",
+        "format": "PNG",
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "alpha_channel": true,
+        "opaque_bounds_xyxy": [
+          0,
+          23,
+          1024,
+          1536
+        ],
+        "regions_xyxy": [
+          [
+            0,
+            1024,
+            256,
+            1280
+          ],
+          [
+            256,
+            1024,
+            512,
+            1280
+          ],
+          [
+            512,
+            1024,
+            768,
+            1280
+          ],
+          [
+            768,
+            1024,
+            1024,
+            1280
+          ]
+        ],
+        "normalization": {
+          "mode": "fit_content",
+          "alpha_threshold": 80,
+          "fit_within_px": [
+            120,
+            120
+          ],
+          "anchor": "center",
+          "resampling": "nearest",
+          "alpha_output": "preserve",
+          "remove_detached_alpha": false
+        }
+      }
+    ]
+  },
+  "frame_offsets_px": null,
+  "checks": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "alpha": "present",
+    "frame_size_px": [
+      128,
+      128
+    ],
+    "frame_count": 4,
+    "grid_alignment": "explicit verified source regions",
+    "source_unchanged": true
+  },
+  "outputs": {
+    "processed_frames": [
+      "assets/sprites/enemies/nacre_weaver/stagger/nacre_weaver_stagger_01.png",
+      "assets/sprites/enemies/nacre_weaver/stagger/nacre_weaver_stagger_02.png",
+      "assets/sprites/enemies/nacre_weaver/stagger/nacre_weaver_stagger_03.png",
+      "assets/sprites/enemies/nacre_weaver/stagger/nacre_weaver_stagger_04.png"
+    ],
+    "spritesheet": "assets/character-pipeline/spritesheets/enemies/nacre_weaver/nacre_weaver_stagger.png",
+    "contact_sheet": "assets/character-pipeline/contact-sheets/enemies/nacre_weaver/nacre_weaver_stagger_contact.png",
+    "gif_preview": "/home/cobras/pré-msc jean-philippe perrin/2D Game/previews/characters/enemies/nacre_weaver/stagger.gif",
+    "validation_report": "assets/character-pipeline/reports/enemies/nacre_weaver_stagger_validation.md"
+  },
+  "backup_created": null
+}

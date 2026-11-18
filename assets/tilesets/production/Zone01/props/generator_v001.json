@@ -1,0 +1,24 @@
+{
+  "id": "machine_generator_v001",
+  "source": [
+    "Lot 3 interactive objects/machines",
+    "terminal wall console style reference"
+  ],
+  "size_px": [
+    64,
+    64
+  ],
+  "tile_size_px": [
+    16,
+    16
+  ],
+  "format": "RGBA PNG + Tiled image-collection TSX + JSON",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "sha256": "0649333208c46d475f15948eea50f1945b0983322132353cdf374e51a1755111",
+  "status": "draft_review",
+  "map_attached": false,
+  "notes": "Single 4×4 tile static generator prop."
+}

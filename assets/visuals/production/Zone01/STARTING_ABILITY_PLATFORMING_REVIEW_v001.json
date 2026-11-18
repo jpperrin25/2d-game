@@ -1,0 +1,84 @@
+{
+  "id": "Zone01_starting_ability_platforming_review_v001",
+  "status": "authoring_review_draft_not_runtime_verified",
+  "starting_abilities": [
+    "walk",
+    "run",
+    "single_jump",
+    "standard_ladder",
+    "ice_ladder_if_already_available"
+  ],
+  "not_available_at_zone1_start": [
+    "morph_ball",
+    "double_jump"
+  ],
+  "movement_source": "core/src/main/java/com/metroidvania/characters/Player.java",
+  "current_player_parameters": {
+    "walk_speed_px_s": 150,
+    "run_speed_px_s": 260,
+    "single_jump_speed_px_s": 430,
+    "gravity_px_s2": 1100,
+    "sprite_width_px": 64,
+    "sprite_height_px": 64
+  },
+  "derived_kinematic_estimates": {
+    "jump_peak_px": 84.0,
+    "same_height_air_time_s": 0.782,
+    "same_height_run_distance_px": 203.3,
+    "same_height_walk_distance_px": 117.3
+  },
+  "design_clearance_rules": {
+    "unsupported_floor_gap_tiles_target_max": 6,
+    "jump_up_without_ladder_target_max_tiles": 4,
+    "higher_rises_use_ladder_or_intermediate_platform": true,
+    "player_sprite_dimensions_are_not_a_collision_box": true
+  },
+  "global_rule": "No required room exit or main-route passage depends on morph ball or double jump. Those upgrades unlock only marked optional branches.",
+  "room_optional_gates": {
+    "A02": [
+      {
+        "id": "OptionalGalleryGate_A02",
+        "requires": "morph_ball",
+        "purpose": "future maintenance gallery"
+      }
+    ],
+    "A03": [
+      {
+        "id": "OptionalLowerHubLift_A03",
+        "requires": "elevator_power",
+        "purpose": "optional lower maintenance lift"
+      }
+    ],
+    "A04": [],
+    "A05": [],
+    "A06": [
+      {
+        "id": "OptionalServiceCrawl_A06",
+        "requires": "double_jump",
+        "purpose": "upper maintenance shortcut"
+      }
+    ],
+    "A07": [],
+    "A08": [],
+    "A09": [
+      {
+        "id": "OptionalCargoLoft_A09",
+        "requires": "double_jump",
+        "purpose": "upper freight cache"
+      }
+    ],
+    "A10": [
+      {
+        "id": "OptionalRootCrawl_A10",
+        "requires": "morph_ball",
+        "purpose": "optional root passage"
+      }
+    ]
+  },
+  "verification_limits": "Kinematic values are calculated from current Player constants. Runtime has no map collision/ladder implementation yet; validate actual hitboxes and jump arcs in-game after map loading and physics are connected.",
+  "key_progression": {
+    "A02": "collect securityKeyA on the main route",
+    "A07": "activate elevator terminal; requires securityKeyA and sets elevator_power",
+    "A08_A09": "elevator route requires elevator_power; uses existing terminal interaction animation"
+  }
+}

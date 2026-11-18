@@ -1,0 +1,24 @@
+{
+  "id": "airlock_closing_4f_v001",
+  "size_px": [
+    256,
+    96
+  ],
+  "frame_size_px": [
+    64,
+    96
+  ],
+  "frame_count": 4,
+  "fps": 8,
+  "loop": false,
+  "format": "RGBA PNG horizontal strip for LibGDX Animation<TextureRegion>",
+  "frames": [
+    "assets/sprites/zone1/animations/doors/airlock_opening/frame_04_open_v001.png",
+    "assets/sprites/zone1/animations/doors/airlock_opening/frame_03_opening_v001.png",
+    "assets/sprites/zone1/animations/doors/airlock_opening/frame_02_opening_v001.png",
+    "assets/sprites/zone1/animations/doors/airlock_opening/frame_01_closed_v001.png"
+  ],
+  "sha256": "c082c45afed7947b9b2543d637a4feaf456610761be9614dba3e453b5954a7ee",
+  "status": "draft_review",
+  "map_attached": false
+}

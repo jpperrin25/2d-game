@@ -1,0 +1,19 @@
+{
+  "id": "plate_shard_16_v001",
+  "source": [
+    "Lot 4 foreground/immersion",
+    "Zone01 DA"
+  ],
+  "size_px": [
+    16,
+    16
+  ],
+  "format": "RGBA PNG + JSON metadata",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "sha256": "5ab2869ebe1e901c1f6132b908b7f9292f75765e64312a01249f8b0007cbf022",
+  "status": "draft_review",
+  "map_attached": false
+}

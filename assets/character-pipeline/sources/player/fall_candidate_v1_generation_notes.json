@@ -1,0 +1,26 @@
+{
+  "asset": "player/fall candidate v1",
+  "tool": "built-in image generation",
+  "source_sheet": "assets/character-pipeline/sources/player/fall_candidate_v1_source.png",
+  "source_sheet_sha256": "7361132f530349b844cb77356ed681fd8dcc02290e492697690478fce927b66c",
+  "reference": "Existing player animation contact sheet from the SYNC project, used for character colors, shape language, and pixel-art style.",
+  "layout": {
+    "columns": 4,
+    "rows": 2,
+    "column_edges_px": [0, 444, 887, 1331, 1774],
+    "row_edges_px": [0, 444, 887],
+    "order": "row-major"
+  },
+  "normalization": {
+    "canvas_px": [64, 64],
+    "alpha_threshold": 96,
+    "fit_within_px": [50, 58],
+    "anchor": "bottom-center",
+    "anchor_px": [32, 61],
+    "resampling": "lanczos",
+    "alpha_output": "binary",
+    "remove_detached_alpha": true,
+    "palette": "original generated colors retained; no palette quantization"
+  },
+  "status": "candidate pending visual approval"
+}

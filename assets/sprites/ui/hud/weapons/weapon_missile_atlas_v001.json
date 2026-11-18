@@ -1,0 +1,27 @@
+{
+  "asset_id": "weapon_missile_panel",
+  "cell_size_px": [
+    16,
+    16
+  ],
+  "modules": [
+    "plasma_cannon_icon",
+    "missile_icon",
+    "ammo_pickup_icon",
+    "digit_0",
+    "digit_1",
+    "digit_2",
+    "digit_3",
+    "digit_4"
+  ],
+  "columns": 8,
+  "rows": 1,
+  "missile_capacity": 4,
+  "ammo_count_separate_from_unlock": true,
+  "source_svg": "assets/character-pipeline/sources/ui/hud/weapons/weapon_missile_atlas_v001.svg",
+  "spritesheet": "assets/sprites/ui/hud/weapons/weapon_missile_atlas_v001.png",
+  "sheet_size_px": [
+    128,
+    16
+  ]
+}

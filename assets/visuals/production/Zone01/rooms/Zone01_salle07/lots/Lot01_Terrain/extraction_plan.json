@@ -1,0 +1,41 @@
+{
+  "room_id": "A07",
+  "lot": "Lot 1 — Terrain et architecture",
+  "status": "shared_modular_assets_staged_room_specific_gaps_open",
+  "source_concept": "../../concept/A07_concept_source_v001.png",
+  "target_room_px": [
+    1024,
+    512
+  ],
+  "target_tile_px": [
+    16,
+    16
+  ],
+  "scope": [
+    "Tuiles de sol, murs, plafonds et raccords",
+    "Seuils, cadres, angles et plateformes",
+    "Grille finale 16×16 px; modules répétés et coins séparés"
+  ],
+  "room_specific_items": "sol de salle machine, cadre de puits, rails, bordures de plateforme, escaliers de service",
+  "rules": [
+    "Keep all original concept sources unchanged.",
+    "Extract one source piece at a time; keep transparent backgrounds for props and foreground.",
+    "Do not claim Tiled/LibGDX readiness until pixel bounds, alpha, grid alignment and TSX/PNG links are checked.",
+    "No character or enemy frames in this bundle."
+  ],
+  "next_step": "Use approved shared modular extractions where available; list any room-specific visual gaps for later extraction.",
+  "platforming_layout": "../../gameplay/A07_platforming_layout_v003.json",
+  "shared_assets_available": [
+    "assets/tilesets/production/Zone01/terrain/terrain_core_v001.png",
+    "assets/tilesets/production/Zone01/terrain/floor_panel_2x2_v001.png",
+    "assets/tilesets/production/Zone01/terrain/floor_safety_panel_2x2_v001.png",
+    "assets/tilesets/production/Zone01/terrain/grate_surface_16_v001.png",
+    "assets/tilesets/production/Zone01/terrain/platform_lip_32x16_v001.png",
+    "assets/tilesets/production/Zone01/traversal/ladder_core_v001.png"
+  ],
+  "asset_kit_manifest": "../../../../ZONE01_SHARED_ASSET_KIT_v001.json",
+  "placed_in_tmx": [
+    "terrain_core platforms",
+    "platform_lip"
+  ]
+}

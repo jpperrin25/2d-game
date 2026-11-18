@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "validated",
+  "character_id": "cryo_warden",
+  "kind": "miniboss",
+  "animation": "slam",
+  "source": {
+    "type": "regions",
+    "provenance": "Original generated concept sheet by OpenAI ImageGen; SHA-256 ec7f68853ccbf14d7cc3bfa5a0b3cc717a453bdd6bd7d401cae47e74d49faa6b; row 4/6 (impact au sol). Grid boundaries measured from the 1024x1536 source, not inferred at runtime.",
+    "records": [
+      {
+        "path": "assets/character-pipeline/sources/enemies/cryo_warden/cryo_warden_full_sheet_concept_v1.png",
+        "sha256": "ec7f68853ccbf14d7cc3bfa5a0b3cc717a453bdd6bd7d401cae47e74d49faa6b",
+        "format": "PNG",
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "alpha_channel": true,
+        "opaque_bounds_xyxy": [
+          0,
+          23,
+          1024,
+          1536
+        ],
+        "regions_xyxy": [
+          [
+            0,
+            768,
+            256,
+            1024
+          ],
+          [
+            256,
+            768,
+            512,
+            1024
+          ],
+          [
+            512,
+            768,
+            768,
+            1024
+          ],
+          [
+            768,
+            768,
+            1024,
+            1024
+          ]
+        ],
+        "normalization": {
+          "mode": "fit_content",
+          "alpha_threshold": 80,
+          "fit_within_px": [
+            120,
+            120
+          ],
+          "anchor": "center",
+          "resampling": "nearest",
+          "alpha_output": "preserve",
+          "remove_detached_alpha": false
+        }
+      }
+    ]
+  },
+  "frame_offsets_px": null,
+  "checks": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "alpha": "present",
+    "frame_size_px": [
+      128,
+      128
+    ],
+    "frame_count": 4,
+    "grid_alignment": "explicit verified source regions",
+    "source_unchanged": true
+  },
+  "outputs": {
+    "processed_frames": [
+      "assets/sprites/enemies/cryo_warden/slam/cryo_warden_slam_01.png",
+      "assets/sprites/enemies/cryo_warden/slam/cryo_warden_slam_02.png",
+      "assets/sprites/enemies/cryo_warden/slam/cryo_warden_slam_03.png",
+      "assets/sprites/enemies/cryo_warden/slam/cryo_warden_slam_04.png"
+    ],
+    "spritesheet": "assets/character-pipeline/spritesheets/enemies/cryo_warden/cryo_warden_slam.png",
+    "contact_sheet": "assets/character-pipeline/contact-sheets/enemies/cryo_warden/cryo_warden_slam_contact.png",
+    "gif_preview": "/home/cobras/pré-msc jean-philippe perrin/2D Game/previews/characters/enemies/cryo_warden/slam.gif",
+    "validation_report": "assets/character-pipeline/reports/enemies/cryo_warden_slam_validation.md"
+  },
+  "backup_created": null
+}

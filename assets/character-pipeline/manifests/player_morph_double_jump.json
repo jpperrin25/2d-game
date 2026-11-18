@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "status": "validated",
+  "character_id": "player",
+  "kind": "player",
+  "animation": "morph_double_jump",
+  "source": {
+    "type": "regions",
+    "provenance": "Uses the verified Morph Ball roll poses; two vertical arcs are recorded as per-frame offsets.",
+    "records": [
+      {
+        "path": "assets/sprites/player/Metroid-Style Pixel Art Spritesheet.png",
+        "sha256": "61cd8c1686bd2eb7e3319f9c5456f58f3fee7e0cf3df946750743d22dd35fe47",
+        "format": "PNG",
+        "width": 1774,
+        "height": 887,
+        "mode": "RGBA",
+        "alpha_channel": true,
+        "opaque_bounds_xyxy": [
+          0,
+          0,
+          1774,
+          887
+        ],
+        "regions_xyxy": [
+          [
+            1110,
+            580,
+            1143,
+            610
+          ],
+          [
+            1166,
+            580,
+            1202,
+            610
+          ],
+          [
+            1225,
+            580,
+            1262,
+            610
+          ],
+          [
+            1290,
+            580,
+            1322,
+            610
+          ],
+          [
+            1349,
+            580,
+            1381,
+            610
+          ],
+          [
+            1110,
+            580,
+            1143,
+            610
+          ],
+          [
+            1166,
+            580,
+            1202,
+            610
+          ],
+          [
+            1225,
+            580,
+            1262,
+            610
+          ],
+          [
+            1290,
+            580,
+            1322,
+            610
+          ],
+          [
+            1349,
+            580,
+            1381,
+            610
+          ]
+        ],
+        "normalization": {
+          "mode": "fixed_scale",
+          "alpha_threshold": 160,
+          "source_reference_height_px": 30,
+          "target_reference_height_px": 42,
+          "anchor": "bottom_center",
+          "anchor_px": [
+            32,
+            61
+          ],
+          "resampling": "nearest",
+          "alpha_output": "binary",
+          "remove_detached_alpha": true
+        }
+      }
+    ]
+  },
+  "frame_offsets_px": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      -5
+    ],
+    [
+      0,
+      -10
+    ],
+    [
+      0,
+      -4
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      -7
+    ],
+    [
+      0,
+      -14
+    ],
+    [
+      0,
+      -18
+    ],
+    [
+      0,
+      -10
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "checks": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "alpha": "present",
+    "frame_size_px": [
+      64,
+      64
+    ],
+    "frame_count": 10,
+    "grid_alignment": "explicit verified source regions",
+    "source_unchanged": true
+  },
+  "outputs": {
+    "processed_frames": [
+      "assets/sprites/player/normal/morph_double_jump/player_morph_double_jump_01.png",
+      "assets/sprites/player/normal/morph_double_jump/player_morph_double_jump_02.png",
+      "assets/sprites/player/normal/morph_double_jump/player_morph_double_jump_03.png",
+      "assets/sprites/player/normal/morph_double_jump/player_morph_double_jump_04.png",
+      "assets/sprites/player/normal/morph_double_jump/player_morph_double_jump_05.png",
+      "assets/sprites/player/normal/morph_double_jump/player_morph_double_jump_06.png",
+      "assets/sprites/player/normal/morph_double_jump/player_morph_double_jump_07.png",
+      "assets/sprites/player/normal/morph_double_jump/player_morph_double_jump_08.png",
+      "assets/sprites/player/normal/morph_double_jump/player_morph_double_jump_09.png",
+      "assets/sprites/player/normal/morph_double_jump/player_morph_double_jump_10.png"
+    ],
+    "spritesheet": "assets/character-pipeline/spritesheets/player/player_morph_double_jump.png",
+    "contact_sheet": "assets/character-pipeline/contact-sheets/player/player_morph_double_jump_contact.png",
+    "gif_preview": "/home/cobras/pré-msc jean-philippe perrin/2D Game/previews/characters/player/morph_double_jump.gif",
+    "validation_report": "assets/character-pipeline/reports/player_morph_double_jump_validation.md"
+  },
+  "backup_created": null
+}

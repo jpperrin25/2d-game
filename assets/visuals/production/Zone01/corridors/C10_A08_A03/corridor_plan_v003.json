@@ -1,0 +1,25 @@
+{
+  "revision": "v003",
+  "connector_id": "C10_A08_A03",
+  "connects": "A08 ↔ A03",
+  "orientation": "vertical",
+  "dimensions_tiles": [
+    8,
+    14
+  ],
+  "dimensions_px": [
+    128,
+    224
+  ],
+  "standard_size": "8 tiles high for horizontal corridors; variable lengths. Vertical shafts are 8 tiles wide with varied heights.",
+  "theme": "ascenseur retour — cage étroite, rail cyan, raccourci A07",
+  "transition_kind": "return_elevator_shaft",
+  "screen_effect": "short_black",
+  "status": "visual_blockout_v003_ready_for_map_connection",
+  "tiled_map": "assets/maps/Zone01_couloirs/C10_A08_A03/C10_A08_A03.tmx",
+  "background": "assets/visuals/production/Zone01/corridors/C10_A08_A03/Lot02_Parallax/c10_a08_a03_backdrop_v002.png",
+  "layout_preview": "assets/maps/Zone01_couloirs/C10_A08_A03/C10_A08_A03_layout_v003.png",
+  "handoff": "visual shaft reference only; live transfer reuses the existing room-map elevator contract and platform objects",
+  "elevator_contract": "assets/maps/vertical_platforming/A08_A09_elevator_transfer_v001.json",
+  "duplicate_platform_or_call_panels": false
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "character_id": "nacre_mite",
+  "kind": "enemy",
+  "animation": "idle",
+  "frame_size_px": [
+    64,
+    64
+  ],
+  "expected_frames": 4,
+  "filename_prefix": "nacre_mite_idle_",
+  "require_sequential_names": true,
+  "source": {
+    "type": "regions",
+    "file": "assets/character-pipeline/sources/enemies/nacre_mite/nacre_mite_full_sheet_concept_v1.png",
+    "regions": [
+      [
+        0,
+        0,
+        280,
+        280
+      ],
+      [
+        280,
+        0,
+        561,
+        280
+      ],
+      [
+        561,
+        0,
+        842,
+        280
+      ],
+      [
+        842,
+        0,
+        1122,
+        280
+      ]
+    ],
+    "provenance": "Original generated concept sheet by OpenAI ImageGen; SHA-256 8391e71bfca39bf9f087b79f057b3c9d38187014f4b8ef8de79862e3ddb258c7; row 1/5 (respiration / garde). Grid boundaries measured from the 1122x1402 source, not inferred at runtime."
+  },
+  "normalization": {
+    "mode": "fit_content",
+    "alpha_threshold": 80,
+    "fit_within_px": [
+      56,
+      56
+    ],
+    "anchor": "center",
+    "resampling": "nearest",
+    "alpha_output": "preserve",
+    "remove_detached_alpha": false
+  },
+  "outputs": {
+    "processed_frames": "assets/sprites",
+    "processed_character_subdir": "enemies/nacre_mite",
+    "spritesheets": "assets/character-pipeline/spritesheets/enemies",
+    "contact_sheets": "assets/character-pipeline/contact-sheets/enemies",
+    "manifests": "assets/character-pipeline/manifests/enemies",
+    "reports": "assets/character-pipeline/reports/enemies",
+    "backups": "assets/character-pipeline/backups/enemies",
+    "preview_parent": "../previews/characters/enemies"
+  },
+  "contact_columns": 4,
+  "preview_scale": 2,
+  "gif_scale": 2,
+  "frame_duration_ms": 120
+}

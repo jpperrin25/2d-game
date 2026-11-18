@@ -1,0 +1,85 @@
+{
+  "display_name": "Module brise-paroi",
+  "kind": "player_ability_visual_set",
+  "status": "candidate_v1_generated",
+  "frame_size_px": [
+    64,
+    64
+  ],
+  "animation_frame_counts": {
+    "charge_stance": 6,
+    "morph_ram": 6,
+    "impact": 6,
+    "recoil_recovery": 6,
+    "wall_break_effect": 8
+  },
+  "art_constraints": [
+    "Le module renforce le bras/l’épaule quand le joueur est debout; la forme Morph Ball reçoit un bélier avant distinctif.",
+    "Reprendre le contour sombre, la palette orange/rouge/vert et les pixels durs des frames normales; conserver le canvas 64x64 et le pivot.",
+    "Prévoir l’action debout et l’impact en Morph Ball; séparer l’effet de fissure du joueur.",
+    "Endurance consommée seulement sur un impact contre un mur explicitement marqué comme destructible.",
+    "Ne pas ajouter de bombe; ne pas recolorer, écraser ou déplacer les frames normales ou glace."
+  ],
+  "configs_path": "assets/character-pipeline/plans/player_variants/wall_breaker.json",
+  "concept_reference": "assets/character-pipeline/sources/player_variants/wall_breaker/concepts/wall_breaker_morph_ram_concept_v1.png",
+  "resource_rules": {
+    "resource": "stamina",
+    "consumed_on": "wall_breaker_impact",
+    "regeneration_mode": "passive_over_time",
+    "code_parameter": "staminaRegenPerSecond",
+    "terminal_refill": false,
+    "numeric_value": "TBD"
+  },
+  "source_sheet_spec": {
+    "layout": "one animation per source sheet; 6 columns for 6-frame character actions; 8 columns for wall-break effect",
+    "logical_cell_px": [
+      64,
+      64
+    ],
+    "facing": "right; LibGDX horizontal flip handles left-facing reuse",
+    "transparent_background": true,
+    "fixed_player_pivot": "match assets/sprites/player/normal/morph_roll/",
+    "never_modify_base_player": true
+  },
+  "animation_outputs": {
+    "per_variant": "assets/sprites/player/{state}/abilities/wall_breaker/{animation}/",
+    "manifest": "assets/sprites/player/{state}/abilities/wall_breaker/wall_breaker_manifest.json",
+    "preview_gif": "assets/character-pipeline/previews/player_variants/wall_breaker_v1/{state}/"
+  },
+  "generation_note": "Une première planche générée automatiquement n’a pas été utilisée car son fond était irrégulier. Les frames publiées ici sont recomposées proprement à partir des animations approuvées du joueur et du module de bélier pixel-art.",
+  "runtime_manifest": [
+    "assets/sprites/player/normal/abilities/wall_breaker/wall_breaker_manifest.json",
+    "assets/sprites/player/ice_armor/abilities/wall_breaker/wall_breaker_manifest.json"
+  ],
+  "preview_path": "assets/character-pipeline/previews/player_variants/wall_breaker_v1/{state}/",
+  "concept_reference_limits": "Direction de design seulement; référence haute résolution sans grille de frames 64x64.",
+  "generation_method": "Deterministic 64x64 compositing from the approved normal and ice_armor player frames; a pixel-art ram plate, charge module and separate crack/debris effect are added in-memory. Existing source frames are read only.",
+  "variants": {
+    "normal": {
+      "path": "assets/sprites/player/normal/abilities/wall_breaker/",
+      "palette": "orange/red armor with graphite ram and green energy seam",
+      "manifest": "assets/sprites/player/normal/abilities/wall_breaker/wall_breaker_manifest.json",
+      "preview": "assets/character-pipeline/previews/player_variants/wall_breaker_v1/normal/"
+    },
+    "ice_armor": {
+      "path": "assets/sprites/player/ice_armor/abilities/wall_breaker/",
+      "palette": "blue/cyan ice armor with deep blue ram and cyan energy seam",
+      "manifest": "assets/sprites/player/ice_armor/abilities/wall_breaker/wall_breaker_manifest.json",
+      "preview": "assets/character-pipeline/previews/player_variants/wall_breaker_v1/ice_armor/"
+    }
+  },
+  "builder_script": "scripts/build_wall_breaker_variants.py",
+  "review_note": "Candidate frames were visually inspected as 64x64 pixel art. Contact sheets and GIF previews are review outputs; wall breaking remains stamina-gated in gameplay code.",
+  "runtime_paths": {
+    "normal": "assets/sprites/player/normal/abilities/wall_breaker/",
+    "ice_armor": "assets/sprites/player/ice_armor/abilities/wall_breaker/"
+  },
+  "source_frames": {
+    "normal_crouch": "assets/sprites/player/normal/crouch/",
+    "normal_morph": "assets/sprites/player/normal/morph/",
+    "normal_morph_roll": "assets/sprites/player/normal/morph_roll/",
+    "ice_crouch": "assets/sprites/player/ice_armor/crouch/",
+    "ice_morph": "assets/sprites/player/ice_armor/morph/",
+    "ice_morph_roll": "assets/sprites/player/ice_armor/morph_roll/"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "airlock_opening_f02_v001",
+  "source": [
+    "Lot 3 interactive objects/machines",
+    "Zone A/A01 blueprint",
+    "frame 01 style reference"
+  ],
+  "size_px": [
+    64,
+    96
+  ],
+  "frame_grid_tiles": [
+    4,
+    6
+  ],
+  "format": "RGBA PNG individual LibGDX animation frame",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "sha256": "847f61a604abe3366d48c90c8b33f25664b84a43d6fe8364a5151ec2faf0d80b",
+  "status": "draft_review",
+  "map_attached": false,
+  "notes": "Frame 02: first opening state; aligned on same centered 64×96 canvas."
+}

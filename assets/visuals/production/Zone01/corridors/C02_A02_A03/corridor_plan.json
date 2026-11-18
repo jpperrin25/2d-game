@@ -1,0 +1,20 @@
+{
+  "corridor_id": "C02_A02_A03",
+  "connects": "A02 ↔ A03",
+  "orientation": "horizontal",
+  "dimensions_tiles": [
+    16,
+    8
+  ],
+  "dimensions_px": [
+    256,
+    128
+  ],
+  "standard_size": "16x8 tiles for horizontal segments; 8x16 only for elevator shafts",
+  "theme": "Contrôle d’accès",
+  "room_specific_decor": "lecteurs muraux, panneau bleu, câbles fins",
+  "status": "tiled_connector_draft_created",
+  "note": "Shared corridor dimensions preserve consistent traversal feel; doors align to the main route in adjacent room layouts.",
+  "tiled_map": "assets/maps/Zone01_couloirs/C02_A02_A03/C02_A02_A03.tmx",
+  "handoff": "room → connector map → room"
+}

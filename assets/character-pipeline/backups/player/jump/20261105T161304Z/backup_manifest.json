@@ -1,0 +1,65 @@
+{
+  "created_utc": "20261105T161304Z",
+  "files": [
+    {
+      "original": "assets/sprites/player/jump/player_jump_01.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/jump/20261105T161304Z/assets/sprites/player/jump/player_jump_01.png",
+      "sha256": "f5a29ba007e5f335a518ef0dd88e5862862727dfd18f9cdb39d2be58a2c98d51"
+    },
+    {
+      "original": "assets/sprites/player/jump/player_jump_02.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/jump/20261105T161304Z/assets/sprites/player/jump/player_jump_02.png",
+      "sha256": "b2a9349ceaa51cbe499ef8b281f35283c247d5b976582134734fa6248dd896e2"
+    },
+    {
+      "original": "assets/sprites/player/jump/player_jump_03.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/jump/20261105T161304Z/assets/sprites/player/jump/player_jump_03.png",
+      "sha256": "a04934c3f182583a00732efa5473ed97f67d2e6d6c897668add34e7bd0f8b96d"
+    },
+    {
+      "original": "assets/sprites/player/jump/player_jump_04.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/jump/20261105T161304Z/assets/sprites/player/jump/player_jump_04.png",
+      "sha256": "fd5df7f5efa4c020823ef0a8a3dfca61f23e30d8ddb0676710dd2c4d362b5ed5"
+    },
+    {
+      "original": "assets/sprites/player/jump/player_jump_05.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/jump/20261105T161304Z/assets/sprites/player/jump/player_jump_05.png",
+      "sha256": "54070163a9492a8bcd3d0c772f901febc3c45f9c09d2ac6484345f33120000a8"
+    },
+    {
+      "original": "assets/sprites/player/jump/player_jump_06.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/jump/20261105T161304Z/assets/sprites/player/jump/player_jump_06.png",
+      "sha256": "7eda7ea8db3d61aa6e6afebf47dfe690d24eefc577cc7f2c8f5e84920f9334b6"
+    },
+    {
+      "original": "assets/sprites/player/jump/player_jump_07.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/jump/20261105T161304Z/assets/sprites/player/jump/player_jump_07.png",
+      "sha256": "22b51d946de7eb9d1de697d7b5ee10f75cf8a162ad8b9750376407c4cf4f853e"
+    },
+    {
+      "original": "assets/character-pipeline/spritesheets/player/player_jump.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/jump/20261105T161304Z/assets/character-pipeline/spritesheets/player/player_jump.png",
+      "sha256": "b66b827b564fcb48c53c740a2394809360e820d386615f1fb1abc60ab98fdc15"
+    },
+    {
+      "original": "assets/character-pipeline/contact-sheets/player/player_jump_contact.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/jump/20261105T161304Z/assets/character-pipeline/contact-sheets/player/player_jump_contact.png",
+      "sha256": "d9c75b38fe001eeeba195022dfa08a6008a2235c18de7c26dc460c17a901b1a6"
+    },
+    {
+      "original": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/previews/characters/player/jump.gif",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/jump/20261105T161304Z/external/jump.gif",
+      "sha256": "fcc79802f5ad7fcde25e6eee555ab5a1813ff9e72e4277d17c01ecc719bef61a"
+    },
+    {
+      "original": "assets/character-pipeline/manifests/player_jump.json",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/jump/20261105T161304Z/assets/character-pipeline/manifests/player_jump.json",
+      "sha256": "a2ccaa694e49fd54e1e11f6955d20f02a98938b09079d98e5e87baabc9e65882"
+    },
+    {
+      "original": "assets/character-pipeline/reports/player_jump_validation.md",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/player/jump/20261105T161304Z/assets/character-pipeline/reports/player_jump_validation.md",
+      "sha256": "2971fd1568ef193f0a241fc181ffacd8b09d11797d21c952544199bf6e54dcfa"
+    }
+  ]
+}

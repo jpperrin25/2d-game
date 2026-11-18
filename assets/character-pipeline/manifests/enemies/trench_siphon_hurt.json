@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "validated",
+  "character_id": "trench_siphon",
+  "kind": "enemy",
+  "animation": "hurt",
+  "source": {
+    "type": "regions",
+    "provenance": "Original generated concept sheet by OpenAI ImageGen; SHA-256 c09f8b42a8f72722cbf97b59dab29edd57d29c80b69509289a5e8a99a6f791b3; row 4/5 (se replie). Grid boundaries measured from the 1122x1402 source, not inferred at runtime.",
+    "records": [
+      {
+        "path": "assets/character-pipeline/sources/enemies/trench_siphon/trench_siphon_full_sheet_concept_v1.png",
+        "sha256": "c09f8b42a8f72722cbf97b59dab29edd57d29c80b69509289a5e8a99a6f791b3",
+        "format": "PNG",
+        "width": 1122,
+        "height": 1402,
+        "mode": "RGBA",
+        "alpha_channel": true,
+        "opaque_bounds_xyxy": [
+          0,
+          0,
+          1122,
+          1402
+        ],
+        "regions_xyxy": [
+          [
+            0,
+            841,
+            280,
+            1122
+          ],
+          [
+            280,
+            841,
+            561,
+            1122
+          ],
+          [
+            561,
+            841,
+            842,
+            1122
+          ],
+          [
+            842,
+            841,
+            1122,
+            1122
+          ]
+        ],
+        "normalization": {
+          "mode": "fit_content",
+          "alpha_threshold": 80,
+          "fit_within_px": [
+            56,
+            56
+          ],
+          "anchor": "center",
+          "resampling": "nearest",
+          "alpha_output": "preserve",
+          "remove_detached_alpha": false
+        }
+      }
+    ]
+  },
+  "frame_offsets_px": null,
+  "checks": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "alpha": "present",
+    "frame_size_px": [
+      64,
+      64
+    ],
+    "frame_count": 4,
+    "grid_alignment": "explicit verified source regions",
+    "source_unchanged": true
+  },
+  "outputs": {
+    "processed_frames": [
+      "assets/sprites/enemies/trench_siphon/hurt/trench_siphon_hurt_01.png",
+      "assets/sprites/enemies/trench_siphon/hurt/trench_siphon_hurt_02.png",
+      "assets/sprites/enemies/trench_siphon/hurt/trench_siphon_hurt_03.png",
+      "assets/sprites/enemies/trench_siphon/hurt/trench_siphon_hurt_04.png"
+    ],
+    "spritesheet": "assets/character-pipeline/spritesheets/enemies/trench_siphon/trench_siphon_hurt.png",
+    "contact_sheet": "assets/character-pipeline/contact-sheets/enemies/trench_siphon/trench_siphon_hurt_contact.png",
+    "gif_preview": "/home/cobras/pré-msc jean-philippe perrin/2D Game/previews/characters/enemies/trench_siphon/hurt.gif",
+    "validation_report": "assets/character-pipeline/reports/enemies/trench_siphon_hurt_validation.md"
+  },
+  "backup_created": null
+}

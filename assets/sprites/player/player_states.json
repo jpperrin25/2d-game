@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "character_id": "player",
+  "state_folders": [
+    {
+      "id": "normal",
+      "display_name": "État normal",
+      "path": "assets/sprites/player/normal/",
+      "animations": [
+        "aim_down",
+        "aim_up",
+        "crouch",
+        "double_jump",
+        "fall",
+        "idle",
+        "interact",
+        "jump",
+        "land",
+        "morph",
+        "morph_double_jump",
+        "morph_jump",
+        "morph_roll",
+        "run",
+        "shoot",
+        "shoot_while_moving",
+        "walk"
+      ],
+      "default_game_state": true,
+      "planned_animations": [
+        "ladder_climb"
+      ],
+      "terminal_interaction_sheet": "assets/sprites/player/normal/interact/player_terminal_interact_6f_v001.png"
+    },
+    {
+      "id": "ice_armor",
+      "display_name": "État armure de glace",
+      "path": "assets/sprites/player/ice_armor/",
+      "animations": [
+        "aim_down",
+        "aim_up",
+        "crouch",
+        "double_jump",
+        "fall",
+        "idle",
+        "interact",
+        "jump",
+        "land",
+        "morph",
+        "morph_double_jump",
+        "morph_jump",
+        "morph_roll",
+        "run",
+        "shoot",
+        "shoot_while_moving",
+        "walk"
+      ],
+      "default_game_state": false,
+      "frame_count_total": 110,
+      "manifest": "assets/sprites/player/ice_armor/ice_armor_manifest.json",
+      "master_sheet": "assets/sprites/player/ice_armor/ice_armor_full_sheet.png",
+      "planned_animations": [
+        "ladder_climb"
+      ],
+      "terminal_interaction_sheet": "assets/sprites/player/ice_armor/interact/ice_armor_terminal_interact_6f_v001.png"
+    }
+  ],
+  "notes": [
+    "Les deux états appartiennent au même personnage et gardent des dossiers distincts.",
+    "Le jeu charge l’état normal par défaut. Le set glace reste disponible mais ne remplace aucun sprite normal."
+  ]
+}

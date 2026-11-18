@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "character_id": "player",
+  "kind": "player",
+  "animation": "morph",
+  "frame_size_px": [
+    64,
+    64
+  ],
+  "expected_frames": 4,
+  "filename_prefix": "player_morph_",
+  "require_sequential_names": false,
+  "source": {
+    "type": "regions",
+    "file": "assets/sprites/player/Metroid-Style Pixel Art Spritesheet.png",
+    "regions": [
+      [
+        773,
+        565,
+        806,
+        615
+      ],
+      [
+        832,
+        573,
+        869,
+        613
+      ],
+      [
+        896,
+        580,
+        929,
+        613
+      ],
+      [
+        955,
+        582,
+        986,
+        613
+      ]
+    ],
+    "provenance": "Four transformation poses extracted from the supplied MORPH BALL panel. The final flare pose is excluded; this animation reverses to return from ball to standing."
+  },
+  "normalization": {
+    "mode": "fixed_scale",
+    "alpha_threshold": 160,
+    "scale_factor": 1.16,
+    "anchor": "bottom_center",
+    "anchor_px": [
+      32,
+      61
+    ],
+    "resampling": "nearest",
+    "alpha_output": "binary",
+    "remove_detached_alpha": true
+  },
+  "outputs": {
+    "processed_character_subdir": "player/normal",
+    "processed_frames": "assets/sprites",
+    "spritesheets": "assets/character-pipeline/spritesheets",
+    "contact_sheets": "assets/character-pipeline/contact-sheets",
+    "manifests": "assets/character-pipeline/manifests",
+    "reports": "assets/character-pipeline/reports",
+    "backups": "assets/character-pipeline/backups",
+    "preview_parent": "../previews/characters"
+  },
+  "contact_columns": 4,
+  "preview_scale": 4,
+  "gif_scale": 4,
+  "frame_duration_ms": 110
+}

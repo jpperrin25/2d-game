@@ -1,0 +1,45 @@
+{
+  "room_id": "A09",
+  "lot": "Lot 3 — Objets et machines",
+  "status": "shared_props_staged_room_specific_gaps_open",
+  "source_concept": "../../concept/A09_concept_source_v001.png",
+  "target_room_px": [
+    1280,
+    384
+  ],
+  "target_tile_px": [
+    16,
+    16
+  ],
+  "scope": [
+    "Props interactifs en PNG RGBA, spritesheets réguliers si animés",
+    "Objets solides et décoratifs séparés; collisions définies après extraction",
+    "Dimensions natives en multiples de 16 px; métadonnées JSON/TSX"
+  ],
+  "room_specific_items": "Elevator station endpoints plus shared draft platform staged; call/arrival/boarding anchors are mapped.",
+  "rules": [
+    "Keep all original concept sources unchanged.",
+    "Extract one source piece at a time; keep transparent backgrounds for props and foreground.",
+    "Do not claim Tiled/LibGDX readiness until pixel bounds, alpha, grid alignment and TSX/PNG links are checked.",
+    "No character or enemy frames in this bundle."
+  ],
+  "next_step": "Use approved shared modular extractions where available; list any room-specific visual gaps for later extraction.",
+  "platforming_layout": "../../gameplay/A09_platforming_layout_v003.json",
+  "shared_assets_available": [
+    "assets/tilesets/production/Zone01/props/crate_standard_v001.png",
+    "assets/tilesets/production/Zone01/props/generator_v001.png",
+    "assets/tilesets/production/Zone01/props/terminal_wall_console_3x3_v001.png",
+    "assets/tilesets/production/Zone01/props/pipe_straight_32x16_v001.png",
+    "assets/tilesets/production/Zone01/props/pipe_elbow_module_v001.png",
+    "assets/tilesets/production/Zone01/props/pipe_t_junction_32_v001.png",
+    "assets/sprites/zone1/animations/elevators/elevator_platform_8x2_v001.png",
+    "assets/sprites/zone1/animations/doors/airlock_opening_4f_v001.png",
+    "assets/sprites/zone1/animations/objects/terminal_4f/terminal_states_4f_v001.png",
+    "assets/sprites/zone1/animations/objects/steam_vent_4f/steam_4f_v001.png"
+  ],
+  "asset_kit_manifest": "../../../../ZONE01_SHARED_ASSET_KIT_v001.json",
+  "placed_in_tmx": [
+    "C08 freight lift station/platform",
+    "freight crates"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "character_id": "player",
+  "kind": "player",
+  "animation": "aim_up",
+  "frame_size_px": [
+    64,
+    64
+  ],
+  "expected_frames": 6,
+  "filename_prefix": "player_aim_up_",
+  "require_sequential_names": false,
+  "source": {
+    "type": "regions",
+    "file": "assets/sprites/player/Metroid-Style Pixel Art Spritesheet.png",
+    "regions": [
+      [
+        352,
+        465,
+        403,
+        526
+      ],
+      [
+        418,
+        462,
+        470,
+        526
+      ],
+      [
+        497,
+        462,
+        542,
+        526
+      ],
+      [
+        562,
+        462,
+        617,
+        526
+      ],
+      [
+        644,
+        462,
+        692,
+        526
+      ],
+      [
+        709,
+        462,
+        768,
+        526
+      ]
+    ],
+    "provenance": "Verified frame crops from the supplied complete player reference sheet. Original source is preserved unchanged."
+  },
+  "normalization": {
+    "alpha_threshold": 160,
+    "fit_within_px": [
+      50,
+      58
+    ],
+    "anchor": "bottom_center",
+    "anchor_px": [
+      32,
+      61
+    ],
+    "resampling": "nearest",
+    "alpha_output": "binary",
+    "remove_detached_alpha": true
+  },
+  "outputs": {
+    "processed_character_subdir": "player/normal",
+    "processed_frames": "assets/sprites",
+    "spritesheets": "assets/character-pipeline/spritesheets",
+    "contact_sheets": "assets/character-pipeline/contact-sheets",
+    "manifests": "assets/character-pipeline/manifests",
+    "reports": "assets/character-pipeline/reports",
+    "backups": "assets/character-pipeline/backups",
+    "preview_parent": "../previews/characters"
+  },
+  "contact_columns": 4,
+  "preview_scale": 4,
+  "gif_scale": 4,
+  "frame_duration_ms": 100
+}

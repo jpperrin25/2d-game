@@ -1,0 +1,85 @@
+{
+  "state": "normal",
+  "animation": "terminal_interact",
+  "reuses_animation": "interact",
+  "purpose": "same generic controller-use animation for elevator, portal, missile pickup, and plasma recharge terminal",
+  "sheet": "assets/sprites/player/normal/interact/player_terminal_interact_6f_v001.png",
+  "size_px": [
+    384,
+    64
+  ],
+  "frame_size_px": [
+    64,
+    64
+  ],
+  "frame_count": 6,
+  "source_frames": [
+    {
+      "frame": 0,
+      "source": "assets/sprites/player/normal/interact/player_interact_01.png",
+      "sha256": "488e257c72ccc64f13c0efc7cb4d08fdebe2e331db000cc56fc02ba6607de06a",
+      "rect_px": [
+        0,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "frame": 1,
+      "source": "assets/sprites/player/normal/interact/player_interact_02.png",
+      "sha256": "643085021a021bac6b067f85958544543ccf2be84dbbac69d26ae002ad4ff52e",
+      "rect_px": [
+        64,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "frame": 2,
+      "source": "assets/sprites/player/normal/interact/player_interact_03.png",
+      "sha256": "e2e47678fd296f8762d04815e32fe50e3deffd433d4c446ce6fe9c135e7cc2d7",
+      "rect_px": [
+        128,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "frame": 3,
+      "source": "assets/sprites/player/normal/interact/player_interact_04.png",
+      "sha256": "c25bd32ec73b1c4414bcd995d4cc4d91cc048d2dadb9a972efb1511532318155",
+      "rect_px": [
+        192,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "frame": 4,
+      "source": "assets/sprites/player/normal/interact/player_interact_05.png",
+      "sha256": "3e31cee786dba8d5dd5b21c33ed8cc79de2b26df466c9dc314a3a18d5dc1324c",
+      "rect_px": [
+        256,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "frame": 5,
+      "source": "assets/sprites/player/normal/interact/player_interact_06.png",
+      "sha256": "a7c80f63e40fb023b844d74a926be028071248cd70606ffaf5ae2aa17c27b273",
+      "rect_px": [
+        320,
+        0,
+        64,
+        64
+      ]
+    }
+  ],
+  "geometry_changed": false
+}

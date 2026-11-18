@@ -1,0 +1,317 @@
+{
+  "revision": "v001",
+  "status": "corridor_map_handoffs_prepared_runtime_pending",
+  "connection_count": 8,
+  "connected_routes": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C09"
+  ],
+  "room_anchor_count": 16,
+  "room_updates": {
+    "A01": [
+      {
+        "transition": "Exit_A02_Trigger",
+        "connector": "C01_A01_A02",
+        "arrival_anchor": "C01_A01_A02_A01_Entry",
+        "room_return_anchor": "A01_From_C01",
+        "anchor_xy": [
+          672,
+          228
+        ],
+        "support_y_px": 260
+      }
+    ],
+    "A02": [
+      {
+        "transition": "Exit_1_left",
+        "connector": "C01_A01_A02",
+        "arrival_anchor": "C01_A01_A02_A02_Entry",
+        "room_return_anchor": "A02_From_C01",
+        "anchor_xy": [
+          32,
+          176
+        ],
+        "support_y_px": 208
+      },
+      {
+        "transition": "Exit_2_right",
+        "connector": "C02_A02_A03",
+        "arrival_anchor": "C02_A02_A03_A02_Entry",
+        "room_return_anchor": "A02_From_C02",
+        "anchor_xy": [
+          320,
+          128
+        ],
+        "support_y_px": 160
+      }
+    ],
+    "A03": [
+      {
+        "transition": "Exit_1_left",
+        "connector": "C02_A02_A03",
+        "arrival_anchor": "C02_A02_A03_A03_Entry",
+        "room_return_anchor": "A03_From_C02",
+        "anchor_xy": [
+          32,
+          416
+        ],
+        "support_y_px": 448
+      },
+      {
+        "transition": "Exit_3_top",
+        "connector": "C03_A03_A04",
+        "arrival_anchor": "C03_A03_A04_A03_Entry",
+        "room_return_anchor": "A03_From_C03",
+        "anchor_xy": [
+          128,
+          64
+        ],
+        "support_y_px": 96
+      },
+      {
+        "transition": "Exit_2_right",
+        "connector": "C04_A03_A05",
+        "arrival_anchor": "C04_A03_A05_A03_Entry",
+        "room_return_anchor": "A03_From_C04",
+        "anchor_xy": [
+          1216,
+          464
+        ],
+        "support_y_px": 496
+      }
+    ],
+    "A04": [
+      {
+        "transition": "Exit_1_bottom",
+        "connector": "C03_A03_A04",
+        "arrival_anchor": "C03_A03_A04_A04_Entry",
+        "room_return_anchor": "A04_From_C03",
+        "anchor_xy": [
+          224,
+          240
+        ],
+        "support_y_px": 272
+      }
+    ],
+    "A05": [
+      {
+        "transition": "Exit_1_left",
+        "connector": "C04_A03_A05",
+        "arrival_anchor": "C04_A03_A05_A05_Entry",
+        "room_return_anchor": "A05_From_C04",
+        "anchor_xy": [
+          32,
+          272
+        ],
+        "support_y_px": 304
+      },
+      {
+        "transition": "Exit_2_right",
+        "connector": "C05_A05_A06",
+        "arrival_anchor": "C05_A05_A06_A05_Entry",
+        "room_return_anchor": "A05_From_C05",
+        "anchor_xy": [
+          960,
+          176
+        ],
+        "support_y_px": 208
+      }
+    ],
+    "A06": [
+      {
+        "transition": "Exit_1_left",
+        "connector": "C05_A05_A06",
+        "arrival_anchor": "C05_A05_A06_A06_Entry",
+        "room_return_anchor": "A06_From_C05",
+        "anchor_xy": [
+          32,
+          432
+        ],
+        "support_y_px": 464
+      },
+      {
+        "transition": "Exit_2_right",
+        "connector": "C06_A06_A07",
+        "arrival_anchor": "C06_A06_A07_A06_Entry",
+        "room_return_anchor": "A06_From_C06",
+        "anchor_xy": [
+          512,
+          448
+        ],
+        "support_y_px": 480
+      }
+    ],
+    "A07": [
+      {
+        "transition": "Exit_1_left",
+        "connector": "C06_A06_A07",
+        "arrival_anchor": "C06_A06_A07_A07_Entry",
+        "room_return_anchor": "A07_From_C06",
+        "anchor_xy": [
+          32,
+          384
+        ],
+        "support_y_px": 416
+      },
+      {
+        "transition": "Exit_2_right",
+        "connector": "C07_A07_A08",
+        "arrival_anchor": "C07_A07_A08_A07_Entry",
+        "room_return_anchor": "A07_From_C07",
+        "anchor_xy": [
+          960,
+          384
+        ],
+        "support_y_px": 416
+      }
+    ],
+    "A08": [
+      {
+        "transition": "Exit_1_left",
+        "connector": "C07_A07_A08",
+        "arrival_anchor": "C07_A07_A08_A08_Entry",
+        "room_return_anchor": "A08_From_C07",
+        "anchor_xy": [
+          32,
+          768
+        ],
+        "support_y_px": 800
+      }
+    ],
+    "A09": [
+      {
+        "transition": "Exit_2_right",
+        "connector": "C09_A09_A10",
+        "arrival_anchor": "C09_A09_A10_A09_Entry",
+        "room_return_anchor": "A09_From_C09",
+        "anchor_xy": [
+          1216,
+          336
+        ],
+        "support_y_px": 368
+      }
+    ],
+    "A10": [
+      {
+        "transition": "Exit_1_left",
+        "connector": "C09_A09_A10",
+        "arrival_anchor": "C09_A09_A10_A10_Entry",
+        "room_return_anchor": "A10_From_C09",
+        "anchor_xy": [
+          32,
+          400
+        ],
+        "support_y_px": 432
+      }
+    ]
+  },
+  "corridor_exits": [
+    {
+      "connector": "C01_A01_A02",
+      "side": "left",
+      "destination": "A01",
+      "arrival_anchor": "A01_From_C01"
+    },
+    {
+      "connector": "C01_A01_A02",
+      "side": "right",
+      "destination": "A02",
+      "arrival_anchor": "A02_From_C01"
+    },
+    {
+      "connector": "C02_A02_A03",
+      "side": "left",
+      "destination": "A02",
+      "arrival_anchor": "A02_From_C02"
+    },
+    {
+      "connector": "C02_A02_A03",
+      "side": "right",
+      "destination": "A03",
+      "arrival_anchor": "A03_From_C02"
+    },
+    {
+      "connector": "C03_A03_A04",
+      "side": "top",
+      "destination": "A03",
+      "arrival_anchor": "A03_From_C03"
+    },
+    {
+      "connector": "C03_A03_A04",
+      "side": "bottom",
+      "destination": "A04",
+      "arrival_anchor": "A04_From_C03"
+    },
+    {
+      "connector": "C04_A03_A05",
+      "side": "left",
+      "destination": "A03",
+      "arrival_anchor": "A03_From_C04"
+    },
+    {
+      "connector": "C04_A03_A05",
+      "side": "right",
+      "destination": "A05",
+      "arrival_anchor": "A05_From_C04"
+    },
+    {
+      "connector": "C05_A05_A06",
+      "side": "left",
+      "destination": "A05",
+      "arrival_anchor": "A05_From_C05"
+    },
+    {
+      "connector": "C05_A05_A06",
+      "side": "right",
+      "destination": "A06",
+      "arrival_anchor": "A06_From_C05"
+    },
+    {
+      "connector": "C06_A06_A07",
+      "side": "left",
+      "destination": "A06",
+      "arrival_anchor": "A06_From_C06"
+    },
+    {
+      "connector": "C06_A06_A07",
+      "side": "right",
+      "destination": "A07",
+      "arrival_anchor": "A07_From_C06"
+    },
+    {
+      "connector": "C07_A07_A08",
+      "side": "left",
+      "destination": "A07",
+      "arrival_anchor": "A07_From_C07"
+    },
+    {
+      "connector": "C07_A07_A08",
+      "side": "right",
+      "destination": "A08",
+      "arrival_anchor": "A08_From_C07"
+    },
+    {
+      "connector": "C09_A09_A10",
+      "side": "left",
+      "destination": "A09",
+      "arrival_anchor": "A09_From_C09"
+    },
+    {
+      "connector": "C09_A09_A10",
+      "side": "right",
+      "destination": "A10",
+      "arrival_anchor": "A10_From_C09"
+    }
+  ],
+  "elevators": {
+    "C08": "Keep existing A08↔A09 transfer contract and room platforms/panels; shaft map is visual reference only.",
+    "C10": "Keep existing A08↔A03 return lift and room platforms/panels; shaft map is visual reference only."
+  },
+  "runtime": "Room map loading, fade behavior and spawn placement still require game-side integration and play testing."
+}

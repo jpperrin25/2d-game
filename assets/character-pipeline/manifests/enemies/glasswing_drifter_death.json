@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "validated",
+  "character_id": "glasswing_drifter",
+  "kind": "enemy",
+  "animation": "death",
+  "source": {
+    "type": "regions",
+    "provenance": "Original generated concept sheet by OpenAI ImageGen; SHA-256 aaedb3cf9754d0a8e80b98723010acaa2fb7de22f0f1719667cc437673e93e90; row 5/5 (vrille puis extinction). Grid boundaries measured from the 1122x1402 source, not inferred at runtime.",
+    "records": [
+      {
+        "path": "assets/character-pipeline/sources/enemies/glasswing_drifter/glasswing_drifter_full_sheet_concept_v1.png",
+        "sha256": "aaedb3cf9754d0a8e80b98723010acaa2fb7de22f0f1719667cc437673e93e90",
+        "format": "PNG",
+        "width": 1122,
+        "height": 1402,
+        "mode": "RGBA",
+        "alpha_channel": true,
+        "opaque_bounds_xyxy": [
+          0,
+          0,
+          1122,
+          1402
+        ],
+        "regions_xyxy": [
+          [
+            0,
+            1122,
+            280,
+            1402
+          ],
+          [
+            280,
+            1122,
+            561,
+            1402
+          ],
+          [
+            561,
+            1122,
+            842,
+            1402
+          ],
+          [
+            842,
+            1122,
+            1122,
+            1402
+          ]
+        ],
+        "normalization": {
+          "mode": "fit_content",
+          "alpha_threshold": 160,
+          "fit_within_px": [
+            56,
+            56
+          ],
+          "anchor": "center",
+          "resampling": "nearest",
+          "alpha_output": "preserve",
+          "remove_detached_alpha": false
+        }
+      }
+    ]
+  },
+  "frame_offsets_px": null,
+  "checks": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "alpha": "present",
+    "frame_size_px": [
+      64,
+      64
+    ],
+    "frame_count": 4,
+    "grid_alignment": "explicit verified source regions",
+    "source_unchanged": true
+  },
+  "outputs": {
+    "processed_frames": [
+      "assets/sprites/enemies/glasswing_drifter/death/glasswing_drifter_death_01.png",
+      "assets/sprites/enemies/glasswing_drifter/death/glasswing_drifter_death_02.png",
+      "assets/sprites/enemies/glasswing_drifter/death/glasswing_drifter_death_03.png",
+      "assets/sprites/enemies/glasswing_drifter/death/glasswing_drifter_death_04.png"
+    ],
+    "spritesheet": "assets/character-pipeline/spritesheets/enemies/glasswing_drifter/glasswing_drifter_death.png",
+    "contact_sheet": "assets/character-pipeline/contact-sheets/enemies/glasswing_drifter/glasswing_drifter_death_contact.png",
+    "gif_preview": "/home/cobras/pré-msc jean-philippe perrin/2D Game/previews/characters/enemies/glasswing_drifter/death.gif",
+    "validation_report": "assets/character-pipeline/reports/enemies/glasswing_drifter_death_validation.md"
+  },
+  "backup_created": "/home/cobras/pré-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/death/20261106T101650Z"
+}

@@ -1,0 +1,50 @@
+{
+  "created_utc": "20261106T102017Z",
+  "files": [
+    {
+      "original": "assets/sprites/enemies/resonant_heart/drift/resonant_heart_drift_01.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/drift/20261106T102017Z/assets/sprites/enemies/resonant_heart/drift/resonant_heart_drift_01.png",
+      "sha256": "c3b8c95d284c34ff133e2940dfd006d795969ea3401af74b5ca85460d2ab224a"
+    },
+    {
+      "original": "assets/sprites/enemies/resonant_heart/drift/resonant_heart_drift_02.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/drift/20261106T102017Z/assets/sprites/enemies/resonant_heart/drift/resonant_heart_drift_02.png",
+      "sha256": "4a2ad67cf710625452d349c6f2933f0aee95aab76b964fe81c33a4a51e4fe0ff"
+    },
+    {
+      "original": "assets/sprites/enemies/resonant_heart/drift/resonant_heart_drift_03.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/drift/20261106T102017Z/assets/sprites/enemies/resonant_heart/drift/resonant_heart_drift_03.png",
+      "sha256": "054cc2bfff13dfc7191c99b4aa78f4c810d43150ba56d0056e51ed96c8af4770"
+    },
+    {
+      "original": "assets/sprites/enemies/resonant_heart/drift/resonant_heart_drift_04.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/drift/20261106T102017Z/assets/sprites/enemies/resonant_heart/drift/resonant_heart_drift_04.png",
+      "sha256": "4dfc6deb0a35fb443ab6bf221671c61acf40e175a49bea23cd7c19d46e94370e"
+    },
+    {
+      "original": "assets/character-pipeline/spritesheets/enemies/resonant_heart/resonant_heart_drift.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/drift/20261106T102017Z/assets/character-pipeline/spritesheets/enemies/resonant_heart/resonant_heart_drift.png",
+      "sha256": "dcad4f37b8f9fe007e897702ae9c2b1a37c32ba8af8d65ac040777c3ce4e33e5"
+    },
+    {
+      "original": "assets/character-pipeline/contact-sheets/enemies/resonant_heart/resonant_heart_drift_contact.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/drift/20261106T102017Z/assets/character-pipeline/contact-sheets/enemies/resonant_heart/resonant_heart_drift_contact.png",
+      "sha256": "cef188d62d7f71a3dbf45be4577537af6f7ed583e0e8dfefac3d38df40324768"
+    },
+    {
+      "original": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/previews/characters/enemies/resonant_heart/drift.gif",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/drift/20261106T102017Z/external/drift.gif",
+      "sha256": "3606a6ff7f493ea45a5f4d0aeee23557a48f35e3dca7445d133c8b88683beab3"
+    },
+    {
+      "original": "assets/character-pipeline/manifests/enemies/resonant_heart_drift.json",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/drift/20261106T102017Z/assets/character-pipeline/manifests/enemies/resonant_heart_drift.json",
+      "sha256": "2e864cfe4cf7e4f9961fda1f5621afeb644139be373a072995f9570fcf138ff6"
+    },
+    {
+      "original": "assets/character-pipeline/reports/enemies/resonant_heart_drift_validation.md",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/resonant_heart/drift/20261106T102017Z/assets/character-pipeline/reports/enemies/resonant_heart_drift_validation.md",
+      "sha256": "73cb2725a55e1fd5e8aedf4ac2391306bcff9bd12b4a5a7b696adfbc2d5d85e2"
+    }
+  ]
+}

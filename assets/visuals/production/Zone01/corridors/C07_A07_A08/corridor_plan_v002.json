@@ -1,0 +1,23 @@
+{
+  "revision": "v002",
+  "connector_id": "C07_A07_A08",
+  "connects": "A07 ↔ A08",
+  "orientation": "horizontal",
+  "dimensions_tiles": [
+    10,
+    8
+  ],
+  "dimensions_px": [
+    160,
+    128
+  ],
+  "standard_size": "8 tiles high for horizontal corridors; variable lengths. Vertical shafts are 8 tiles wide with varied heights.",
+  "theme": "contrepoids — câbles de levage, grilles de service et commande A07",
+  "transition_kind": "powered_counterweight_gallery",
+  "screen_effect": "short_black",
+  "status": "visual_blockout_v002_ready_for_map_connection",
+  "tiled_map": "assets/maps/Zone01_couloirs/C07_A07_A08/C07_A07_A08.tmx",
+  "background": "assets/visuals/production/Zone01/corridors/C07_A07_A08/Lot02_Parallax/c07_a07_a08_backdrop_v002.png",
+  "layout_preview": "assets/maps/Zone01_couloirs/C07_A07_A08/C07_A07_A08_layout_v002.png",
+  "handoff": "standalone connector map; room entry/exit links to be connected in next pass"
+}

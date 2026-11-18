@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" shape-rendering="crispEdges">
+<defs>
+  
+  
+  
+  <style>.title{font-family:monospace;font-weight:bold;font-size:22px;fill:#eef7ff;letter-spacing:2px}.label{font-family:monospace;font-weight:bold;font-size:14px;fill:#b5d6e8;letter-spacing:1px}.small{font-family:monospace;font-weight:bold;font-size:11px;fill:#91adbf}.panel{fill:#102337;stroke:#ff8b31;stroke-width:3}.edge{fill:none;stroke:#59c9ef;stroke-width:2}.dark{fill:#14202c}.gold{fill:#f5a13b}.ice{fill:#52c7ea}.mint{fill:#43ed8c}.muted{fill:#354555}</style>
+</defs>
+<rect width="1024" height="768" fill="#07111b"/>
+<path d="M18 18H1006V750H18Z" fill="none" stroke="#29465c" stroke-width="4"/>
+<text x="36" y="52" class="title">ORPHEUS HUD / ASSET CONCEPT V1</text>
+<text x="36" y="76" class="small">PIXEL-SHARP VECTOR STUDY • STATES AND PLACEMENT ARE NOT FINAL</text>
+<!-- health -->
+<rect x="28" y="102" width="470" height="178" rx="2" class="panel"/>
+<text x="48" y="132" class="label">HEALTH / 128 × 16 WORK SIZE</text>
+<text x="48" y="164" class="small">LOW</text><text x="48" y="202" class="small">HALF</text><text x="48" y="240" class="small">FULL / FLASH</text>
+<g transform="translate(160 145)">
+ <g><rect width="304" height="24" class="dark" stroke="#9b492b" stroke-width="3"/><path d="M6 5H40V19H6ZM44 5H78V19H44ZM82 5H116V19H82Z" fill="#e34f3a"/><path d="M120 5H154V19H120ZM158 5H192V19H158ZM196 5H230V19H196ZM234 5H268V19H234ZM272 5H298V19H272Z" class="muted"/></g>
+</g>
+<g transform="translate(160 183)"><rect width="304" height="24" class="dark" stroke="#9b492b" stroke-width="3"/><path d="M6 5H40V19H6ZM44 5H78V19H44ZM82 5H116V19H82ZM120 5H154V19H120Z" fill="#f27935"/><path d="M158 5H192V19H158ZM196 5H230V19H196ZM234 5H268V19H234ZM272 5H298V19H272Z" class="muted"/></g>
+<g transform="translate(160 221)"><rect width="304" height="24" class="dark" stroke="#9b492b" stroke-width="3"/><path d="M6 5H40V19H6ZM44 5H78V19H44ZM82 5H116V19H82ZM120 5H154V19H120ZM158 5H192V19H158ZM196 5H230V19H196ZM234 5H268V19H234ZM272 5H298V19H272Z" class="gold"/><path d="M0 0H304V24H0Z" fill="none" stroke="#fff0b8" stroke-width="2"/></g>
+<!-- stamina + armor -->
+<rect x="516" y="102" width="480" height="178" class="panel"/>
+<text x="536" y="132" class="label">UNLOCKABLE BARS / 128 × 12</text>
+<text x="536" y="166" class="small">STAMINA — LOCKED EMPTY</text>
+<rect x="536" y="176" width="288" height="22" fill="#0a121b" stroke="#ef8838" stroke-width="3"/><path d="M542 182H816V192H542Z" class="muted" opacity=".55"/><rect x="838" y="176" width="62" height="22" fill="#121d28" stroke="#5d7a8d" stroke-width="2"/><path d="M858 183V180A11 11 0 0 1 880 180V183" fill="none" stroke="#9bb4c5" stroke-width="4"/><rect x="856" y="183" width="26" height="17" fill="#7892a4"/>
+<text x="536" y="222" class="small">ICE ARMOR — HIDDEN BEFORE ACQUISITION</text>
+<rect x="536" y="232" width="288" height="22" fill="#0a121b" stroke="#44bfe7" stroke-width="3"/><path d="M542 238H816V248H542Z" class="muted" opacity=".55"/><rect x="838" y="232" width="62" height="22" fill="#101e2a" stroke="#47bfe8" stroke-width="2"/><path d="M850 245L869 236L888 245V251H850Z" fill="none" stroke="#70d9f7" stroke-width="3"/>
+<!-- minimap -->
+<rect x="28" y="300" width="470" height="246" class="panel"/>
+<text x="48" y="330" class="label">MINIMAP / 16 × 16 TILE LANGUAGE</text>
+<g transform="translate(54 360)" stroke="#42b8df" stroke-width="2">
+ <path d="M0 0H64V64H0Z M80 0H144V64H80Z M160 0H224V64H160Z M0 80H64V144H0Z M80 80H144V144H80Z M160 80H224V144H160Z" fill="#172b3a"/>
+ <path d="M64 24H80M144 24H160M104 64V80M184 64V80" stroke="#91cadd" stroke-width="4"/>
+ <path d="M0 0H64V64H0Z M80 0H144V64H80Z M0 80H64V144H0Z M160 80H224V144H160Z" fill="#243f52"/>
+ <path d="M80 80H144V144H80Z" fill="#214452" stroke="#54e5a0" stroke-width="4"/>
+ <path d="M104 112L112 96L120 112Z" fill="#fbf5d7" stroke="none"/>
+ <path d="M184 96V126M176 104H192M176 118H192" stroke="#e3ae54" stroke-width="4"/>
+ <circle cx="32" cy="112" r="8" fill="#42df9b" stroke="#081a21" stroke-width="3"/>
+ <path d="M160 32H224V64H160Z" fill="#09121c" stroke="#6b7787" stroke-dasharray="4 4"/>
+</g>
+<g transform="translate(310 365)">
+ <g><rect width="16" height="16" fill="#243f52" stroke="#59c9ef" stroke-width="2"/><text x="26" y="13" class="small">DISCOVERED</text></g>
+ <g transform="translate(0 31)"><rect width="16" height="16" fill="#09121c" stroke="#657785" stroke-width="2" stroke-dasharray="3 2"/><text x="26" y="13" class="small">UNDISCOVERED</text></g>
+ <g transform="translate(0 62)"><path d="M0 15L8 0L16 15Z" fill="#fbf5d7"/><text x="26" y="13" class="small">PLAYER</text></g>
+ <g transform="translate(0 93)"><path d="M0 8H16" stroke="#91cadd" stroke-width="4"/><text x="26" y="13" class="small">OPEN DOOR</text></g>
+ <g transform="translate(0 124)"><path d="M2 2H14V14H2Z" fill="#192633" stroke="#ff7848" stroke-width="3"/><text x="26" y="13" class="small">BOSS ROOM</text></g>
+</g>
+<text x="48" y="527" class="small">ROOMS DISCOVER ON ENTRY • UNKNOWN AREAS STAY HIDDEN</text>
+<!-- weapons and missiles -->
+<rect x="516" y="300" width="480" height="246" class="panel"/>
+<text x="536" y="330" class="label">WEAPON / MISSILES / CAPACITY 4</text>
+<g transform="translate(548 366)">
+ <path d="M0 24H20L40 10H74L84 18H104V34H80L70 42H42L26 32H0Z" fill="#17384a" stroke="#64cdef" stroke-width="4"/>
+ <path d="M75 19H99V33H75Z" fill="#2dc6ec"/><path d="M12 22H28V34H12Z" class="gold"/>
+ <text x="0" y="70" class="small">PLASMA</text>
+</g>
+<g transform="translate(700 374)"><path d="M0 16L44 0L66 16L44 32Z" fill="#dfeeff" stroke="#3c6682" stroke-width="4"/><path d="M8 16H45" stroke="#49d5ff" stroke-width="5"/><text x="0" y="62" class="small">MISSILE</text></g>
+<text x="815" y="400" class="title">02 / 04</text>
+<g transform="translate(814 417)"><rect width="30" height="12" class="gold"/><rect x="38" width="30" height="12" class="gold"/><rect x="76" width="30" height="12" class="muted"/><rect x="114" width="30" height="12" class="muted"/></g>
+<text x="815" y="458" class="small">AMMO PIPS / 0–4</text>
+<text x="536" y="510" class="small">STARTING AMMO AND PICKUP LOCATIONS REMAIN OPEN</text>
+<!-- plasma charge -->
+<rect x="28" y="566" width="470" height="156" class="panel"/>
+<text x="48" y="596" class="label">PLASMA CHARGE / 128 × 12</text>
+<text x="48" y="628" class="small">HIDDEN UNTIL CHARGED-SHOT KEY TERMINAL</text>
+<rect x="48" y="644" width="360" height="28" fill="#0a121b" stroke="#46c6ea" stroke-width="3"/>
+<path d="M55 651H139V665H55Z" fill="#42aee0"/><path d="M145 651H229V665H145Z" fill="#42aee0"/><path d="M235 651H319V665H235Z" class="muted"/><path d="M325 651H401V665H325Z" class="muted"/>
+<path d="M436 650L456 642L476 650V674H436Z" fill="#122737" stroke="#58c8ed" stroke-width="3"/><path d="M444 664L456 652L468 664" fill="none" stroke="#58c8ed" stroke-width="3"/>
+<text x="48" y="700" class="small">LOCKED / CHARGED SHOT NOT UNLOCKED</text>
+<!-- note -->
+<rect x="516" y="566" width="480" height="156" fill="#111d29" stroke="#496273" stroke-width="2"/>
+<text x="536" y="596" class="label">DESIGN NOTES</text>
+<text x="536" y="626" class="small">• LIFE SEGMENTS: TBD</text>
+<text x="536" y="650" class="small">• STAMINA COST / REGEN RATE: CODE</text>
+<text x="536" y="674" class="small">• ICE METER MEANING: TBD</text>
+<text x="536" y="698" class="small">• HUD ANCHOR / MINI-MAP SIZE: TBD</text>
+</svg>

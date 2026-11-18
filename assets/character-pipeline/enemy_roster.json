@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "project": "ORPHEUS",
+  "source_document": "documents/Project_Metroidvania_GDD_Cahier_des_Charges_v1.pdf",
+  "status": "all animation rows extracted and validated; candidates pending runtime approval",
+  "entries": [
+    {
+      "id": "nacre_mite",
+      "display_name": "Nacre Mite",
+      "tier": "enemy",
+      "biome": "02 Bioluminescent Jungle",
+      "story": "Premier organisme terrestre rencontré après l’arrivée; son sac luminescent est lisible comme point faible.",
+      "size": [
+        1122,
+        1402
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell_size": [
+        64,
+        64
+      ],
+      "rows": [
+        "idle",
+        "move",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "row_notes": [
+        "respiration / garde",
+        "déplacement au sol",
+        "prépare et crache un projectile organique",
+        "recul puis reprise",
+        "s’affaisse et perd sa lumière"
+      ],
+      "source_sheet": "assets/character-pipeline/sources/enemies/nacre_mite/nacre_mite_full_sheet_concept_v1.png",
+      "source_dimensions_px": [
+        1122,
+        1402
+      ],
+      "grid_cell_edges_px": {
+        "x": [
+          0,
+          280,
+          561,
+          842,
+          1122
+        ],
+        "y": [
+          0,
+          280,
+          561,
+          841,
+          1122,
+          1402
+        ]
+      },
+      "configs": [
+        "assets/character-pipeline/configs/enemy_nacre_mite_idle.json",
+        "assets/character-pipeline/configs/enemy_nacre_mite_move.json",
+        "assets/character-pipeline/configs/enemy_nacre_mite_attack.json",
+        "assets/character-pipeline/configs/enemy_nacre_mite_hurt.json",
+        "assets/character-pipeline/configs/enemy_nacre_mite_death.json"
+      ],
+      "validation_status": "38-row extraction pipeline complete; outputs validated; runtime approval pending",
+      "source_sheet_sha256": "8391e71bfca39bf9f087b79f057b3c9d38187014f4b8ef8de79862e3ddb258c7"
+    },
+    {
+      "id": "glasswing_drifter",
+      "display_name": "Glasswing Drifter",
+      "tier": "enemy",
+      "biome": "02 Bioluminescent Jungle / 04 Cavernes profondes",
+      "story": "Prédateur volant qui donne une menace verticale dans les passages organiques.",
+      "size": [
+        1122,
+        1402
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell_size": [
+        64,
+        64
+      ],
+      "rows": [
+        "idle",
+        "move",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "row_notes": [
+        "vol stationnaire",
+        "vol directionnel",
+        "plonge et se retire",
+        "choc aérien",
+        "vrille puis extinction"
+      ],
+      "source_sheet": "assets/character-pipeline/sources/enemies/glasswing_drifter/glasswing_drifter_full_sheet_concept_v1.png",
+      "source_dimensions_px": [
+        1122,
+        1402
+      ],
+      "grid_cell_edges_px": {
+        "x": [
+          0,
+          280,
+          561,
+          842,
+          1122
+        ],
+        "y": [
+          0,
+          280,
+          561,
+          841,
+          1122,
+          1402
+        ]
+      },
+      "configs": [
+        "assets/character-pipeline/configs/enemy_glasswing_drifter_idle.json",
+        "assets/character-pipeline/configs/enemy_glasswing_drifter_move.json",
+        "assets/character-pipeline/configs/enemy_glasswing_drifter_attack.json",
+        "assets/character-pipeline/configs/enemy_glasswing_drifter_hurt.json",
+        "assets/character-pipeline/configs/enemy_glasswing_drifter_death.json"
+      ],
+      "validation_status": "38-row extraction pipeline complete; outputs validated; runtime approval pending",
+      "source_sheet_sha256": "aaedb3cf9754d0a8e80b98723010acaa2fb7de22f0f1719667cc437673e93e90"
+    },
+    {
+      "id": "trench_siphon",
+      "display_name": "Trench Siphon",
+      "tier": "enemy",
+      "biome": "05 Réseau aquatique",
+      "story": "Organisme aquatique attiré par les flux d’énergie; silhouette serpentine adaptée aux couloirs immergés.",
+      "size": [
+        1122,
+        1402
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell_size": [
+        64,
+        64
+      ],
+      "rows": [
+        "idle",
+        "move",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "row_notes": [
+        "flotte / ondule",
+        "nage en S",
+        "ruée à jet d’eau",
+        "se replie",
+        "s’enroule et s’éteint"
+      ],
+      "source_sheet": "assets/character-pipeline/sources/enemies/trench_siphon/trench_siphon_full_sheet_concept_v1.png",
+      "source_dimensions_px": [
+        1122,
+        1402
+      ],
+      "grid_cell_edges_px": {
+        "x": [
+          0,
+          280,
+          561,
+          842,
+          1122
+        ],
+        "y": [
+          0,
+          280,
+          561,
+          841,
+          1122,
+          1402
+        ]
+      },
+      "configs": [
+        "assets/character-pipeline/configs/enemy_trench_siphon_idle.json",
+        "assets/character-pipeline/configs/enemy_trench_siphon_move.json",
+        "assets/character-pipeline/configs/enemy_trench_siphon_attack.json",
+        "assets/character-pipeline/configs/enemy_trench_siphon_hurt.json",
+        "assets/character-pipeline/configs/enemy_trench_siphon_death.json"
+      ],
+      "validation_status": "38-row extraction pipeline complete; outputs validated; runtime approval pending",
+      "source_sheet_sha256": "c09f8b42a8f72722cbf97b59dab29edd57d29c80b69509289a5e8a99a6f791b3"
+    },
+    {
+      "id": "orpheus_sentinel",
+      "display_name": "ORPHEUS Sentinel",
+      "tier": "enemy",
+      "biome": "03 Complexe industriel",
+      "story": "Drone de maintenance reconverti en défense automatique après la rupture des communications.",
+      "size": [
+        1122,
+        1402
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "cell_size": [
+        64,
+        64
+      ],
+      "rows": [
+        "idle",
+        "move",
+        "attack",
+        "hurt",
+        "death"
+      ],
+      "row_notes": [
+        "balayage du capteur",
+        "patrouille au sol",
+        "charge puis tir énergétique",
+        "châssis déstabilisé",
+        "arrêt du système"
+      ],
+      "source_sheet": "assets/character-pipeline/sources/enemies/orpheus_sentinel/orpheus_sentinel_full_sheet_concept_v1.png",
+      "source_dimensions_px": [
+        1122,
+        1402
+      ],
+      "grid_cell_edges_px": {
+        "x": [
+          0,
+          280,
+          561,
+          842,
+          1122
+        ],
+        "y": [
+          0,
+          280,
+          561,
+          841,
+          1122,
+          1402
+        ]
+      },
+      "configs": [
+        "assets/character-pipeline/configs/enemy_orpheus_sentinel_idle.json",
+        "assets/character-pipeline/configs/enemy_orpheus_sentinel_move.json",
+        "assets/character-pipeline/configs/enemy_orpheus_sentinel_attack.json",
+        "assets/character-pipeline/configs/enemy_orpheus_sentinel_hurt.json",
+        "assets/character-pipeline/configs/enemy_orpheus_sentinel_death.json"
+      ],
+      "validation_status": "38-row extraction pipeline complete; outputs validated; runtime approval pending",
+      "source_sheet_sha256": "6990d4665ef215d155ebc9f5742bd2cf7f7ffb7094a2fbc99d5a5f14894405ff"
+    },
+    {
+      "id": "nacre_weaver",
+      "display_name": "Nacre Weaver",
+      "tier": "enemy prototype",
+      "biome": "04 Cavernes profondes",
+      "story": "Prototype arachnid enemy only; not the canonical Morph Ball boss. Kept as a source candidate.",
+      "size": [
+        1024,
+        1536
+      ],
+      "grid": [
+        4,
+        6
+      ],
+      "cell_size": [
+        128,
+        128
+      ],
+      "rows": [
+        "idle",
+        "move",
+        "web_attack",
+        "pounce",
+        "stagger",
+        "death"
+      ],
+      "row_notes": [
+        "garde et respiration",
+        "progression arachnéenne",
+        "attaque à fil énergétique",
+        "bond frontal",
+        "sac faible exposé",
+        "effondrement et extinction"
+      ],
+      "source_sheet": "assets/character-pipeline/sources/enemies/nacre_weaver/nacre_weaver_full_sheet_concept_v1.png",
+      "source_dimensions_px": [
+        1024,
+        1536
+      ],
+      "grid_cell_edges_px": {
+        "x": [
+          0,
+          256,
+          512,
+          768,
+          1024
+        ],
+        "y": [
+          0,
+          256,
+          512,
+          768,
+          1024,
+          1280,
+          1536
+        ]
+      },
+      "configs": [
+        "assets/character-pipeline/configs/enemy_nacre_weaver_idle.json",
+        "assets/character-pipeline/configs/enemy_nacre_weaver_move.json",
+        "assets/character-pipeline/configs/enemy_nacre_weaver_web_attack.json",
+        "assets/character-pipeline/configs/enemy_nacre_weaver_pounce.json",
+        "assets/character-pipeline/configs/enemy_nacre_weaver_stagger.json",
+        "assets/character-pipeline/configs/enemy_nacre_weaver_death.json"
+      ],
+      "validation_status": "38-row extraction pipeline complete; outputs validated; runtime approval pending",
+      "source_sheet_sha256": "ca2b11432bd7025627fbe2277ac88cebf7fbf1662de8a867b8e7d1688e8f22db",
+      "canonical_boss": false
+    },
+    {
+      "id": "cryo_warden",
+      "display_name": "Cryo Warden",
+      "tier": "enemy prototype",
+      "biome": "06 Région cryogénique",
+      "story": "Prototype cryogenic defense enemy only; not a canonical boss or armor reward encounter.",
+      "size": [
+        1024,
+        1536
+      ],
+      "grid": [
+        4,
+        6
+      ],
+      "cell_size": [
+        128,
+        128
+      ],
+      "rows": [
+        "idle",
+        "move",
+        "beam_attack",
+        "slam",
+        "phase_overload",
+        "death"
+      ],
+      "row_notes": [
+        "sortie de veille",
+        "patrouille lourde",
+        "balayage cryogénique",
+        "impact au sol",
+        "blindage rompu / cœur exposé",
+        "arrêt définitif"
+      ],
+      "source_sheet": "assets/character-pipeline/sources/enemies/cryo_warden/cryo_warden_full_sheet_concept_v1.png",
+      "source_dimensions_px": [
+        1024,
+        1536
+      ],
+      "grid_cell_edges_px": {
+        "x": [
+          0,
+          256,
+          512,
+          768,
+          1024
+        ],
+        "y": [
+          0,
+          256,
+          512,
+          768,
+          1024,
+          1280,
+          1536
+        ]
+      },
+      "configs": [
+        "assets/character-pipeline/configs/enemy_cryo_warden_idle.json",
+        "assets/character-pipeline/configs/enemy_cryo_warden_move.json",
+        "assets/character-pipeline/configs/enemy_cryo_warden_beam_attack.json",
+        "assets/character-pipeline/configs/enemy_cryo_warden_slam.json",
+        "assets/character-pipeline/configs/enemy_cryo_warden_phase_overload.json",
+        "assets/character-pipeline/configs/enemy_cryo_warden_death.json"
+      ],
+      "validation_status": "38-row extraction pipeline complete; outputs validated; runtime approval pending",
+      "source_sheet_sha256": "ec7f68853ccbf14d7cc3bfa5a0b3cc717a453bdd6bd7d401cae47e74d49faa6b",
+      "canonical_boss": false
+    },
+    {
+      "id": "resonant_heart",
+      "display_name": "Resonant Heart",
+      "tier": "enemy prototype",
+      "biome": "07 Cœur énergétique / 08 Sanctuaire ancien",
+      "story": "Prototype energy organism only; not the canonical final boss. Its source art remains a reusable enemy concept.",
+      "size": [
+        1024,
+        1536
+      ],
+      "grid": [
+        4,
+        6
+      ],
+      "cell_size": [
+        192,
+        192
+      ],
+      "rows": [
+        "idle",
+        "drift",
+        "pulse_attack",
+        "tendril_sweep",
+        "phase_vulnerability",
+        "death"
+      ],
+      "row_notes": [
+        "pulsation dormante",
+        "dérive latérale",
+        "décharge du noyau",
+        "fouetté des appendices",
+        "rupture de phase et fenêtre de vulnérabilité",
+        "affaiblissement et extinction"
+      ],
+      "source_sheet": "assets/character-pipeline/sources/enemies/resonant_heart/resonant_heart_full_sheet_concept_v2.png",
+      "source_dimensions_px": [
+        1024,
+        1536
+      ],
+      "grid_cell_edges_px": {
+        "x": [
+          0,
+          256,
+          512,
+          768,
+          1024
+        ],
+        "y": [
+          0,
+          256,
+          512,
+          768,
+          1024,
+          1280,
+          1536
+        ]
+      },
+      "configs": [
+        "assets/character-pipeline/configs/enemy_resonant_heart_idle.json",
+        "assets/character-pipeline/configs/enemy_resonant_heart_drift.json",
+        "assets/character-pipeline/configs/enemy_resonant_heart_pulse_attack.json",
+        "assets/character-pipeline/configs/enemy_resonant_heart_tendril_sweep.json",
+        "assets/character-pipeline/configs/enemy_resonant_heart_phase_vulnerability.json",
+        "assets/character-pipeline/configs/enemy_resonant_heart_death.json"
+      ],
+      "validation_status": "38-row extraction pipeline complete; outputs validated; runtime approval pending",
+      "source_sheet_sha256": "65c3978fe3c0444dca0f01a9887cb419ae1424fddc86350193b2e022bdb82204",
+      "previous_source_sheet": "assets/character-pipeline/sources/enemies/resonant_heart/resonant_heart_full_sheet_concept_v1.png",
+      "canonical_boss": false
+    }
+  ],
+  "notes": "The three canonical bosses are specified separately in documents/ORPHEUS_BOSS_DESIGN.md; earlier miniboss/boss-labeled concepts are noncanonical enemy prototypes."
+}

@@ -1,0 +1,50 @@
+{
+  "created_utc": "20261106T101650Z",
+  "files": [
+    {
+      "original": "assets/sprites/enemies/glasswing_drifter/death/glasswing_drifter_death_01.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/death/20261106T101650Z/assets/sprites/enemies/glasswing_drifter/death/glasswing_drifter_death_01.png",
+      "sha256": "3aa2044b579249e5b243cd71442afa95e9c8ddc522413c2f37aca46d7b9bef83"
+    },
+    {
+      "original": "assets/sprites/enemies/glasswing_drifter/death/glasswing_drifter_death_02.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/death/20261106T101650Z/assets/sprites/enemies/glasswing_drifter/death/glasswing_drifter_death_02.png",
+      "sha256": "e2faaf53c6bc42ac28c710ce686f518969a26311edb5a8ebb5183864b68bf3ca"
+    },
+    {
+      "original": "assets/sprites/enemies/glasswing_drifter/death/glasswing_drifter_death_03.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/death/20261106T101650Z/assets/sprites/enemies/glasswing_drifter/death/glasswing_drifter_death_03.png",
+      "sha256": "ff05d11780062a5267bf20293db2ba8c6fe029b3b5a146348188d20d9b0cf33b"
+    },
+    {
+      "original": "assets/sprites/enemies/glasswing_drifter/death/glasswing_drifter_death_04.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/death/20261106T101650Z/assets/sprites/enemies/glasswing_drifter/death/glasswing_drifter_death_04.png",
+      "sha256": "ee9d338a8189845f5e09fd9eab84e10c164eaa34d5b7224f9dd660245f73dbfa"
+    },
+    {
+      "original": "assets/character-pipeline/spritesheets/enemies/glasswing_drifter/glasswing_drifter_death.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/death/20261106T101650Z/assets/character-pipeline/spritesheets/enemies/glasswing_drifter/glasswing_drifter_death.png",
+      "sha256": "d8c0c9c7fc4d698bbf236871e41ff5985cb8dabc6d03bfda615c154b235a30c2"
+    },
+    {
+      "original": "assets/character-pipeline/contact-sheets/enemies/glasswing_drifter/glasswing_drifter_death_contact.png",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/death/20261106T101650Z/assets/character-pipeline/contact-sheets/enemies/glasswing_drifter/glasswing_drifter_death_contact.png",
+      "sha256": "46274b71ef354d1cef2aa6ff87ddcca57ec29e7666e58b7d9a679d7006ef588f"
+    },
+    {
+      "original": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/previews/characters/enemies/glasswing_drifter/death.gif",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/death/20261106T101650Z/external/death.gif",
+      "sha256": "f66e68a013810800130da2370fc8dd740560fd9f69cadcd5ac5cdceb8078ec2c"
+    },
+    {
+      "original": "assets/character-pipeline/manifests/enemies/glasswing_drifter_death.json",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/death/20261106T101650Z/assets/character-pipeline/manifests/enemies/glasswing_drifter_death.json",
+      "sha256": "7150c9aa950c28944088eac6b49bcfb43b11e5bc4dd2e9bc18eb92c013451d18"
+    },
+    {
+      "original": "assets/character-pipeline/reports/enemies/glasswing_drifter_death_validation.md",
+      "backup": "/home/cobras/pr\u00e9-msc jean-philippe perrin/2D Game/MyFirstLibGDXGame_SYNC/assets/character-pipeline/backups/enemies/glasswing_drifter/death/20261106T101650Z/assets/character-pipeline/reports/enemies/glasswing_drifter_death_validation.md",
+      "sha256": "8e4738eef2069e88f44bc60750c69dd964e7ec4195d8a59528a362e12eeb80ce"
+    }
+  ]
+}

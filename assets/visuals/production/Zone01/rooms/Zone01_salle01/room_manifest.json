@@ -1,0 +1,21 @@
+{
+  "room_id": "A01",
+  "title": "Sas d’arrivée",
+  "dimensions_tiles": [
+    48,
+    20
+  ],
+  "dimensions_px": [
+    768,
+    320
+  ],
+  "size_class": "medium",
+  "tile_size_px": [
+    16,
+    16
+  ],
+  "status": "platforming_blockout_review",
+  "platforming_layout": "gameplay/A01_platforming_layout_v003.png",
+  "visual_reference": "assets/visuals/production/Zone01/backgrounds/a01_room_backdrop_v002.png",
+  "note": "Safe introduction: flat primary path; one optional low ledge; first-run capsule sequence retained."
+}

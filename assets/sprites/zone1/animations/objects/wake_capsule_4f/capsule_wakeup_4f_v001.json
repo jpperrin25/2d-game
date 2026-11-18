@@ -1,0 +1,58 @@
+{
+  "asset_id": "wake_capsule_intro_4f_v001",
+  "status": "draft_review",
+  "size_px": [
+    384,
+    128
+  ],
+  "frame_size_px": [
+    96,
+    128
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "file": "frame_01_sleeping_v001.png",
+      "duration_ms": 800,
+      "state": "closed_sleep",
+      "size_px": [
+        96,
+        128
+      ]
+    },
+    {
+      "index": 1,
+      "file": "frame_02_release_v001.png",
+      "duration_ms": 300,
+      "state": "seal_release",
+      "size_px": [
+        96,
+        128
+      ]
+    },
+    {
+      "index": 2,
+      "file": "frame_03_opening_v001.png",
+      "duration_ms": 300,
+      "state": "doors_retracting",
+      "size_px": [
+        96,
+        128
+      ]
+    },
+    {
+      "index": 3,
+      "file": "frame_04_open_v001.png",
+      "duration_ms": 400,
+      "state": "fully_open",
+      "size_px": [
+        96,
+        128
+      ]
+    }
+  ],
+  "loop": false,
+  "playback": "one-shot on first game launch; keep fully open afterwards",
+  "style_reference": "user supplied A01 integration image; no character copied",
+  "source_image": "source/wake_capsule_source_sheet_raw_v001.png"
+}

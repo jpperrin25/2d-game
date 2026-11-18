@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "validated",
+  "character_id": "aeralith",
+  "kind": "canonical_boss",
+  "animation": "flight_reposition",
+  "source": {
+    "type": "regions",
+    "provenance": "Original canonical boss concept generated with ImageGen; SHA-256 1e8e12dc2fecc11e5f1ab6718da5495b57769b6d8e49f92c2c000ade3bd90fe0; explicit 4x6 grid, row 2/6: repositionnement aérien.",
+    "records": [
+      {
+        "path": "assets/character-pipeline/sources/bosses/aeralith/aeralith_full_sheet_concept_v1.png",
+        "sha256": "1e8e12dc2fecc11e5f1ab6718da5495b57769b6d8e49f92c2c000ade3bd90fe0",
+        "format": "PNG",
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "alpha_channel": true,
+        "opaque_bounds_xyxy": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "regions_xyxy": [
+          [
+            0,
+            256,
+            256,
+            512
+          ],
+          [
+            256,
+            256,
+            512,
+            512
+          ],
+          [
+            512,
+            256,
+            768,
+            512
+          ],
+          [
+            768,
+            256,
+            1024,
+            512
+          ]
+        ],
+        "normalization": {
+          "mode": "fit_content",
+          "alpha_threshold": 100,
+          "fit_within_px": [
+            224,
+            224
+          ],
+          "anchor": "center",
+          "resampling": "nearest",
+          "alpha_output": "preserve",
+          "remove_detached_alpha": false
+        }
+      }
+    ]
+  },
+  "frame_offsets_px": null,
+  "checks": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "alpha": "present",
+    "frame_size_px": [
+      256,
+      256
+    ],
+    "frame_count": 4,
+    "grid_alignment": "explicit verified source regions",
+    "source_unchanged": true
+  },
+  "outputs": {
+    "processed_frames": [
+      "assets/sprites/bosses/aeralith/flight_reposition/aeralith_flight_reposition_01.png",
+      "assets/sprites/bosses/aeralith/flight_reposition/aeralith_flight_reposition_02.png",
+      "assets/sprites/bosses/aeralith/flight_reposition/aeralith_flight_reposition_03.png",
+      "assets/sprites/bosses/aeralith/flight_reposition/aeralith_flight_reposition_04.png"
+    ],
+    "spritesheet": "assets/character-pipeline/spritesheets/bosses/aeralith/aeralith_flight_reposition.png",
+    "contact_sheet": "assets/character-pipeline/contact-sheets/bosses/aeralith/aeralith_flight_reposition_contact.png",
+    "gif_preview": "/home/cobras/pré-msc jean-philippe perrin/2D Game/previews/characters/bosses/aeralith/flight_reposition.gif",
+    "validation_report": "assets/character-pipeline/reports/bosses/aeralith_flight_reposition_validation.md"
+  },
+  "backup_created": null
+}
