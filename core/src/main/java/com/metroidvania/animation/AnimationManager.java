@@ -24,6 +24,16 @@ public class AnimationManager {
     private float stateTime = 0f;
 
     public AnimationManager() {
+        this(true);
+    }
+
+    protected AnimationManager(boolean loadTextures) {
+        if (loadTextures) {
+            init();
+        }
+    }
+
+    private void init() {
         loadAnimation(PlayerState.IDLE, "idle", "player_idle_", 6, 0.18f, true);
         loadAnimation(PlayerState.WALK, "walk", "player_walk_", 8, 0.10f, true);
         loadAnimation(PlayerState.RUN, "run", "player_run_", 7, 0.075f, true);

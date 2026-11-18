@@ -7,7 +7,7 @@ import com.metroidvania.animation.PlayerState;
 import com.metroidvania.input.PlayerController;
 import com.badlogic.gdx.math.Rectangle;
 
-public class Player extends Entity {
+public class Player extends Entity implements Damageable {
     private static final float WIDTH = 64f;
     private static final float HEIGHT = 64f;
     private static final float WALK_SPEED = 150f;
@@ -15,21 +15,30 @@ public class Player extends Entity {
     private static final float JUMP_SPEED = 430f;
     private static final float GRAVITY = 1100f;
 
+    private static final int MAX_HEALTH = 100;
+
     private final PlayerController controller;
     private final AnimationManager animationManager;
-    private boolean grounded = false;
+    private final Health health;
+    private boolean grounded = true;
     private boolean facingLeft;
     private boolean manualDirectionSet;
     private boolean manualRunningSet;
     private boolean manualJumpRequested;
     private float manualDirection;
     private boolean manualRunning;
+    private float groundY;
 
     public Player(float startX, float startY) {
+        this(startX, startY, new AnimationManager());
+    }
+
+    public Player(float startX, float startY, AnimationManager animationManager) {
         super(new Vector2(startX, startY), WIDTH, HEIGHT);
         this.controller = new PlayerController();
-        this.animationManager = new AnimationManager();
-        
+        this.animationManager = animationManager;
+        this.health = new Health(MAX_HEALTH);
+        this.groundY = startY;
     }
 
     @Override
@@ -38,6 +47,8 @@ public class Player extends Entity {
     }
 
     public void update(float delta, float worldWidth) {
+        health.update(delta);
+
         float direction = manualDirectionSet ? manualDirection : controller.getHorizontalDirection();
         boolean running = manualRunningSet ? manualRunning : controller.isRunning();
         velocity.x = direction * (running ? RUN_SPEED : WALK_SPEED);
@@ -116,9 +127,10 @@ public class Player extends Entity {
 
     /** Resets the player at an incoming Tiled anchor when loading another map. */
     public void setMapPosition(float x, float y) {
+        groundY = y;
         position.set(x, y);
         velocity.set(0f, 0f);
-        grounded = false;
+        grounded = true;
         manualDirectionSet = false;
         manualJumpRequested = false;
     }
@@ -157,6 +169,23 @@ public class Player extends Entity {
 
     public void jump() {
         manualJumpRequested = true;
+    }
+
+    @Override
+    public void takeDamage(int amount) {
+        health.takeDamage(amount);
+    }
+
+    @Override
+    public boolean isDead() {
+        return health.isDead();
+    }
+
+    /**
+     * @return l'instance de santé du joueur
+     */
+    public Health getHealth() {
+        return health;
     }
 
     private void updateAnimationState(float direction, boolean running) {
