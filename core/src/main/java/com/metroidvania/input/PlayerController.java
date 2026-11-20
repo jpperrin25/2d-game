@@ -3,6 +3,8 @@ package com.metroidvania.input;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.metroidvania.characters.Player;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 
 /** Reads keyboard controls and can also drive a player through update(). */
 public class PlayerController {
@@ -19,7 +21,8 @@ public class PlayerController {
     public float getHorizontalDirection() {
         boolean left = Gdx.input.isKeyPressed(Input.Keys.Q) || Gdx.input.isKeyPressed(Input.Keys.LEFT);
         boolean right = Gdx.input.isKeyPressed(Input.Keys.D) || Gdx.input.isKeyPressed(Input.Keys.RIGHT);
-        if (left == right) return 0f;
+        if (left == right)
+            return 0f;
         return right ? 1f : -1f;
     }
 
@@ -31,11 +34,20 @@ public class PlayerController {
         return Gdx.input.isKeyJustPressed(Input.Keys.SPACE) || Gdx.input.isKeyJustPressed(Input.Keys.Z);
     }
 
-    /** Compatibility entry point for callers that construct a controller with a player. */
+    /**
+     * Compatibility entry point for callers that construct a controller with a
+     * player.
+     */
     public void update() {
-        if (player == null) return;
+        if (player == null)
+            return;
         player.setRunning(isRunning());
         player.setDirection(getHorizontalDirection());
-        if (isJumpJustPressed()) player.jump();
+        if (isJumpJustPressed())
+            player.jump();
+    }
+
+    public boolean isCrouching() {
+        return Gdx.input.isKeyPressed(Input.Keys.DOWN);
     }
 }

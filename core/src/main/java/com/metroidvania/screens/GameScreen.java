@@ -1,5 +1,10 @@
 package com.metroidvania.screens;
 
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.metroidvania.combat.Projectile;
+import java.util.ArrayList;
+import java.util.Iterator;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.ScreenAdapter;
@@ -21,6 +26,8 @@ import com.metroidvania.physics.CollisionManager;
 import com.metroidvania.world.CompatibleTmxMapLoader;
 import com.metroidvania.world.GameMapRenderer;
 import com.metroidvania.world.MapCatalog;
+import com.badlogic.gdx.math.Vector2;
+import com.metroidvania.characters.BasicEnemy;
 
 public class GameScreen extends ScreenAdapter {
 
@@ -35,7 +42,6 @@ public class GameScreen extends ScreenAdapter {
     private static final float PLAYER_START_X = 112f;
     private static final float PLAYER_EXIT_X = 224f;
     private static final float PLAYER_EXIT_START_TIME = 2.30f;
-    private static final float INTRO_DURATION = 3.05f;
 
     private static final String INTRO_PREFERENCE = "a01_wake_capsule_intro_seen";
 
@@ -43,6 +49,7 @@ public class GameScreen extends ScreenAdapter {
     private TiledMap map;
     private GameMapRenderer mapRenderer;
     private final Player player;
+    private final BasicEnemy enemy;
     private final FitViewport viewport;
     private final Preferences preferences;
 
@@ -65,9 +72,12 @@ public class GameScreen extends ScreenAdapter {
     private String mapPath = "maps/Zone01_salle01/A01.tmx";
     private boolean introActive;
     private CollisionManager collisionManager;
+    private final ArrayList<Projectile> projectiles = new ArrayList<>();
+    private final ShapeRenderer shapeRenderer;
 
     public GameScreen() {
         batch = new SpriteBatch();
+        shapeRenderer = new ShapeRenderer();
         map = new CompatibleTmxMapLoader().load(mapPath);
         collisionManager = new CollisionManager(map);
         mapRenderer = new GameMapRenderer(map);
@@ -78,6 +88,8 @@ public class GameScreen extends ScreenAdapter {
         introActive = !preferences.getBoolean(INTRO_PREFERENCE, false);
         player = new Player(introActive ? PLAYER_START_X : PLAYER_EXIT_X, GROUND_HEIGHT);
         player.setCollisionManager(collisionManager);
+        enemy = new BasicEnemy(new Vector2(300f, 150f), 32f, 32f, 3);
+        enemy.setCollisionManager(collisionManager);
 
         capsuleTexture = loadNearest("sprites/zone1/animations/objects/wake_capsule_4f/capsule_wakeup_4f_v001.png");
         terminalTexture = loadNearest("sprites/zone1/animations/objects/terminal_4f/terminal_states_4f_v001.png");
@@ -118,6 +130,41 @@ public class GameScreen extends ScreenAdapter {
         float safeDelta = Math.min(delta, 1f / 30f);
         animationTime += safeDelta;
 
+        Iterator<Projectile> iterator = projectiles.iterator();
+
+        while (iterator.hasNext()) {
+
+            Projectile projectile = iterator.next();
+
+            projectile.update(safeDelta);
+
+            if (projectile.isActive() && !enemy.isDead()) {
+
+                Rectangle enemyBounds = new Rectangle(
+                        enemy.getPosition().x,
+                        enemy.getPosition().y,
+                        enemy.getWidth(),
+                        enemy.getHeight());
+
+                if (projectile.getBounds().overlaps(enemyBounds)) {
+
+                    enemy.takeDamage(projectile.getDamage());
+                    projectile.deactivate();
+                }
+            }
+
+            if (!projectile.isActive()
+                    || projectile.getPosition().x < 0
+                    || projectile.getPosition().x > mapWidth) {
+
+                iterator.remove();
+            }
+        }
+
+        if (!introActive && !enemy.isDead()) {
+            enemy.update(safeDelta);
+        }
+
         if (introActive) {
             introTime += safeDelta;
             if (introTime < PLAYER_EXIT_START_TIME) {
@@ -127,6 +174,11 @@ public class GameScreen extends ScreenAdapter {
                 preferences.putBoolean(INTRO_PREFERENCE, true).flush();
             }
         } else {
+
+            if (!waitingForMovementRelease && !player.isDead() && Gdx.input.isKeyJustPressed(Input.Keys.F)) {
+                shoot();
+            }
+
             if (waitingForMovementRelease) {
                 player.updateIntroIdle(safeDelta);
                 if (!player.hasHorizontalInput())
@@ -134,19 +186,20 @@ public class GameScreen extends ScreenAdapter {
             } else {
                 player.update(safeDelta, mapWidth);
             }
+
             transitionCooldown = Math.max(0f, transitionCooldown - safeDelta);
 
             collectOverlappingItems();
             activateNearbyTerminals();
 
             if (transitionLocked && !isPlayerInsideTransition()) {
-            transitionLocked = false;
+                transitionLocked = false;
             }
 
             if (!transitionLocked && transitionCooldown == 0f) {
-            enterOverlappingTransition();
+                enterOverlappingTransition();
             }
-        }    
+        }
 
         viewport.apply();
         OrthographicCamera camera = (OrthographicCamera) viewport.getCamera();
@@ -172,12 +225,49 @@ public class GameScreen extends ScreenAdapter {
             drawCapsule();
             drawAnimatedProps();
         }
-        if (!introActive || introTime >= 1.35f)
+        if (!introActive || introTime >= 1.35f) {
             player.render(batch);
+        }
+
+        if (!introActive && !enemy.isDead()) {
+            enemy.render(batch);
+        }
+
         batch.end();
+
+        shapeRenderer.setProjectionMatrix(camera.combined);
+
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+
+        shapeRenderer.setColor(0f, 0.9f, 1f, 1f);
+
+        for (Projectile projectile : projectiles) {
+
+            shapeRenderer.circle(projectile.getPosition().x + projectile.getWidth() / 2f,
+                    projectile.getPosition().y + projectile.getHeight() / 2f, projectile.getWidth() / 2f);
+
+        }
+
+        shapeRenderer.end();
 
         if (foregroundLayers.length > 0)
             mapRenderer.render(foregroundLayers);
+    }
+
+    private void shoot() {
+
+        int direction = player.isFacingLeft() ? -1 : 1;
+
+        float spawnX = player.getPosition().x + (direction > 0 ? player.getWidth() : -8f);
+
+        float spawnY = player.getPosition().y + (player.isCrouching() ? 12f : player.getHeight() / 2f);
+
+        Projectile projectile = new Projectile(new Vector2(spawnX, spawnY), direction);
+
+        projectile.setCollisionManager(collisionManager);
+
+        projectiles.add(projectile);
+
     }
 
     private void drawCapsule() {
@@ -354,6 +444,7 @@ public class GameScreen extends ScreenAdapter {
         map = nextMap;
         collisionManager.setMap(map);
         mapPath = nextMapPath;
+        projectiles.clear();
         mapRenderer = new GameMapRenderer(map);
         setLayerVisible("IntroSequence", false);
         setLayerVisible("AnimatedProps", false);
@@ -397,11 +488,13 @@ public class GameScreen extends ScreenAdapter {
     @Override
     public void dispose() {
         player.dispose();
+        enemy.dispose();
         capsuleTexture.dispose();
         terminalTexture.dispose();
         steamTexture.dispose();
         mapRenderer.dispose();
         map.dispose();
         batch.dispose();
+        shapeRenderer.dispose();
     }
 }

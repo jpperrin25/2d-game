@@ -17,8 +17,10 @@ public class Player extends Entity {
 
     private final PlayerController controller;
     private final AnimationManager animationManager;
+    private final Health health;
     private boolean grounded = false;
     private boolean facingLeft;
+    private boolean crouching;
     private boolean manualDirectionSet;
     private boolean manualRunningSet;
     private boolean manualJumpRequested;
@@ -29,6 +31,7 @@ public class Player extends Entity {
         super(new Vector2(startX, startY), WIDTH, HEIGHT);
         this.controller = new PlayerController();
         this.animationManager = new AnimationManager();
+        this.health = new Health(100);
         
     }
 
@@ -38,8 +41,17 @@ public class Player extends Entity {
     }
 
     public void update(float delta, float worldWidth) {
+
+        crouching = controller.isCrouching();
+
         float direction = manualDirectionSet ? manualDirection : controller.getHorizontalDirection();
         boolean running = manualRunningSet ? manualRunning : controller.isRunning();
+
+        // Empêcher le déplacement horizontal si le joueur est accroupi
+        if (crouching) {
+            direction = 0f;
+        }
+
         velocity.x = direction * (running ? RUN_SPEED : WALK_SPEED);
 
         if (direction < 0f)
@@ -174,6 +186,34 @@ public class Player extends Entity {
         animationManager.render(batch, position.x, position.y, WIDTH, HEIGHT, facingLeft);
     }
 
+    public void takeDamage(int damage) {
+        health.takeDamage(damage);
+    }
+
+    public void heal(int amount) {
+        health.heal(amount);
+    }
+
+    public boolean isDead() {
+        return health.isDead();
+    }
+
+    public int getCurrentHealth() {
+        return health.getCurrentHealth();
+    }
+
+    public int getMaxHealth() {
+        return health.getMaxHealth();
+    }
+    
+    public boolean isFacingLeft() {
+        return facingLeft;
+    }
+
+    public boolean isCrouching() {
+    return crouching;
+    }
+    
     public void dispose() {
         animationManager.dispose();
     }
