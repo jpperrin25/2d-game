@@ -18,6 +18,8 @@ public class Player extends Entity {
     private final PlayerController controller;
     private final AnimationManager animationManager;
     private final Health health;
+    private static final float INVULNERABILITY_DURATION = 1f;
+    private float invulnerabilityTimer = 0f;
     private boolean grounded = false;
     private boolean facingLeft;
     private boolean crouching;
@@ -32,7 +34,7 @@ public class Player extends Entity {
         this.controller = new PlayerController();
         this.animationManager = new AnimationManager();
         this.health = new Health(100);
-        
+
     }
 
     @Override
@@ -42,10 +44,18 @@ public class Player extends Entity {
 
     public void update(float delta, float worldWidth) {
 
+        invulnerabilityTimer = Math.max(0f, invulnerabilityTimer - delta);
         crouching = controller.isCrouching();
 
         float direction = manualDirectionSet ? manualDirection : controller.getHorizontalDirection();
         boolean running = manualRunningSet ? manualRunning : controller.isRunning();
+
+        if (isDead()) {
+            velocity.set(0f, 0f);
+            animationManager.setState(PlayerState.IDLE);
+            animationManager.update(delta);
+            return;
+        }
 
         // Empêcher le déplacement horizontal si le joueur est accroupi
         if (crouching) {
@@ -65,7 +75,7 @@ public class Player extends Entity {
             velocity.y = JUMP_SPEED;
             grounded = false;
         }
-        
+
         velocity.y -= GRAVITY * delta;
 
         float nextX = position.x + velocity.x * delta;
@@ -97,22 +107,18 @@ public class Player extends Entity {
                 velocity.y = 0f;
                 grounded = true;
             } else if (velocity.y > 0) {
-                    position.y = verticalObstacle.y - HEIGHT;
-                    velocity.y = 0f;
-                }
+                position.y = verticalObstacle.y - HEIGHT;
+                velocity.y = 0f;
             }
-        
-        
+        }
 
-        if(position.x < 0f)
-           position.x = 0f;
-    
-        if(position.x > worldWidth-WIDTH)
-           position.x = Math.max(0f,worldWidth-WIDTH);
-    
-        
+        if (position.x < 0f)
+            position.x = 0f;
 
-    updateAnimationState(direction, running);
+        if (position.x > worldWidth - WIDTH)
+            position.x = Math.max(0f, worldWidth - WIDTH);
+
+        updateAnimationState(direction, running);
         animationManager.update(delta);
     }
 
@@ -168,6 +174,10 @@ public class Player extends Entity {
     }
 
     public void jump() {
+        if (isDead()) {
+            return;
+        }
+
         manualJumpRequested = true;
     }
 
@@ -187,7 +197,14 @@ public class Player extends Entity {
     }
 
     public void takeDamage(int damage) {
+
+        if (invulnerabilityTimer > 0f || health.isDead() || damage <= 0) {
+            return;
+        }
+
         health.takeDamage(damage);
+
+        invulnerabilityTimer = INVULNERABILITY_DURATION;
     }
 
     public void heal(int amount) {
@@ -205,17 +222,26 @@ public class Player extends Entity {
     public int getMaxHealth() {
         return health.getMaxHealth();
     }
-    
+
     public boolean isFacingLeft() {
         return facingLeft;
     }
 
     public boolean isCrouching() {
-    return crouching;
+        return crouching;
     }
-    
+
     public void dispose() {
         animationManager.dispose();
+    }
+
+    public void respawn(float x, float y) {
+
+    health.reset();
+    invulnerabilityTimer = INVULNERABILITY_DURATION;
+
+    setMapPosition(x, y);
+    
     }
 
 }

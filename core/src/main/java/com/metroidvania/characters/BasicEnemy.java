@@ -13,14 +13,16 @@ public class BasicEnemy extends Enemy {
     private float speed = 150f;
     private float patrolLeft;
     private float patrolRight;
+    private final Vector2 initialPosition;
     private float gravity = -1600f;
     private Animation<TextureRegion> moveAnimation;
     private Texture[] moveTextures;
     private float animationTime = 0f;
 
     public BasicEnemy(Vector2 position, float width, float height, int health) {
-        super(position, width, height, health);
+        super(position, width, height, health, 10);
 
+        initialPosition = new Vector2(position);
         patrolLeft = position.x - 100f;
         patrolRight = position.x + 100f;
 
@@ -123,6 +125,17 @@ public class BasicEnemy extends Enemy {
                 position.y,
                 width,
                 height);
+    }
+
+    public void reset() {
+
+        resetHealth();
+
+        position.set(initialPosition);
+
+        velocity.set(-speed, 0f);
+
+        animationTime = 0f;
     }
 
     public void dispose() {

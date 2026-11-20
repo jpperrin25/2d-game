@@ -28,6 +28,7 @@ import com.metroidvania.world.GameMapRenderer;
 import com.metroidvania.world.MapCatalog;
 import com.badlogic.gdx.math.Vector2;
 import com.metroidvania.characters.BasicEnemy;
+import com.metroidvania.ui.HUD;
 
 public class GameScreen extends ScreenAdapter {
 
@@ -59,6 +60,7 @@ public class GameScreen extends ScreenAdapter {
     private final TextureRegion[] capsuleFrames;
     private final Animation<TextureRegion> terminalAnimation;
     private final Animation<TextureRegion> steamAnimation;
+    private final HUD hud;
 
     private float introTime = 0f;
     private float animationTime = 0f;
@@ -77,6 +79,7 @@ public class GameScreen extends ScreenAdapter {
 
     public GameScreen() {
         batch = new SpriteBatch();
+        hud = new HUD();
         shapeRenderer = new ShapeRenderer();
         map = new CompatibleTmxMapLoader().load(mapPath);
         collisionManager = new CollisionManager(map);
@@ -130,6 +133,10 @@ public class GameScreen extends ScreenAdapter {
         float safeDelta = Math.min(delta, 1f / 30f);
         animationTime += safeDelta;
 
+        if (player.isDead() && Gdx.input.isKeyJustPressed(Input.Keys.R)) {
+            restartGame();
+        }
+
         Iterator<Projectile> iterator = projectiles.iterator();
 
         while (iterator.hasNext()) {
@@ -165,6 +172,10 @@ public class GameScreen extends ScreenAdapter {
             enemy.update(safeDelta);
         }
 
+        if (!introActive) {
+            checkEnemyContact();
+        }
+
         if (introActive) {
             introTime += safeDelta;
             if (introTime < PLAYER_EXIT_START_TIME) {
@@ -189,14 +200,16 @@ public class GameScreen extends ScreenAdapter {
 
             transitionCooldown = Math.max(0f, transitionCooldown - safeDelta);
 
-            collectOverlappingItems();
-            activateNearbyTerminals();
+            if (!player.isDead()) {
+                collectOverlappingItems();
+                activateNearbyTerminals();
+            }
 
             if (transitionLocked && !isPlayerInsideTransition()) {
                 transitionLocked = false;
             }
 
-            if (!transitionLocked && transitionCooldown == 0f) {
+            if (!player.isDead() && !transitionLocked && transitionCooldown == 0f) {
                 enterOverlappingTransition();
             }
         }
@@ -252,6 +265,42 @@ public class GameScreen extends ScreenAdapter {
 
         if (foregroundLayers.length > 0)
             mapRenderer.render(foregroundLayers);
+
+        hud.render(player);
+    }
+
+    private void checkEnemyContact() {
+
+        if (player.isDead() || enemy.isDead()) {
+            return;
+        }
+
+        Rectangle playerBounds = new Rectangle(
+                player.getPosition().x,
+                player.getPosition().y,
+                player.getWidth(),
+                player.getHeight());
+
+        Rectangle enemyBounds = new Rectangle(
+                enemy.getPosition().x,
+                enemy.getPosition().y,
+                enemy.getWidth(),
+                enemy.getHeight());
+
+        if (playerBounds.overlaps(enemyBounds)) {
+            player.takeDamage(enemy.getDamage());
+        }
+    }
+
+    private void restartGame() {
+
+        player.respawn(PLAYER_EXIT_X, GROUND_HEIGHT);
+
+        enemy.reset();
+
+        projectiles.clear();
+
+        Gdx.app.log("GameScreen", "Player respawned.");
     }
 
     private void shoot() {
@@ -496,5 +545,6 @@ public class GameScreen extends ScreenAdapter {
         map.dispose();
         batch.dispose();
         shapeRenderer.dispose();
+        hud.dispose();
     }
 }

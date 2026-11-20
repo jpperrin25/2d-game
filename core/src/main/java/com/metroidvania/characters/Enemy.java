@@ -5,12 +5,14 @@ import com.badlogic.gdx.math.Vector2;
 public abstract class Enemy extends Entity {
     
     protected final Health health;
+    protected final int damage;
     
 
-    public Enemy(Vector2 position, float width, float height, int health) {
+    public Enemy(Vector2 position, float width, float height, int health, int damage) {
         super(position, width, height);
 
         this.health = new Health(health);
+        this.damage = damage;
 
     }
 
@@ -30,4 +32,11 @@ public abstract class Enemy extends Entity {
         return health.getMaxHealth();
     }
 
+    public int getDamage() {
+        return damage;
+    }
+
+    public void resetHealth() {
+        health.reset();
+    }
 }

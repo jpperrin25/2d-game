@@ -39,4 +39,8 @@ public class Health {
     public int getMaxHealth() {
         return maxHealth;
     }
+
+    public void reset() {
+        currentHealth = maxHealth;
+    }
 }
