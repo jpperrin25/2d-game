@@ -5,5 +5,9 @@ public enum PlayerState {
     WALK,
     RUN,
     JUMP,
-    FALL
+    FALL,
+    SHOOT,
+    SHOOT_MOVING,
+    CROUCH,
+    CROUCH_SHOOT
 }

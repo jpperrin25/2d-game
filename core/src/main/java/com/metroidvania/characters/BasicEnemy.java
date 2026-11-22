@@ -52,6 +52,8 @@ public class BasicEnemy extends Enemy {
     @Override
     public void update(float delta) {
 
+        animationTime += delta;
+
         // Application de la gravité
         velocity.y += gravity * delta;
 
@@ -125,6 +127,13 @@ public class BasicEnemy extends Enemy {
                 position.y,
                 width,
                 height);
+    }
+
+    public void setPatrolBounds(float left, float right) {
+
+    patrolLeft = left;
+    patrolRight = right;
+
     }
 
     public void reset() {

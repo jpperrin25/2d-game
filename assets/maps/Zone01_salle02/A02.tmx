@@ -157,10 +157,10 @@
     <property name="trigger" value="overlap" />
     <property name="fade" value="none" />
     <property name="requires" value="none" />
-    <property name="handoff" value="corridor_map" />
+    <property name="handoff" value="direct_room" />
     <property name="connector_map" value="C01_A01_A02" />
     <property name="transition" value="automatic_door" />
-    <property name="arrival_anchor" value="C01_A01_A02_A02_Entry" />
+    <property name="arrival_anchor" value="A01_From_C01" />
     <property name="return_spawn_anchor" value="A02_From_C01" />
    </properties>
   </object>

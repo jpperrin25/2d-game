@@ -20,8 +20,8 @@
  <tileset firstgid="31" source="../../sprites/zone1/animations/objects/steam_vent_4f/steam_4f_v001.tsx" />
  <tileset firstgid="35" source="../../tilesets/production/Zone01/terrain/wall_panel_single_16_v001.tsx" />
  <tileset firstgid="36" source="../../sprites/zone1/animations/objects/wake_capsule_4f/capsule_wakeup_4f_v001.tsx" />
- <imagelayer id="1" name="Background — Décor A01 v002" offsetx="0" offsety="0">
-  <image source="../../visuals/production/Zone01/backgrounds/a01_room_backdrop_v002.png" width="768" height="320" />
+ <imagelayer id="1" name="Background — Décor A01 v004" offsetx="0" offsety="0">
+    <image source="../../visuals/production/Zone01/backgrounds/a01_room_backdrop_v004_empty.png" width="768" height="320" />
  </imagelayer>
  <layer id="2" name="Ground" width="48" height="20" visible="0">
   <data encoding="csv">
@@ -96,18 +96,6 @@
 </data>
  </layer>
  <objectgroup id="5" name="Gameplay" draworder="topdown" visible="1">
-  <object id="1" name="ArrivalDoor" class="Door" x="0" y="260" width="64" height="96" gid="22">
-   <properties>
-    <property name="destination" value="A00" />
-    <property name="state" value="opening" />
-   </properties>
-  </object>
-  <object id="2" name="ExitToA02" class="Door" x="704" y="260" width="64" height="96" gid="26">
-   <properties>
-    <property name="destination" value="A02" />
-    <property name="state" value="locked" />
-   </properties>
-  </object>
   <object id="3" name="Crate_A01" class="Prop" x="224" y="260" width="32" height="32" gid="17">
    <properties>
     <property name="solid" value="true" />
@@ -133,8 +121,8 @@
     <property name="transition" value="door" />
     <property name="connector_id" value="C01_A01_A02" />
     <property name="connector_map" value="C01_A01_A02" />
-    <property name="handoff" value="corridor_map" />
-    <property name="arrival_anchor" value="C01_A01_A02_A01_Entry" />
+    <property name="handoff" value="direct_room" />
+    <property name="arrival_anchor" value="A02_From_C01" />
     <property name="return_spawn_anchor" value="A01_From_C01" />
    </properties>
   </object>
@@ -169,34 +157,27 @@
    </properties>
   </object>
  </objectgroup>
- <objectgroup id="8" name="Collision" draworder="index" visible="0">
-  <object id="12" name="FloorSolid" class="Solid" x="0" y="260" width="768" height="32">
-   <properties>
-    <property name="collision" value="solid" />
-   </properties>
-  </object>
-  <object id="13" name="WindowGlass" class="Solid" x="136" y="52" width="496" height="168">
-   <properties>
-    <property name="collision" value="solid" />
-    <property name="note" value="Panorama window is solid; opening is visual only." />
-   </properties>
-  </object>
-  <object id="14" name="CapsuleBase" class="SolidProp" x="96" y="244" width="96" height="16">
-   <properties>
-    <property name="collision" value="solid" />
-   </properties>
-  </object>
-  <object id="15" name="Platform_A" class="Platform" x="256" y="228" width="64" height="16">
-   <properties>
-    <property name="collision" value="solid" />
-   </properties>
-  </object>
-  <object id="16" name="Platform_B" class="Platform" x="448" y="212" width="64" height="16">
-   <properties>
-    <property name="collision" value="solid" />
-   </properties>
-  </object>
- </objectgroup>
+<objectgroup id="8" name="Collision" draworder="index" visible="0">
+
+    <object id="12" name="FloorSolid"
+            class="Solid"
+            x="0" y="260"
+            width="768" height="32">
+        <properties>
+            <property name="collision" value="solid"/>
+        </properties>
+    </object>
+
+    <object id="13" name="CentralObstacle"
+            class="Solid"
+            x="352" y="212"
+            width="96" height="48">
+        <properties>
+            <property name="collision" value="solid"/>
+        </properties>
+    </object>
+
+</objectgroup>
  <imagelayer id="9" name="Foreground — Ceiling Cables" offsetx="0" offsety="0" visible="0">
   <image source="../../visuals/production/Zone01/foreground/a01_ceiling_cables_wide_v001.png" width="768" height="320" />
  </imagelayer>

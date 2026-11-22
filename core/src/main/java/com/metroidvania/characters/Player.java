@@ -23,6 +23,8 @@ public class Player extends Entity {
     private boolean grounded = false;
     private boolean facingLeft;
     private boolean crouching;
+    private static final float SHOOT_ANIMATION_DURATION = 0.8f;
+    private float shootAnimationTimer = 0f;
     private boolean manualDirectionSet;
     private boolean manualRunningSet;
     private boolean manualJumpRequested;
@@ -118,6 +120,7 @@ public class Player extends Entity {
         if (position.x > worldWidth - WIDTH)
             position.x = Math.max(0f, worldWidth - WIDTH);
 
+        shootAnimationTimer = Math.max(0f, shootAnimationTimer - delta);
         updateAnimationState(direction, running);
         animationManager.update(delta);
     }
@@ -182,14 +185,32 @@ public class Player extends Entity {
     }
 
     private void updateAnimationState(float direction, boolean running) {
-        if (!grounded)
-            animationManager.setState(velocity.y > 0f ? PlayerState.JUMP : PlayerState.FALL);
-        else if (direction == 0f)
-            animationManager.setState(PlayerState.IDLE);
-        else if (running)
-            animationManager.setState(PlayerState.RUN);
-        else
-            animationManager.setState(PlayerState.WALK);
+
+    if (!grounded) {
+        animationManager.setState(
+            velocity.y > 0f ? PlayerState.JUMP : PlayerState.FALL
+        );
+
+    } else if (crouching) {
+        animationManager.setState(PlayerState.CROUCH);
+
+    } else if (shootAnimationTimer > 0f) {
+        if (direction != 0f) {
+            animationManager.setState(PlayerState.SHOOT_MOVING);
+        } else {
+            animationManager.setState(PlayerState.SHOOT);
+        }
+
+    } else if (direction == 0f) {
+        animationManager.setState(PlayerState.IDLE);
+
+    } else if (running) {
+        animationManager.setState(PlayerState.RUN);
+
+    } else {
+        animationManager.setState(PlayerState.WALK);
+    }
+    
     }
 
     public void render(SpriteBatch batch) {
@@ -242,6 +263,16 @@ public class Player extends Entity {
 
     setMapPosition(x, y);
     
+    }
+
+    public void triggerShootAnimation() {
+    if (isDead()) {
+        return;
+    }
+
+    shootAnimationTimer = SHOOT_ANIMATION_DURATION;
+    animationManager.restartAnimation();
+
     }
 
 }
