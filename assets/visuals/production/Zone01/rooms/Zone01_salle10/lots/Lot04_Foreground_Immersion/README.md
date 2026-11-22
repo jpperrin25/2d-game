@@ -1,0 +1,17 @@
+# A10 — Lot 4 — Avant-plan et immersion
+
+Statut : **préparé pour extraction**, aucune pièce n’est encore validée.
+
+Source visuelle : `../../concept/A10_concept_source_v001.png`
+
+## Pièces prévues
+
+- Câbles, lampes, cadres et détails en overlay transparent
+- Effets animés prévus en frames alignées : vapeur, étincelles, spores
+- Contraste vérifié pour garder lisible le personnage et le chemin
+
+## Spécifique à A10
+
+racines bioluminescentes, membranes, spores lumineuses, câbles mêlés à des filaments
+
+La planche est une référence de composition, pas une spritesheet. La grille de production reste 16 × 16 px; toute pièce extraite devra être vérifiée avant import dans Tiled ou LibGDX.

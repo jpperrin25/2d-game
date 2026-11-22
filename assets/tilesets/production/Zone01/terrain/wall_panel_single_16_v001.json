@@ -1,0 +1,22 @@
+{
+  "id": "wall_panel_single_16_v001",
+  "source": [
+    "Lot 1 industrial tileset",
+    "Zone01 palette/style reference"
+  ],
+  "size_px": [
+    16,
+    16
+  ],
+  "tile_size_px": [
+    16,
+    16
+  ],
+  "format": "PNG + Tiled image-collection TSX + JSON metadata",
+  "mode": "RGB",
+  "alpha_extrema": null,
+  "sha256": "b25869a6c1531e24bf7051cb36e741d9b9774c2c8765510ccc0f340dade4c519",
+  "status": "draft_review",
+  "map_attached": false,
+  "notes": "Single standalone 16×16 base tile; not yet placed in A01."
+}

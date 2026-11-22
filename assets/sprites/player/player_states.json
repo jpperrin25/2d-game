@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "character_id": "player",
+  "state_folders": [
+    {
+      "id": "normal",
+      "display_name": "État normal",
+      "path": "assets/sprites/player/normal/",
+      "animations": [
+        "aim_down",
+        "aim_up",
+        "crouch",
+        "double_jump",
+        "fall",
+        "idle",
+        "interact",
+        "jump",
+        "land",
+        "morph",
+        "morph_double_jump",
+        "morph_jump",
+        "morph_roll",
+        "run",
+        "shoot",
+        "shoot_while_moving",
+        "walk"
+      ],
+      "default_game_state": true,
+      "planned_animations": [
+        "ladder_climb"
+      ],
+      "terminal_interaction_sheet": "assets/sprites/player/normal/interact/player_terminal_interact_6f_v001.png"
+    }
+  ],
+  "notes": [
+    "Le jeu charge l'état normal par défaut."
+  ]
+}

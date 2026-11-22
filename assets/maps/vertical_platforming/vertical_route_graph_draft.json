@@ -1,0 +1,176 @@
+{
+  "id": "vertical_route_graph_draft_v001",
+  "status": "route_brief_no_tmx_geometry_yet",
+  "tile_size_px": 16,
+  "preserve_existing_maps": [
+    "assets/maps/Zone01_salle01/A01.tmx"
+  ],
+  "room_nodes": [
+    {
+      "id": "V01_entry",
+      "role": "lower_entry",
+      "tests": [
+        "standard door arrival",
+        "safe first platform"
+      ]
+    },
+    {
+      "id": "V02_shaft",
+      "role": "vertical_ladder_shaft",
+      "tests": [
+        "ladder entry/exit",
+        "upper door",
+        "lower door",
+        "platform spacing"
+      ]
+    },
+    {
+      "id": "V03_lower_basin",
+      "role": "safe_drop_landing",
+      "tests": [
+        "visible drop opening",
+        "safe fall",
+        "ladder return route"
+      ]
+    },
+    {
+      "id": "V04_command_room",
+      "role": "elevator_control_terminal",
+      "tests": [
+        "one shared controller",
+        "activation interaction",
+        "elevator unlock event"
+      ]
+    },
+    {
+      "id": "V05_upper_exit",
+      "role": "upper_route_exit",
+      "tests": [
+        "upper door transition",
+        "return anchor"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "V01_entry",
+      "to": "V02_shaft",
+      "type": "door_side",
+      "direction": "east_west",
+      "bidirectional": true
+    },
+    {
+      "from": "V02_shaft",
+      "to": "V03_lower_basin",
+      "type": "drop_shaft",
+      "direction": "down",
+      "bidirectional": false,
+      "safe_landing": true,
+      "return_path": "ladder_to_V02_shaft"
+    },
+    {
+      "from": "V03_lower_basin",
+      "to": "V02_shaft",
+      "type": "ladder",
+      "direction": "up",
+      "bidirectional": true,
+      "ladder_anchor_pair": true
+    },
+    {
+      "from": "V02_shaft",
+      "to": "V04_command_room",
+      "type": "door_high",
+      "direction": "up",
+      "bidirectional": true
+    },
+    {
+      "from": "V04_command_room",
+      "to": "V05_upper_exit",
+      "type": "elevator",
+      "direction": "up",
+      "requires": "elevatorsUnlocked",
+      "return_anchor": "V04_elevator_spawn"
+    }
+  ],
+  "tiled_object_contracts": {
+    "door_high_or_low": [
+      "room_transition",
+      "target_room",
+      "target_spawn",
+      "direction",
+      "return_anchor",
+      "requires"
+    ],
+    "drop_shaft": [
+      "fall_transition",
+      "target_room",
+      "target_spawn",
+      "safe_landing",
+      "return_path"
+    ],
+    "ladder_sensor": [
+      "climbable",
+      "top_anchor",
+      "bottom_anchor",
+      "exit_left",
+      "exit_right"
+    ],
+    "terminal": [
+      "terminal_id",
+      "terminal_type",
+      "required_key",
+      "unlock_event",
+      "locked_state",
+      "active_state"
+    ]
+  },
+  "terminal_types_reusing_one_controller": [
+    "elevator_unlock",
+    "portal_unlock",
+    "missile_system_unlock",
+    "charged_plasma_shot_unlock"
+  ],
+  "softlock_rules": [
+    "Every safe drop has a ladder or open return route.",
+    "The first vertical route is traversable in the normal armor state.",
+    "Ice armor is not required to climb ladders or activate the shared terminal.",
+    "A locked door has a visible state and a reachable return path.",
+    "Each of the four keys must be obtainable before its matching terminal, and terminal activation must leave a valid return route."
+  ],
+  "next_step": "Lay out the room geometry and exact path after reviewing ladder/player interaction visuals; do not use this graph as a final map.",
+  "keyed_terminal_unlocks": [
+    {
+      "terminal_id": "terminal_elevators",
+      "terminal_type": "elevator_unlock",
+      "key_id": "securityKeyA",
+      "unlock_flag": "elevatorsUnlocked",
+      "suggested_location": "command_room"
+    },
+    {
+      "terminal_id": "terminal_portals",
+      "terminal_type": "portal_unlock",
+      "key_id": "portalKeyB",
+      "unlock_flag": "portalsUnlocked",
+      "suggested_location": "transit_hub"
+    },
+    {
+      "terminal_id": "terminal_missiles",
+      "terminal_type": "missile_system_unlock",
+      "key_id": "missileKeyC",
+      "unlock_flag": "missilesUnlocked",
+      "suggested_location": "armory_or_security_room"
+    },
+    {
+      "terminal_id": "terminal_plasma_charge",
+      "terminal_type": "charged_plasma_shot_unlock",
+      "key_id": "plasmaChargeKeyD",
+      "unlock_flag": "chargedPlasmaUnlocked",
+      "suggested_location": "power_control_room"
+    }
+  ],
+  "resource_rules": {
+    "stamina": "passive regeneration at code-configured rate; never restored by a terminal",
+    "charged_plasma": "charged-shot ability unlocked once at its keyed terminal; no refill terminal",
+    "missiles": "system unlock is separate from ammo count and pickups; capacity remains four"
+  }
+}

@@ -1,0 +1,21 @@
+Map,Layer,Name,Destination,Arrival_Anchor,Return_Anchor,Handoff,Room_Map,Connector_ID,Connector_Map,Requires,Trigger,Transition,Fade
+A01,Gameplay,Exit_A02_Trigger,A02,A02_From_A01,A01_From_A02,room_map,Zone01_salle02/A02.tmx,,,,,door,
+A02,Gameplay,Exit_1_left,A01,A01_From_A02,A02_From_A01,room_map,Zone01_salle01/A01.tmx,,,none,overlap,automatic_door,none
+A02,Gameplay,Exit_2_right,A03,A03_From_A02,A02_From_A03,room_map,Zone01_salle03/A03.tmx,,,none,overlap,automatic_door,none
+A03,Gameplay,Exit_1_left,A02,A02_From_A03,A03_From_A02,room_map,Zone01_salle02/A02.tmx,,,none,overlap,automatic_door,none
+A03,Gameplay,Exit_2_right,A05,A05_From_A03,A03_From_A05,room_map,Zone01_salle05/A05.tmx,,,none,overlap,automatic_door,none
+A03,Gameplay,Exit_3_top,A04,A04_From_A03,A03_From_A04,room_map,Zone01_salle04/A04.tmx,,,none,overlap,open_seamless,none
+A04,Gameplay,Exit_1_bottom,A03,A03_From_A04,A04_From_A03,room_map,Zone01_salle03/A03.tmx,,,none,overlap,open_seamless,none
+A04,Gameplay,Exit_2_top,ARCHIVE HAUTE,,,direct_room_handoff,,,,none,overlap,open_seamless,none
+A05,Gameplay,Exit_1_left,A03,A03_From_A05,A05_From_A03,room_map,Zone01_salle03/A03.tmx,,,none,overlap,automatic_door,none
+A05,Gameplay,Exit_2_right,A06,A06_From_A05,A05_From_A06,room_map,Zone01_salle06/A06.tmx,,,none,overlap,automatic_door,none
+A06,Gameplay,Exit_1_left,A05,A05_From_A06,A06_From_A05,room_map,Zone01_salle05/A05.tmx,,,none,overlap,automatic_door,none
+A06,Gameplay,Exit_2_right,A07,A07_From_A06,A06_From_A07,room_map,Zone01_salle07/A07.tmx,,,none,overlap,automatic_door,none
+A07,Gameplay,Exit_1_left,A06,A06_From_A07,A07_From_A06,room_map,Zone01_salle06/A06.tmx,,,none,overlap,automatic_door,none
+A07,Gameplay,Exit_2_right,A08,A08_From_A07,A07_From_A08,room_map,Zone01_salle08/A08.tmx,,,none,overlap,automatic_door,none
+A08,Gameplay,Exit_1_left,A07,A07_From_A08,A08_From_A07,room_map,Zone01_salle07/A07.tmx,,,none,overlap,automatic_door,none
+A08,Gameplay,Exit_2_top,A09,A09_From_A08,A08_From_A09,room_map,Zone01_salle09/A09.tmx,,,none,overlap,automatic_door,none
+A09,Gameplay,Exit_1_bottom,A08,A08_From_A09,A09_From_A08,room_map,Zone01_salle08/A08.tmx,,,none,overlap,automatic_door,none
+A09,Gameplay,Exit_2_right,A10,A10_From_A09,A09_From_A10,room_map,Zone01_salle10/A10.tmx,,,none,overlap,automatic_door,none
+A10,Gameplay,Exit_1_left,A09,A09_From_A10,A10_From_A09,room_map,Zone01_salle09/A09.tmx,,,none,overlap,automatic_door,none
+A10,Gameplay,Exit_2_right,ZONE B,ZoneB_FromA10_CaveEntrance,A10_FromZoneB_Return,loading_room_transition,,A10_ZONE_B_GATE,,none,overlap,loading_gate,black

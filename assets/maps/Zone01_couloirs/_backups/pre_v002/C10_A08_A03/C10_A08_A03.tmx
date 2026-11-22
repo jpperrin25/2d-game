@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="8" height="14" tilewidth="16" tileheight="16" infinite="0" nextlayerid="8" nextobjectid="13">
+ <properties>
+  <property name="connector_id" value="C10_A08_A03" />
+  <property name="from_room" value="A08" />
+  <property name="to_room" value="A03" />
+  <property name="transition_kind" value="return_elevator_shaft" />
+  <property name="screen_effect" value="short_black" />
+  <property name="design_status" value="corridor_visual_blockout_v002" />
+  <property name="corridor_theme" value="ascenseur de retour — cage étroite, rails lumineux cyan, raccourci alimenté par A07" />
+  <property name="gameplay_width_tiles" value="8" type="int" />
+  <property name="gameplay_height_tiles" value="14" type="int" />
+  <property name="elevator_call_interaction" value="existing normal/ice armor terminal interaction" />
+ </properties>
+ <tileset firstgid="1" source="../../../tilesets/production/Zone01/terrain/terrain_core_v001.tsx" />
+ <tileset firstgid="17" source="../../../sprites/zone1/animations/doors/airlock_opening/airlock_opening_4f_v001.tsx" />
+ <tileset firstgid="21" source="../../../tilesets/production/Zone01/props/pipe_modules_v001.tsx" />
+ <tileset firstgid="24" source="../../../sprites/zone1/animations/objects/steam_vent_4f/steam_4f_v001.tsx" />
+ <tileset firstgid="28" source="../../../tilesets/production/Zone01/props/debris_scrap_16_v001.tsx" />
+ <tileset firstgid="29" source="../../../tilesets/production/Zone01/props/terminal_wall_console_3x3_v001.tsx" />
+ <tileset firstgid="30" source="../../../sprites/zone1/animations/elevators/elevator_platform_8x2_v001.tsx" />
+ <imagelayer id="1" name="Background — corridor architecture v002" visible="1" opacity="1" offsetx="0" offsety="0">
+  <image source="../../../visuals/production/Zone01/corridors/C10_A08_A03/Lot02_Parallax/c10_a08_a03_backdrop_v002.png" width="128" height="224" />
+ </imagelayer>
+ <layer id="2" name="Ground — running surface" width="8" height="14" visible="1">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,3,4,3,4,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,3,4,3,4,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <layer id="3" name="Structures — corridor shell" width="8" height="14" visible="1">
+  <data encoding="csv">
+4,4,4,4,4,4,4,4,
+3,0,0,0,0,0,0,4,
+3,0,0,0,0,0,0,4,
+3,0,0,0,0,0,0,4,
+3,0,0,0,0,0,0,4,
+3,0,0,0,0,0,0,4,
+3,0,0,0,0,0,0,4,
+3,0,0,0,0,0,0,4,
+3,0,0,0,0,0,0,4,
+3,0,0,0,0,0,0,4,
+3,0,0,0,0,0,0,4,
+3,0,0,0,0,0,0,4,
+3,0,0,0,0,0,0,4,
+3,3,3,3,3,3,3,3
+</data>
+ </layer>
+ <layer id="4" name="Details — corridor accents" width="8" height="14" visible="1">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="5" name="Visuals — props" draworder="topdown">
+  <object id="3" name="ElevatorPlatform_Corridor" class="ElevatorPlatform" x="0" y="112" width="128" height="32" gid="30">
+   <properties>
+    <property name="collision" value="False" type="bool" />
+    <property name="visual_only" value="True" type="bool" />
+    <property name="platform_id" value="C10_A08_A03_Lift" />
+   </properties>
+  </object>
+  <object id="9" name="ElevatorCallPanel_Top" class="InteractiveTerminal" x="32" y="32" width="48" height="48" gid="29">
+   <properties>
+    <property name="interaction" value="existing_normal_ice_armor" />
+    <property name="action" value="call_elevator" />
+    <property name="destination" value="A03" />
+    <property name="required_flag" value="elevator_power" />
+   </properties>
+  </object>
+  <object id="10" name="ElevatorCallPanel_Bottom" class="InteractiveTerminal" x="32" y="144" width="48" height="48" gid="29">
+   <properties>
+    <property name="interaction" value="existing_normal_ice_armor" />
+    <property name="action" value="call_elevator" />
+    <property name="destination" value="A08" />
+    <property name="required_flag" value="elevator_power" />
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="6" name="Gameplay — transitions and anchors" draworder="topdown">
+  <object id="5" name="Exit_top_to_A08" class="RoomTransition" x="32" y="0" width="64" height="16">
+   <properties>
+    <property name="destination" value="A08" />
+    <property name="connector_id" value="C10_A08_A03" />
+    <property name="trigger" value="overlap" />
+    <property name="fade" value="short_black" />
+    <property name="transition" value="return_elevator_shaft" />
+    <property name="requires" value="elevator_power" />
+    <property name="elevator_call_interaction" value="terminal" />
+   </properties>
+  </object>
+  <object id="6" name="Spawn_top_A08" class="SpawnAnchor" x="48" y="32" width="0" height="0">
+   <properties>
+    <property name="anchor_id" value="C10_A08_A03_A08_Entry" />
+    <property name="facing" value="down" />
+   </properties>
+  </object>
+  <object id="7" name="Exit_bottom_to_A03" class="RoomTransition" x="32" y="208" width="64" height="16">
+   <properties>
+    <property name="destination" value="A03" />
+    <property name="connector_id" value="C10_A08_A03" />
+    <property name="trigger" value="overlap" />
+    <property name="fade" value="short_black" />
+    <property name="transition" value="return_elevator_shaft" />
+    <property name="requires" value="elevator_power" />
+    <property name="elevator_call_interaction" value="terminal" />
+   </properties>
+  </object>
+  <object id="8" name="Spawn_bottom_A03" class="SpawnAnchor" x="48" y="176" width="0" height="0">
+   <properties>
+    <property name="anchor_id" value="C10_A08_A03_A03_Entry" />
+    <property name="facing" value="up" />
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="7" name="Collision" visible="0" draworder="topdown">
+  <object id="1" name="Shaft_Side_Left" class="Solid" x="0" y="0" width="16" height="224">
+   <properties>
+    <property name="collision" value="True" type="bool" />
+   </properties>
+  </object>
+  <object id="2" name="Shaft_Side_Right" class="Solid" x="112" y="0" width="16" height="224">
+   <properties>
+    <property name="collision" value="True" type="bool" />
+   </properties>
+  </object>
+  <object id="4" name="ElevatorPlatform_Collision" class="OneWayMovingPlatform" x="0" y="112" width="128" height="8">
+   <properties>
+    <property name="collision" value="True" type="bool" />
+    <property name="follows_object" value="ElevatorPlatform_Corridor" />
+    <property name="platform_id" value="C10_A08_A03_Lift" />
+   </properties>
+  </object>
+  <object id="11" name="Landing_Top" class="Solid" x="16" y="48" width="96" height="16">
+   <properties>
+    <property name="collision" value="True" type="bool" />
+   </properties>
+  </object>
+  <object id="12" name="Landing_Bottom" class="Solid" x="16" y="176" width="96" height="16">
+   <properties>
+    <property name="collision" value="True" type="bool" />
+   </properties>
+  </object>
+ </objectgroup>
+</map>

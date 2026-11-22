@@ -1,0 +1,25 @@
+{
+  "id": "terminal_animation_a01_v001",
+  "size_px": [
+    192,
+    48
+  ],
+  "frame_size_px": [
+    48,
+    48
+  ],
+  "frame_count": 4,
+  "fps": 4,
+  "loop": true,
+  "format": "RGBA PNG horizontal strip for LibGDX Animation<TextureRegion>",
+  "frames": [
+    "assets/sprites/zone1/animations/objects/terminal_4f/frame_01_v001.png",
+    "assets/sprites/zone1/animations/objects/terminal_4f/frame_02_v001.png",
+    "assets/sprites/zone1/animations/objects/terminal_4f/frame_03_v001.png",
+    "assets/sprites/zone1/animations/objects/terminal_4f/frame_04_v001.png"
+  ],
+  "sha256": "f67420a7ed0f3de3966577f48bd41c57918ed0d0cb1f8c970f33955d9b582a49",
+  "status": "draft_review",
+  "map_attached": false,
+  "notes": "Idle/data scan loop; last frame returns to prior scan phase."
+}

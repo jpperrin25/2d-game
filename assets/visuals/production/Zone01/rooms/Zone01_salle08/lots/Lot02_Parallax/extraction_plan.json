@@ -1,0 +1,56 @@
+{
+  "room_id": "A08",
+  "lot": "Lot 2 — Profondeur et parallaxe",
+  "status": "full_room_backdrop_plus_separate_layers_ready_for_tiled_review",
+  "source_concept": "../../concept/A08_concept_source_v001.png",
+  "target_room_px": [
+    512,
+    896
+  ],
+  "target_tile_px": [
+    16,
+    16
+  ],
+  "scope": [
+    "Plans séparés : lointain, intermédiaire, proche",
+    "Vitres, silhouettes et atmosphère extraites séparément",
+    "Cibles de composition adaptées à la salle logique 768×320"
+  ],
+  "room_specific_items": "puits verticaux et étages lointains, passerelles à travers grille, lumière en profondeur",
+  "rules": [
+    "Keep all original concept sources unchanged.",
+    "Extract one source piece at a time; keep transparent backgrounds for props and foreground.",
+    "Do not claim Tiled/LibGDX readiness until pixel bounds, alpha, grid alignment and TSX/PNG links are checked.",
+    "No character or enemy frames in this bundle."
+  ],
+  "next_step": "Open the TMX in Tiled and review architecture alignment, platform readability, and collision objectgroup.",
+  "platforming_layout": "../../gameplay/A08_platforming_layout_v003.json",
+  "shared_assets_available": [],
+  "asset_kit_manifest": "../../../../ZONE01_SHARED_ASSET_KIT_v001.json",
+  "reference_crop": "reference_crop_v001.png",
+  "reference_crop_status": "concept_crop_reference_only",
+  "far_background": "a08_background_far_v001.png",
+  "far_background_status": "exact_size_room_specific_draft",
+  "midground": "a08_background_mid_v001.png",
+  "midground_status": "draft_review_generated",
+  "foreground_trim": "a08_foreground_trim_v002.png",
+  "foreground_status": "draft_review_generated",
+  "alignment": "all three visible image layers anchored at the Tiled map origin (0,0); editor parallax factor 1.0",
+  "room_backdrop": "a08_room_backdrop_v001.png",
+  "room_backdrop_status": "A01_style_full_room_shell_draft_review",
+  "room_layers": {
+    "far_scene": "a08_background_far_v001.png",
+    "architecture": "a08_room_backdrop_v001.png",
+    "tile_layers": [
+      "Ground",
+      "Structures",
+      "Ladders",
+      "Details"
+    ],
+    "object_groups": [
+      "Gameplay",
+      "AnimatedProps",
+      "Collision"
+    ]
+  }
+}

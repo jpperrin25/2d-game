@@ -1,0 +1,20 @@
+{
+  "id": "terminal_animation_f04_v001",
+  "source": [
+    "Lot 3 terminal reference",
+    "terminal wall console style study"
+  ],
+  "size_px": [
+    48,
+    48
+  ],
+  "format": "RGBA PNG individual LibGDX animation frame",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "sha256": "2bff3ecf23f69a8cbc63d41bf926b9b0e7c03e5726a51aa10df013534003fa0b",
+  "status": "draft_review",
+  "map_attached": false,
+  "notes": "Screen data bars shift across frames; final frame reuses frame 02 for a short scan loop."
+}

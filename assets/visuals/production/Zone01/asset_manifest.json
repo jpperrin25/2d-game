@@ -1,0 +1,2112 @@
+{
+  "project": "ORPHEUS Zone 1",
+  "unit_tile_px": [
+    16,
+    16
+  ],
+  "map_view_px": [
+    512,
+    320
+  ],
+  "game_window_px": [
+    1024,
+    640
+  ],
+  "display_scale": 2,
+  "da_lock": {
+    "steel": "blue/blue-gray",
+    "safety": "orange/amber",
+    "powered_lights": "cyan",
+    "avoid": "red-alert/purple-biological palette except where specifically approved"
+  },
+  "map_policy": "A01 is a 768x320 composed intro room, using a versioned scenic backdrop and separate capsule/terminal/steam assets; review the scene before continuing Zone 1 production.",
+  "manifest_rebuilt_from": "verified A01 room map, A02-A10 concepts, and A01-A10 platforming blockouts on 2026-11-06",
+  "assets": [
+    {
+      "id": "crate_standard_v001",
+      "source": [
+        "Lot 3 interactive objects/machines",
+        "terminal wall console style reference"
+      ],
+      "family": "object",
+      "output": "assets/tilesets/production/Zone01/props/crate_standard_v001.png",
+      "size_px": [
+        32,
+        32
+      ],
+      "format": "RGBA PNG + Tiled image-collection TSX + JSON",
+      "status": "draft_review",
+      "map_attached": true,
+      "tile_size_px": [
+        16,
+        16
+      ],
+      "sha256": "6f00b042b93e1158f8e8e3426f62c19a2567df001b2fea7aa03c5cde6c915728",
+      "notes": "Single 2×2 tile static prop. Centered on 32×32 canvas."
+    },
+    {
+      "id": "debris_scrap_16_v001",
+      "source": [
+        "Lot 4 foreground/immersion",
+        "Zone01 palette/style reference"
+      ],
+      "family": "object",
+      "output": "assets/tilesets/production/Zone01/props/debris_scrap_16_v001.png",
+      "size_px": [
+        16,
+        16
+      ],
+      "format": "PNG + Tiled image-collection TSX + JSON metadata",
+      "status": "draft_review",
+      "map_attached": false,
+      "tile_size_px": [
+        16,
+        16
+      ],
+      "sha256": "99b6a0bb428eb012875f9f4792419f7633d56150033e07f381f816345196b55b",
+      "notes": "Single standalone 16×16 base tile; not yet placed in A01."
+    },
+    {
+      "id": "machine_generator_v001",
+      "source": [
+        "Lot 3 interactive objects/machines",
+        "terminal wall console style reference"
+      ],
+      "family": "object",
+      "output": "assets/tilesets/production/Zone01/props/generator_v001.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "format": "RGBA PNG + Tiled image-collection TSX + JSON",
+      "status": "draft_review",
+      "map_attached": true,
+      "tile_size_px": [
+        16,
+        16
+      ],
+      "sha256": "0649333208c46d475f15948eea50f1945b0983322132353cdf374e51a1755111",
+      "notes": "Single 4×4 tile static generator prop."
+    },
+    {
+      "id": "pipe_elbow_module_v001",
+      "source": [
+        "Lot 4 foreground/immersion",
+        "generator palette/style reference"
+      ],
+      "family": "object",
+      "output": "assets/tilesets/production/Zone01/props/pipe_elbow_module_v001.png",
+      "size_px": [
+        32,
+        32
+      ],
+      "format": "RGBA PNG + Tiled image-collection TSX + JSON",
+      "status": "draft_review",
+      "map_attached": true,
+      "tile_size_px": [
+        16,
+        16
+      ],
+      "sha256": "28852f7a5f6cfa1272af128e229da6b11ecbe0d39020068f7eba2df215946a3c",
+      "notes": "Single 2×2 tile elbow pipe module; isolated and centered."
+    },
+    {
+      "id": "pipe_straight_32x16_v001",
+      "source": [
+        "Lot 4 foreground/immersion",
+        "pipe elbow palette/style reference"
+      ],
+      "family": "object",
+      "output": "assets/tilesets/production/Zone01/props/pipe_straight_32x16_v001.png",
+      "size_px": [
+        32,
+        16
+      ],
+      "format": "RGBA PNG + Tiled image-collection TSX + JSON",
+      "status": "draft_review",
+      "map_attached": true,
+      "tile_size_px": [
+        16,
+        16
+      ],
+      "sha256": "1a004aa5db20be6808864f4e58d572bfaa02cdf756f7fdc0c18f5b8622690e97",
+      "notes": "Single horizontal straight pipe segment, 2 tiles wide × 1 tile high."
+    },
+    {
+      "id": "terminal_wall_console_3x3_v001",
+      "source": "Zone01 production reference",
+      "family": "object",
+      "output": "assets/tilesets/production/Zone01/props/terminal_wall_console_3x3_v001.png",
+      "size_px": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG + image-collection TSX",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "e80d38a6761e29dd994b4a5ef7a898826157cd52f3f3680348485f0313147a72"
+    },
+    {
+      "id": "floor_panel_2x2_v001",
+      "source": "Zone01 production reference",
+      "family": "terrain",
+      "output": "assets/tilesets/production/Zone01/terrain/floor_panel_2x2_v001.png",
+      "size_px": [
+        32,
+        32
+      ],
+      "format": "RGBA PNG",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "24a1f676e5337f6e798241b38c267dda5663789757fb2ccdbe1e3a734af7261e"
+    },
+    {
+      "id": "floor_safety_panel_2x2_v001",
+      "source": "Zone01 production reference",
+      "family": "terrain",
+      "output": "assets/tilesets/production/Zone01/terrain/floor_safety_panel_2x2_v001.png",
+      "size_px": [
+        32,
+        32
+      ],
+      "format": "RGBA PNG",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "120a3fc532b3440dfd6bbe806cd24800754e60975b17277bb2b6913eff722f9c"
+    },
+    {
+      "id": "wall_panel_single_16_v001",
+      "source": [
+        "Lot 1 industrial tileset",
+        "Zone01 palette/style reference"
+      ],
+      "family": "terrain",
+      "output": "assets/tilesets/production/Zone01/terrain/wall_panel_single_16_v001.png",
+      "size_px": [
+        16,
+        16
+      ],
+      "format": "PNG + Tiled image-collection TSX + JSON metadata",
+      "status": "draft_review",
+      "map_attached": true,
+      "tile_size_px": [
+        16,
+        16
+      ],
+      "sha256": "b25869a6c1531e24bf7051cb36e741d9b9774c2c8765510ccc0f340dade4c519",
+      "notes": "Single standalone 16×16 base tile; not yet placed in A01."
+    },
+    {
+      "id": "parallax_midground_a01_v001",
+      "source": [
+        "Lot 2 parallax backgrounds",
+        "A01 blueprint"
+      ],
+      "family": "background",
+      "output": "assets/visuals/production/Zone01/backgrounds/a01_midground_v001.png",
+      "size_px": [
+        512,
+        320
+      ],
+      "format": "RGBA PNG; transparent upper sky",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "36075fb4b2c1c999b8bb66b5d334b69a3d53c94a3a53678a05d093d2fc102789",
+      "notes": "Intermediate catwalk/support silhouette; composite preview layers sky, station, mountains, then midground."
+    },
+    {
+      "id": "parallax_mountains_a01_v001",
+      "source": [
+        "Lot 2 parallax backgrounds",
+        "A01 sky production reference"
+      ],
+      "family": "background",
+      "output": "assets/visuals/production/Zone01/backgrounds/a01_mountains_v001.png",
+      "size_px": [
+        512,
+        320
+      ],
+      "format": "RGBA PNG; transparent upper sky",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "1f8fe7441d638aeb6b7a2f75191f416d0e7d3669b68d928437a6fedc390f12c3",
+      "notes": "Independent far/mid mountain silhouette layer, composed over the sky for preview only."
+    },
+    {
+      "id": "parallax_sky_a01_v001",
+      "source": "Zone01 production reference",
+      "family": "background",
+      "output": "assets/visuals/production/Zone01/backgrounds/a01_sky_v001.png",
+      "size_px": [
+        512,
+        320
+      ],
+      "format": "RGB PNG",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "be201eaf24c2cd2659db35d128acc8a4ca4d8078d32b21efc09f81cfc487609d"
+    },
+    {
+      "id": "parallax_station_a01_v001",
+      "source": [
+        "Lot 2 parallax backgrounds",
+        "Zone A/A01 blueprint",
+        "A01 sky style reference"
+      ],
+      "family": "background",
+      "output": "assets/visuals/production/Zone01/backgrounds/a01_station_v001.png",
+      "size_px": [
+        512,
+        320
+      ],
+      "format": "RGBA PNG; transparent upper sky",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "36919ea616749b05b3b8e57690b4081e8eadd522d691c792ea6ff99ed5e49b7b",
+      "notes": "Separate distant station silhouette, previewed behind the mountain layer."
+    },
+    {
+      "id": "foreground_cable_layer_a01_v001",
+      "source": "Zone01 production reference",
+      "family": "foreground",
+      "output": "assets/visuals/production/Zone01/foreground/a01_cables_v001.png",
+      "size_px": [
+        512,
+        320
+      ],
+      "format": "RGBA PNG",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "8002528b8d5f6c1c04ef71b87c9c1c583ff38e43e3ebbb788331bebfdbca8082"
+    },
+    {
+      "id": "airlock_closing_4f_v001",
+      "source": "Zone01 production reference",
+      "family": "animation",
+      "output": "assets/sprites/zone1/animations/doors/airlock_closing_4f_v001.png",
+      "size_px": [
+        256,
+        96
+      ],
+      "format": "RGBA PNG horizontal strip for LibGDX Animation<TextureRegion>",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "c082c45afed7947b9b2543d637a4feaf456610761be9614dba3e453b5954a7ee"
+    },
+    {
+      "id": "airlock_locked_f01_v001",
+      "source": [
+        "Lot 3 door/interactives",
+        "A01 blueprint",
+        "airlock opening frame style"
+      ],
+      "family": "animation",
+      "output": "assets/sprites/zone1/animations/doors/airlock_locked/frame_01_locked_v001.png",
+      "size_px": [
+        64,
+        96
+      ],
+      "format": "RGBA PNG individual LibGDX door-state frame",
+      "status": "draft_review",
+      "map_attached": true,
+      "frame_grid_tiles": [
+        4,
+        6
+      ],
+      "sha256": "2bd1ce2a230465666aeadada25bc5cf6b582eb8c5323ece1f84f6a39bcdf554f",
+      "notes": "Door fully closed; amber status lamp indicates locked state; centered on logical frame."
+    },
+    {
+      "id": "airlock_opening_f01_closed_v001",
+      "source": [
+        "Lot 3 interactive objects/machines",
+        "Zone A/A01 blueprint",
+        "locked Zone01 DA palette"
+      ],
+      "family": "animation",
+      "output": "assets/sprites/zone1/animations/doors/airlock_opening/frame_01_closed_v001.png",
+      "size_px": [
+        64,
+        96
+      ],
+      "format": "RGBA PNG individual LibGDX animation frame",
+      "status": "draft_review",
+      "map_attached": false,
+      "frame_grid_tiles": [
+        4,
+        6
+      ],
+      "sha256": "1daf04d0459434c6d390262672b7bd6ace4c2cb869a7b405fa7d1018f5172990",
+      "notes": "Frame 01: closed door; isolated from transparent background; centered with 2px safety margin."
+    },
+    {
+      "id": "airlock_opening_f02_v001",
+      "source": [
+        "Lot 3 interactive objects/machines",
+        "Zone A/A01 blueprint",
+        "frame 01 style reference"
+      ],
+      "family": "animation",
+      "output": "assets/sprites/zone1/animations/doors/airlock_opening/frame_02_opening_v001.png",
+      "size_px": [
+        64,
+        96
+      ],
+      "format": "RGBA PNG individual LibGDX animation frame",
+      "status": "draft_review",
+      "map_attached": false,
+      "frame_grid_tiles": [
+        4,
+        6
+      ],
+      "sha256": "847f61a604abe3366d48c90c8b33f25664b84a43d6fe8364a5151ec2faf0d80b",
+      "notes": "Frame 02: first opening state; aligned on same centered 64×96 canvas."
+    },
+    {
+      "id": "airlock_opening_f03_v001",
+      "source": [
+        "Lot 3 interactive objects/machines",
+        "Zone A/A01 blueprint",
+        "airlock frame references"
+      ],
+      "family": "animation",
+      "output": "assets/sprites/zone1/animations/doors/airlock_opening/frame_03_opening_v001.png",
+      "size_px": [
+        64,
+        96
+      ],
+      "format": "RGBA PNG individual LibGDX animation frame",
+      "status": "draft_review",
+      "map_attached": false,
+      "frame_grid_tiles": [
+        4,
+        6
+      ],
+      "sha256": "7b0615f63a5d9b74303c6eddd1884c7c8a6f8936f04fa3fcb61f1336421cb245",
+      "notes": "Frame 03: door leaves separated, narrow central opening. Centered on a shared 64×96 canvas."
+    },
+    {
+      "id": "airlock_opening_f04_v001",
+      "source": [
+        "Lot 3 interactive objects/machines",
+        "Zone A/A01 blueprint",
+        "airlock frame references"
+      ],
+      "family": "animation",
+      "output": "assets/sprites/zone1/animations/doors/airlock_opening/frame_04_open_v001.png",
+      "size_px": [
+        64,
+        96
+      ],
+      "format": "RGBA PNG individual LibGDX animation frame",
+      "status": "draft_review",
+      "map_attached": false,
+      "frame_grid_tiles": [
+        4,
+        6
+      ],
+      "sha256": "828882597123b0403e1d15521fe78abdfba1710b277274008ce16b2058ee7e0a",
+      "notes": "Frame 04: doorway fully open. Centered on a shared 64×96 canvas."
+    },
+    {
+      "id": "airlock_opening_4f_v001",
+      "source": "Zone01 production reference",
+      "family": "animation",
+      "output": "assets/sprites/zone1/animations/doors/airlock_opening_4f_v001.png",
+      "size_px": [
+        256,
+        96
+      ],
+      "format": "RGBA PNG horizontal strip for LibGDX Animation<TextureRegion>",
+      "status": "draft_review",
+      "map_attached": true,
+      "sha256": "8bcb9321f4af6d36e552f510b229bfcb7b9cb163f82d6ab8a879ed9d83f3d223"
+    },
+    {
+      "id": "airlock_states_a01_v001",
+      "source": "Individual airlock animation frames",
+      "family": "animation_manifest",
+      "output": "assets/sprites/zone1/animations/doors/airlock_states_a01_v001.json",
+      "size_px": null,
+      "format": "JSON frame/state manifest",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "78b8cce35913265e53912c0de89263a88895e5d6ca4297bbbb359ef1a65f35d7"
+    },
+    {
+      "id": "terrain_core_atlas_v001",
+      "family": "terrain",
+      "output": "assets/tilesets/production/Zone01/terrain/terrain_core_v001.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "layout": "4×4 atlas; cells 16×16",
+      "format": "RGBA PNG + Tiled TSX + JSON metadata",
+      "status": "draft_review",
+      "source": "Relevant Lot reference + Zone01 DA",
+      "map_attached": true,
+      "sha256": "a907e3c67a2d4d8f514b73221e0cefd98fdd3d6ad7e3965efa2a69adde72ce29"
+    },
+    {
+      "id": "terrain_edges_v001",
+      "family": "terrain",
+      "output": "assets/tilesets/production/Zone01/terrain/terrain_core_v001.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "layout": "4×4 atlas; cells 16×16",
+      "format": "RGBA PNG + TSX",
+      "status": "covered_by_terrain_core_v001",
+      "source": "Relevant Lot reference + Zone01 DA",
+      "map_attached": true,
+      "notes": "Initial edge and surface needs are represented in the reviewed core atlas; add a separate atlas only if A01 layout review needs more variants.",
+      "sha256": "a907e3c67a2d4d8f514b73221e0cefd98fdd3d6ad7e3965efa2a69adde72ce29"
+    },
+    {
+      "id": "terrain_surfaces_v001",
+      "family": "terrain",
+      "output": "assets/tilesets/production/Zone01/terrain/terrain_core_v001.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "layout": "4×4 atlas; cells 16×16",
+      "format": "RGBA PNG + TSX",
+      "status": "covered_by_terrain_core_v001",
+      "source": "Relevant Lot reference + Zone01 DA",
+      "map_attached": true,
+      "notes": "Initial edge and surface needs are represented in the reviewed core atlas; add a separate atlas only if A01 layout review needs more variants.",
+      "sha256": "a907e3c67a2d4d8f514b73221e0cefd98fdd3d6ad7e3965efa2a69adde72ce29"
+    },
+    {
+      "id": "terminal_animation_a01_v001",
+      "family": "animation",
+      "output": "assets/sprites/zone1/animations/objects/terminal_4f/terminal_states_4f_v001.png",
+      "size_px": [
+        192,
+        48
+      ],
+      "layout": "4 horizontal frames; frame 48×48",
+      "format": "RGBA PNG 4f strip + individual 48×48 frames + JSON",
+      "status": "draft_review",
+      "source": "Relevant Lot reference + Zone01 DA",
+      "map_attached": true,
+      "sha256": "f67420a7ed0f3de3966577f48bd41c57918ed0d0cb1f8c970f33955d9b582a49"
+    },
+    {
+      "id": "foreground_debris_v001",
+      "family": "foreground",
+      "output": "assets/tilesets/production/Zone01/props/debris_2x2_v001.png",
+      "size_px": [
+        32,
+        32
+      ],
+      "layout": "2×2 atlas; four 16×16 tiles",
+      "format": "RGBA PNG + Tiled sheet TSX + JSON metadata",
+      "status": "draft_review",
+      "source": "Relevant Lot reference + Zone01 DA",
+      "map_attached": false,
+      "sha256": "4efdabc901be00c95699d325b8b6c64a8c7dff9006c0838d49aab32326b74818"
+    },
+    {
+      "id": "steam_loop_a01_v001",
+      "family": "effect",
+      "output": "assets/sprites/zone1/animations/objects/steam_vent_4f/steam_4f_v001.png",
+      "size_px": [
+        64,
+        32
+      ],
+      "layout": "4 horizontal frames; frame 16×32",
+      "format": "RGBA PNG 4f strip + individual PNG frames + JSON",
+      "status": "draft_review",
+      "source": "Relevant Lot reference + Zone01 DA",
+      "map_attached": true,
+      "sha256": "1a34555b84dc885548b013853222714e39d62fe219bf1795f6ea5a0d1929a426"
+    },
+    {
+      "id": "pipe_modules_family_v001",
+      "family": "foreground",
+      "output": "assets/tilesets/production/Zone01/props/pipe_modules_v001.tsx",
+      "size_px": null,
+      "layout": "modular image collection; elbow + straight pipe pieces created",
+      "format": "Tiled image-collection TSX with 3 separate RGBA PNG modules",
+      "status": "draft_review",
+      "source": "Relevant Lot reference + Zone01 DA",
+      "map_attached": false,
+      "sha256": "b3b329bdd7f2227bfbcd754fdb02cba68c77686eed5aca745fc9a65bae08d61a"
+    },
+    {
+      "id": "platform_lip_32x16_v001",
+      "source": "Lot 1 + Zone01 DA",
+      "family": "terrain",
+      "output": "assets/tilesets/production/Zone01/terrain/platform_lip_32x16_v001.png",
+      "size_px": [
+        32,
+        16
+      ],
+      "layout": "2×1 raised platform lip",
+      "format": "RGBA PNG + Tiled image-collection TSX + JSON metadata",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "e8c2ed3702df23e13d4bcd3dd6c147e04571dc04cf5ce66ec84845165a97e7ac"
+    },
+    {
+      "id": "grate_surface_16_v001",
+      "source": "Lot 1 + grate module study",
+      "family": "terrain",
+      "output": "assets/tilesets/production/Zone01/terrain/grate_surface_16_v001.png",
+      "size_px": [
+        16,
+        16
+      ],
+      "layout": "one opaque grate tile",
+      "format": "RGB PNG + Tiled image-collection TSX + JSON metadata",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "e9618276df5e372b3eba2b978ec73d96be1a8154043b5b220f6e316bb85daf70"
+    },
+    {
+      "id": "steam_loop_f01_v001",
+      "source": "Lot 4 + Zone01 midground",
+      "family": "animation_frame",
+      "output": "assets/sprites/zone1/animations/objects/steam_vent_4f/frame_01_v001.png",
+      "size_px": [
+        16,
+        32
+      ],
+      "format": "RGBA PNG + JSON metadata",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "11b880602622e7228e2736ce69da8639dc66c2e5a6636353435a573f75765a91"
+    },
+    {
+      "id": "steam_loop_f02_v001",
+      "source": "Lot 4 + Zone01 midground",
+      "family": "animation_frame",
+      "output": "assets/sprites/zone1/animations/objects/steam_vent_4f/frame_02_v001.png",
+      "size_px": [
+        16,
+        32
+      ],
+      "format": "RGBA PNG + JSON metadata",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "7319da5564f5cb0cd899a95579818b4acaea52f77c89c9c662cb0b717caca3ba"
+    },
+    {
+      "id": "steam_loop_f03_v001",
+      "source": "Lot 4 + Zone01 midground",
+      "family": "animation_frame",
+      "output": "assets/sprites/zone1/animations/objects/steam_vent_4f/frame_03_v001.png",
+      "size_px": [
+        16,
+        32
+      ],
+      "format": "RGBA PNG + JSON metadata",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "5cb18e3c95868474428bd450c9bf9d656b374f96cc75ac5dffc1b30f03d52bd0"
+    },
+    {
+      "id": "steam_loop_f04_v001",
+      "source": "Lot 4 + Zone01 midground",
+      "family": "animation_frame",
+      "output": "assets/sprites/zone1/animations/objects/steam_vent_4f/frame_04_v001.png",
+      "size_px": [
+        16,
+        32
+      ],
+      "format": "RGBA PNG + JSON metadata",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "a22cff1350cbf19195d1f321de7b383b51f8f8d5313d56783aede3d946bae870"
+    },
+    {
+      "id": "cable_scrap_16_v001",
+      "source": "Lot 4 foreground/immersion",
+      "family": "debris_tile",
+      "output": "assets/tilesets/production/Zone01/props/cable_scrap_16_v001.png",
+      "size_px": [
+        16,
+        16
+      ],
+      "format": "RGBA PNG + JSON metadata",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "5c1f3425711f2a8fb3ef2880b55c9185d5605550723c9fbc8f5c857435351a79"
+    },
+    {
+      "id": "plate_shard_16_v001",
+      "source": "Lot 4 foreground/immersion",
+      "family": "debris_tile",
+      "output": "assets/tilesets/production/Zone01/props/plate_shard_16_v001.png",
+      "size_px": [
+        16,
+        16
+      ],
+      "format": "RGBA PNG + JSON metadata",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "5ab2869ebe1e901c1f6132b908b7f9292f75765e64312a01249f8b0007cbf022"
+    },
+    {
+      "id": "bolt_cluster_16_v001",
+      "source": "Lot 4 foreground/immersion",
+      "family": "debris_tile",
+      "output": "assets/tilesets/production/Zone01/props/bolt_cluster_16_v001.png",
+      "size_px": [
+        16,
+        16
+      ],
+      "format": "RGBA PNG + JSON metadata",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "831660e28a914b7790c97dbc9a1f7caee78429e8a8bcfd6006c803bfd029501b"
+    },
+    {
+      "id": "pipe_t_junction_32_v001",
+      "source": "Lot 1 + Lot 4 + pipe style references",
+      "family": "foreground_prop",
+      "output": "assets/tilesets/production/Zone01/props/pipe_t_junction_32_v001.png",
+      "size_px": [
+        32,
+        32
+      ],
+      "format": "RGBA PNG + Tiled image-collection TSX + JSON metadata",
+      "status": "draft_review",
+      "map_attached": true,
+      "sha256": "0bf42b3b8646712e705d815d02b44786b086ec7756fba7e55fce729d2b286d1f"
+    },
+    {
+      "id": "wall_vent_16_v001",
+      "source": "Lot 1 + wall vent study",
+      "family": "terrain",
+      "output": "assets/tilesets/production/Zone01/terrain/wall_vent_16_v001.png",
+      "size_px": [
+        16,
+        16
+      ],
+      "format": "RGB PNG + Tiled image-collection TSX + JSON metadata",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "27ad061e709b3848b71fd1cc25ed84ad208736df6365627dcf23797bc39f1625"
+    },
+    {
+      "id": "wall_brace_16_v001",
+      "source": "Lot 1 + support study",
+      "family": "terrain",
+      "output": "assets/tilesets/production/Zone01/terrain/wall_brace_16_v001.png",
+      "size_px": [
+        16,
+        16
+      ],
+      "format": "RGB PNG + TSX + JSON",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "423c1ab39c9b579cdaa05fd9185dc762f0d1645b1d7a9cec8c8896e8639ecdd7"
+    },
+    {
+      "id": "terminal_animation_f01_v001",
+      "source": "Lot 3 + terminal style study",
+      "family": "animation_frame",
+      "output": "assets/sprites/zone1/animations/objects/terminal_4f/frame_01_v001.png",
+      "size_px": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG + JSON metadata",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "add89ea3bb7154a1a3639c7e965229c7efb64370023f4ea58e735398fcf02d0f"
+    },
+    {
+      "id": "terminal_animation_f02_v001",
+      "source": "Lot 3 + terminal style study",
+      "family": "animation_frame",
+      "output": "assets/sprites/zone1/animations/objects/terminal_4f/frame_02_v001.png",
+      "size_px": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG + JSON metadata",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "2bff3ecf23f69a8cbc63d41bf926b9b0e7c03e5726a51aa10df013534003fa0b"
+    },
+    {
+      "id": "terminal_animation_f03_v001",
+      "source": "Lot 3 + terminal style study",
+      "family": "animation_frame",
+      "output": "assets/sprites/zone1/animations/objects/terminal_4f/frame_03_v001.png",
+      "size_px": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG + JSON metadata",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "21cf2b0abc0bfc756d6c4d9b3a653204d5479fdd3278d9c1c9b049eaa7a388ea"
+    },
+    {
+      "id": "terminal_animation_f04_v001",
+      "source": "Lot 3 + terminal style study",
+      "family": "animation_frame",
+      "output": "assets/sprites/zone1/animations/objects/terminal_4f/frame_04_v001.png",
+      "size_px": [
+        48,
+        48
+      ],
+      "format": "RGBA PNG + JSON metadata",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "2bff3ecf23f69a8cbc63d41bf926b9b0e7c03e5726a51aa10df013534003fa0b"
+    },
+    {
+      "id": "wake_capsule_frame_01_v001",
+      "source": [
+        "user capsule-intro request",
+        "A01 visual reference"
+      ],
+      "family": "animation_frame",
+      "output": "assets/sprites/zone1/animations/objects/wake_capsule_4f/frame_01_sleeping_v001.png",
+      "size_px": [
+        96,
+        128
+      ],
+      "format": "RGBA PNG; extracted 96x128 frame",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "4340a447d5dc30a6eac2bfa5e9336f85a2c3df9d0580f985274074b916bc8810",
+      "notes": "One of four aligned capsule states; GameScreen uses these through the 4-frame sheet."
+    },
+    {
+      "id": "wake_capsule_frame_02_v001",
+      "source": [
+        "user capsule-intro request",
+        "A01 visual reference"
+      ],
+      "family": "animation_frame",
+      "output": "assets/sprites/zone1/animations/objects/wake_capsule_4f/frame_02_release_v001.png",
+      "size_px": [
+        96,
+        128
+      ],
+      "format": "RGBA PNG; extracted 96x128 frame",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "d1ee5a818eabd0d5473b1e33452407570a64c3cf8dd4ad9606c88e5550e93a5a",
+      "notes": "One of four aligned capsule states; GameScreen uses these through the 4-frame sheet."
+    },
+    {
+      "id": "wake_capsule_frame_03_v001",
+      "source": [
+        "user capsule-intro request",
+        "A01 visual reference"
+      ],
+      "family": "animation_frame",
+      "output": "assets/sprites/zone1/animations/objects/wake_capsule_4f/frame_03_opening_v001.png",
+      "size_px": [
+        96,
+        128
+      ],
+      "format": "RGBA PNG; extracted 96x128 frame",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "de583173752eda2d00acd84ba466333dbd3d27d5e4936708d05f73df627c7d26",
+      "notes": "One of four aligned capsule states; GameScreen uses these through the 4-frame sheet."
+    },
+    {
+      "id": "wake_capsule_frame_04_v001",
+      "source": [
+        "user capsule-intro request",
+        "A01 visual reference"
+      ],
+      "family": "animation_frame",
+      "output": "assets/sprites/zone1/animations/objects/wake_capsule_4f/frame_04_open_v001.png",
+      "size_px": [
+        96,
+        128
+      ],
+      "format": "RGBA PNG; extracted 96x128 frame",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "41d779aa817f4db5a248bb76cc0522dce12467e40f8dd063848d04d3df7fcebf",
+      "notes": "One of four aligned capsule states; GameScreen uses these through the 4-frame sheet."
+    },
+    {
+      "id": "wake_capsule_intro_4f_v001",
+      "source": [
+        "user capsule-intro request",
+        "A01 visual reference"
+      ],
+      "family": "animation",
+      "output": "assets/sprites/zone1/animations/objects/wake_capsule_4f/capsule_wakeup_4f_v001.png",
+      "size_px": [
+        384,
+        128
+      ],
+      "format": "RGBA PNG sprite sheet; Tiled TSX and JSON sidecar",
+      "status": "draft_review",
+      "map_attached": true,
+      "sha256": "d4d01a02a9738a60e6d1efb0a7b91cc6f9dfb84f4bf5dfa3dfa7cdb7a99461b5",
+      "notes": "Four one-shot states; 96x128 per frame. GameScreen stops on the open state after the first launch."
+    },
+    {
+      "id": "a01_exterior_panorama_v001",
+      "source": [
+        "user supplied A01 integration reference",
+        "existing Zone 1 background palette"
+      ],
+      "family": "background",
+      "output": "assets/visuals/production/Zone01/backgrounds/a01_exterior_panorama_v001.png",
+      "size_px": [
+        768,
+        320
+      ],
+      "format": "RGB PNG",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "b9cd239bbe5ae8e9eba8ac9352ca08af7c23f0aba46523353e89a09736b4581a",
+      "notes": "New exterior scene shown through the large window; original parallax source layers retained unchanged."
+    },
+    {
+      "id": "a01_ceiling_cables_wide_v001",
+      "source": [
+        "Lot 4 foreground/immersion",
+        "existing A01 cable overlay"
+      ],
+      "family": "foreground",
+      "output": "assets/visuals/production/Zone01/foreground/a01_ceiling_cables_wide_v001.png",
+      "size_px": [
+        768,
+        320
+      ],
+      "format": "RGBA PNG",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "9dcda7bc40fce6c7ffd2269bca665c16f3b4543a086bcf7c8e69aec2ea83fc3a",
+      "notes": "Extends the existing cable layer to the 768px room using already-produced pipe modules."
+    },
+    {
+      "id": "wake_capsule_source_sheet_raw_v001",
+      "source": [
+        "generated source for versioned A01 production asset"
+      ],
+      "family": "source",
+      "output": "assets/visuals/production/Zone01/source/wake_capsule_source_sheet_raw_v001.png",
+      "size_px": [
+        2172,
+        724
+      ],
+      "format": "PNG source archive",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "874550dae76f957f4534941778306875ee89eddf5f70000220855789e2e50769",
+      "notes": "Unmodified source retained for exact re-extraction; not referenced by the map."
+    },
+    {
+      "id": "a01_exterior_panorama_source_raw_v001",
+      "source": [
+        "generated source for versioned A01 production asset"
+      ],
+      "family": "source",
+      "output": "assets/visuals/production/Zone01/source/a01_exterior_panorama_source_raw_v001.png",
+      "size_px": [
+        1942,
+        809
+      ],
+      "format": "PNG source archive",
+      "status": "draft_review",
+      "map_attached": false,
+      "sha256": "eba5821415a7cffd946f062a9f13a07ed73b08a550baac2bd86c4e893f942090",
+      "notes": "Unmodified source retained for exact re-extraction; not referenced by the map."
+    },
+    {
+      "id": "a01_room_backdrop_v002",
+      "source": [
+        "user supplied A01 integration reference",
+        "generated original environment art"
+      ],
+      "family": "room_backdrop",
+      "output": "assets/visuals/production/Zone01/backgrounds/a01_room_backdrop_v002.png",
+      "size_px": [
+        768,
+        320
+      ],
+      "format": "RGB PNG, composed environment background",
+      "status": "draft_review",
+      "map_attached": true,
+      "sha256": "cc581994475fc0571893fc30cbb2d87f48d46ee6413444cabd363679ce771a4b",
+      "notes": "Replaces repetitive visible tile art for the current A01 composition. Capsule, terminal and steam remain separate animated assets; original tile guide layers are preserved hidden in A01.tmx."
+    },
+    {
+      "id": "a02_concept_visual_v001",
+      "source": [
+        "generated original room concept",
+        "ORPHEUS A01 locked art direction"
+      ],
+      "family": "room_concept",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle02/concept/A02_visual_reference_v001.png",
+      "size_px": [
+        768,
+        320
+      ],
+      "format": "RGB PNG concept reference; full source archived alongside",
+      "status": "concept_draft",
+      "map_attached": false,
+      "sha256": "a6bef8ae98fcba115018d9cd2e78bf37c41bbc02a8a9b26375c7d04a5e717286",
+      "notes": "Sas de contrôle. Not a game-ready background or spritesheet; four lot extraction plans are in Zone01_salle02/lots/."
+    },
+    {
+      "id": "a03_concept_visual_v001",
+      "source": [
+        "generated original room concept",
+        "ORPHEUS A01 locked art direction"
+      ],
+      "family": "room_concept",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle03/concept/A03_visual_reference_v001.png",
+      "size_px": [
+        768,
+        320
+      ],
+      "format": "RGB PNG concept reference; full source archived alongside",
+      "status": "concept_draft",
+      "map_attached": false,
+      "sha256": "00ae059314fcfec5042baf3c3895c816f69a8a90fb917a92e5ccfb011640f9a6",
+      "notes": "Nœud des opérations. Not a game-ready background or spritesheet; four lot extraction plans are in Zone01_salle03/lots/."
+    },
+    {
+      "id": "a04_concept_visual_v001",
+      "source": [
+        "generated original room concept",
+        "ORPHEUS A01 locked art direction"
+      ],
+      "family": "room_concept",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle04/concept/A04_visual_reference_v001.png",
+      "size_px": [
+        768,
+        320
+      ],
+      "format": "RGB PNG concept reference; full source archived alongside",
+      "status": "concept_draft",
+      "map_attached": false,
+      "sha256": "4c2548280de4f45dfb2343bff0dde79ffb9eea8df62a3e293d43a1032a571b0f",
+      "notes": "Archives & laboratoire. Not a game-ready background or spritesheet; four lot extraction plans are in Zone01_salle04/lots/."
+    },
+    {
+      "id": "a05_concept_visual_v001",
+      "source": [
+        "generated original room concept",
+        "ORPHEUS A01 locked art direction"
+      ],
+      "family": "room_concept",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle05/concept/A05_visual_reference_v001.png",
+      "size_px": [
+        768,
+        320
+      ],
+      "format": "RGB PNG concept reference; full source archived alongside",
+      "status": "concept_draft",
+      "map_attached": false,
+      "sha256": "92a1840192b331db5ae2eb603f0acf8b0f66b8aafe9f60860e6566e1773a6d77",
+      "notes": "Couloir de quarantaine. Not a game-ready background or spritesheet; four lot extraction plans are in Zone01_salle05/lots/."
+    },
+    {
+      "id": "a06_concept_visual_v001",
+      "source": [
+        "generated original room concept",
+        "ORPHEUS A01 locked art direction"
+      ],
+      "family": "room_concept",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle06/concept/A06_visual_reference_v001.png",
+      "size_px": [
+        768,
+        320
+      ],
+      "format": "RGB PNG concept reference; full source archived alongside",
+      "status": "concept_draft",
+      "map_attached": false,
+      "sha256": "de01b2710c81e5e271fcc6b10b14633a6f6da791f427c6c168368896ebc64b71",
+      "notes": "Maintenance. Not a game-ready background or spritesheet; four lot extraction plans are in Zone01_salle06/lots/."
+    },
+    {
+      "id": "a07_concept_visual_v001",
+      "source": [
+        "generated original room concept",
+        "ORPHEUS A01 locked art direction"
+      ],
+      "family": "room_concept",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle07/concept/A07_visual_reference_v001.png",
+      "size_px": [
+        768,
+        320
+      ],
+      "format": "RGB PNG concept reference; full source archived alongside",
+      "status": "concept_draft",
+      "map_attached": false,
+      "sha256": "8b5fef5ab21ad0d41d43a48e810806114abf717e1b0d40ffb8683ceb542c5960",
+      "notes": "Salle des machines. Not a game-ready background or spritesheet; four lot extraction plans are in Zone01_salle07/lots/."
+    },
+    {
+      "id": "a08_concept_visual_v001",
+      "source": [
+        "generated original room concept",
+        "ORPHEUS A01 locked art direction"
+      ],
+      "family": "room_concept",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle08/concept/A08_visual_reference_v001.png",
+      "size_px": [
+        768,
+        320
+      ],
+      "format": "RGB PNG concept reference; full source archived alongside",
+      "status": "concept_draft",
+      "map_attached": false,
+      "sha256": "29fc8804c5caf0ee4805daf6b72f5bc43da16977d8cb5d2e8b2b7f3ce61d350d",
+      "notes": "Palier des ascenseurs. Not a game-ready background or spritesheet; four lot extraction plans are in Zone01_salle08/lots/."
+    },
+    {
+      "id": "a09_concept_visual_v001",
+      "source": [
+        "generated original room concept",
+        "ORPHEUS A01 locked art direction"
+      ],
+      "family": "room_concept",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle09/concept/A09_visual_reference_v001.png",
+      "size_px": [
+        768,
+        320
+      ],
+      "format": "RGB PNG concept reference; full source archived alongside",
+      "status": "concept_draft",
+      "map_attached": false,
+      "sha256": "fdbed80ece6eb8d03ad796035f5fb76404279d9325a66d56ddcd0679e4dfefc5",
+      "notes": "Dépôt logistique. Not a game-ready background or spritesheet; four lot extraction plans are in Zone01_salle09/lots/."
+    },
+    {
+      "id": "a10_concept_visual_v001",
+      "source": [
+        "generated original room concept",
+        "ORPHEUS A01 locked art direction"
+      ],
+      "family": "room_concept",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle10/concept/A10_visual_reference_v001.png",
+      "size_px": [
+        768,
+        320
+      ],
+      "format": "RGB PNG concept reference; full source archived alongside",
+      "status": "concept_draft",
+      "map_attached": false,
+      "sha256": "4e983060281a45e452afc71d877e46c296161e4faca343b20846454c98b866b3",
+      "notes": "Seuil des cavités. Not a game-ready background or spritesheet; four lot extraction plans are in Zone01_salle10/lots/."
+    },
+    {
+      "id": "zone01_a02_a10_nine_room_contact_v001",
+      "source": [
+        "A02-A10 room concepts"
+      ],
+      "family": "room_concept_contact_board",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_A02-A10_neuf_visuels_contact_v001.png",
+      "size_px": [
+        2180,
+        1720
+      ],
+      "format": "RGB PNG overview board",
+      "status": "concept_review",
+      "map_attached": false,
+      "sha256": "65dd46db902c56d5a7e85e6ec6baed96069b4ff515fde51ef311dc73a507cd8d",
+      "notes": "Overview for nine separate room concept bundles A02-A10. Not a game background or spritesheet."
+    },
+    {
+      "id": "a01_platforming_layout_v001",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle01/gameplay/A01_platforming_layout_v001.png",
+      "size_px": [
+        1152,
+        680
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "2f1045b23ac6132f85a4f937c80a8f4e9d4cf217b5ba82e09b08b59b9bc465ba",
+      "notes": "48x20 tile room; geometry and route in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a02_platforming_layout_v001",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle02/gameplay/A02_platforming_layout_v001.png",
+      "size_px": [
+        960,
+        632
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "62e998780ecfa28de21429619f3adcd83a45378e94c8e36db6a41220b7521148",
+      "notes": "40x18 tile room; geometry and route in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a03_platforming_layout_v001",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle03/gameplay/A03_platforming_layout_v001.png",
+      "size_px": [
+        1440,
+        776
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "b8816c6a47f0f1275de553cc4072cef53eb87e016f963b008bffb74f29a866b0",
+      "notes": "60x24 tile room; geometry and route in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a04_platforming_layout_v001",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle04/gameplay/A04_platforming_layout_v001.png",
+      "size_px": [
+        864,
+        728
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "07a1a630df3372a465ea39646e054a81f05b115fc47a4cb93e4c38ff7ff27750",
+      "notes": "36x22 tile room; geometry and route in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a05_platforming_layout_v001",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle05/gameplay/A05_platforming_layout_v001.png",
+      "size_px": [
+        1248,
+        632
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "7db37ebb7bc5b3aaa662324ca98801f0dadf13de863a1c09aea096fdbeb7306d",
+      "notes": "52x18 tile room; geometry and route in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a06_platforming_layout_v001",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle06/gameplay/A06_platforming_layout_v001.png",
+      "size_px": [
+        960,
+        872
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "387e6d1717008ec56372376444b272c08bb889db657f1af4b5165ebb2ace10b2",
+      "notes": "40x28 tile room; geometry and route in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a07_platforming_layout_v001",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle07/gameplay/A07_platforming_layout_v001.png",
+      "size_px": [
+        1152,
+        968
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "615ce52b68e9f241c0f2d55fcda3ece5348c623e97fe9bb97f7f37d8d1419017",
+      "notes": "48x32 tile room; geometry and route in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a08_platforming_layout_v001",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle08/gameplay/A08_platforming_layout_v001.png",
+      "size_px": [
+        768,
+        1160
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "d960976871ae2b75fb745302f17bcb6c0407cd4e8e5890b4ee1ce823b3219e7b",
+      "notes": "32x40 tile room; geometry and route in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a09_platforming_layout_v001",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle09/gameplay/A09_platforming_layout_v001.png",
+      "size_px": [
+        1344,
+        680
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "f5c960264711665d4ab128ade2185261b79051e2fa5b8d78e3f727433d73e951",
+      "notes": "56x20 tile room; geometry and route in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a10_platforming_layout_v001",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle10/gameplay/A10_platforming_layout_v001.png",
+      "size_px": [
+        1056,
+        776
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "16378b7b8caac0e85a93a6c27c8ccf1597119f5120c7054f70feb8568d30b7b6",
+      "notes": "44x24 tile room; geometry and route in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "c01_a01_a02_layout_v001",
+      "source": [
+        "Zone A corridor family plan"
+      ],
+      "family": "corridor_layout",
+      "output": "assets/visuals/production/Zone01/corridors/C01_A01_A02/C01_A01_A02_layout_v001.png",
+      "size_px": [
+        256,
+        128
+      ],
+      "format": "RGB PNG corridor blockout",
+      "status": "corridor_blockout_review",
+      "map_attached": false,
+      "sha256": "85699c319fb9edffa28f6c6d93f729a193147f29604a47c51724e8137a8e2c84",
+      "notes": "16x8 tiles; Sas pressurisé; decoration variant: doubles joints, bandes ambre, lampes cyan."
+    },
+    {
+      "id": "c02_a02_a03_layout_v001",
+      "source": [
+        "Zone A corridor family plan"
+      ],
+      "family": "corridor_layout",
+      "output": "assets/visuals/production/Zone01/corridors/C02_A02_A03/C02_A02_A03_layout_v001.png",
+      "size_px": [
+        256,
+        128
+      ],
+      "format": "RGB PNG corridor blockout",
+      "status": "corridor_blockout_review",
+      "map_attached": false,
+      "sha256": "4acca72a09dd08d5807b0a0312e1042e486859f4f4dfca4e43f95bbc983eb909",
+      "notes": "16x8 tiles; Contrôle d’accès; decoration variant: lecteurs muraux, panneau bleu, câbles fins."
+    },
+    {
+      "id": "c03_a03_a04_layout_v001",
+      "source": [
+        "Zone A corridor family plan"
+      ],
+      "family": "corridor_layout",
+      "output": "assets/visuals/production/Zone01/corridors/C03_A03_A04/C03_A03_A04_layout_v001.png",
+      "size_px": [
+        128,
+        256
+      ],
+      "format": "RGB PNG corridor blockout",
+      "status": "corridor_blockout_review",
+      "map_attached": false,
+      "sha256": "67849641345e811efddd0666fdfd43a69ea642f6d9aa9fab1d1962a5e581f99e",
+      "notes": "8x16 tiles; Escalier des archives; decoration variant: paliers courts, vitres d’observation, lampes calmes."
+    },
+    {
+      "id": "c04_a03_a05_layout_v001",
+      "source": [
+        "Zone A corridor family plan"
+      ],
+      "family": "corridor_layout",
+      "output": "assets/visuals/production/Zone01/corridors/C04_A03_A05/C04_A03_A05_layout_v001.png",
+      "size_px": [
+        256,
+        128
+      ],
+      "format": "RGB PNG corridor blockout",
+      "status": "corridor_blockout_review",
+      "map_attached": false,
+      "sha256": "393c691a9bf1471f442199f4e73a6bfc171d55855d0719972848b7a44cc8a237",
+      "notes": "16x8 tiles; Accès quarantaine; decoration variant: volets renforcés, marquage de sécurité, lumière ambre."
+    },
+    {
+      "id": "c05_a05_a06_layout_v001",
+      "source": [
+        "Zone A corridor family plan"
+      ],
+      "family": "corridor_layout",
+      "output": "assets/visuals/production/Zone01/corridors/C05_A05_A06/C05_A05_A06_layout_v001.png",
+      "size_px": [
+        256,
+        128
+      ],
+      "format": "RGB PNG corridor blockout",
+      "status": "corridor_blockout_review",
+      "map_attached": false,
+      "sha256": "e0575392a8463eeffbc6b2c9d5c69c8bd4b743067e78a1f05e4f2968fa6e70e3",
+      "notes": "16x8 tiles; Sas de confinement; decoration variant: double porte, hublot scellé, joints vapeur."
+    },
+    {
+      "id": "c06_a06_a07_layout_v001",
+      "source": [
+        "Zone A corridor family plan"
+      ],
+      "family": "corridor_layout",
+      "output": "assets/visuals/production/Zone01/corridors/C06_A06_A07/C06_A06_A07_layout_v001.png",
+      "size_px": [
+        256,
+        128
+      ],
+      "format": "RGB PNG corridor blockout",
+      "status": "corridor_blockout_review",
+      "map_attached": false,
+      "sha256": "393c691a9bf1471f442199f4e73a6bfc171d55855d0719972848b7a44cc8a237",
+      "notes": "16x8 tiles; Galerie de puissance; decoration variant: gros conduits, caillebotis, purge vapeur."
+    },
+    {
+      "id": "c07_a07_a08_layout_v001",
+      "source": [
+        "Zone A corridor family plan"
+      ],
+      "family": "corridor_layout",
+      "output": "assets/visuals/production/Zone01/corridors/C07_A07_A08/C07_A07_A08_layout_v001.png",
+      "size_px": [
+        128,
+        256
+      ],
+      "format": "RGB PNG corridor blockout",
+      "status": "corridor_blockout_review",
+      "map_attached": false,
+      "sha256": "67849641345e811efddd0666fdfd43a69ea642f6d9aa9fab1d1962a5e581f99e",
+      "notes": "8x16 tiles; Puits d’ascenseur; decoration variant: rails, contrepoids, plateformes de maintenance."
+    },
+    {
+      "id": "c08_a08_a09_layout_v001",
+      "source": [
+        "Zone A corridor family plan"
+      ],
+      "family": "corridor_layout",
+      "output": "assets/visuals/production/Zone01/corridors/C08_A08_A09/C08_A08_A09_layout_v001.png",
+      "size_px": [
+        128,
+        256
+      ],
+      "format": "RGB PNG corridor blockout",
+      "status": "corridor_blockout_review",
+      "map_attached": false,
+      "sha256": "58d73c3a6909bf854c968c8f0c7601ae7b88c5fe169e466365a1931e41f9a642",
+      "notes": "8x16 tiles; Ascenseur vers le dépôt; decoration variant: plateforme de service, rails et lumières de quai."
+    },
+    {
+      "id": "c09_a09_a10_layout_v001",
+      "source": [
+        "Zone A corridor family plan"
+      ],
+      "family": "corridor_layout",
+      "output": "assets/visuals/production/Zone01/corridors/C09_A09_A10/C09_A09_A10_layout_v001.png",
+      "size_px": [
+        256,
+        128
+      ],
+      "format": "RGB PNG corridor blockout",
+      "status": "corridor_blockout_review",
+      "map_attached": false,
+      "sha256": "5676e811febb5ad816bcf4238b2b934252936bd653124f623c6c9146ae4391c2",
+      "notes": "16x8 tiles; Sas de transition; decoration variant: acier puis premiers filaments organiques discrets."
+    },
+    {
+      "id": "c10_a08_a03_layout_v001",
+      "source": [
+        "Zone A corridor family plan"
+      ],
+      "family": "corridor_layout",
+      "output": "assets/visuals/production/Zone01/corridors/C10_A08_A03/C10_A08_A03_layout_v001.png",
+      "size_px": [
+        128,
+        256
+      ],
+      "format": "RGB PNG corridor blockout",
+      "status": "corridor_blockout_review",
+      "map_attached": false,
+      "sha256": "67849641345e811efddd0666fdfd43a69ea642f6d9aa9fab1d1962a5e581f99e",
+      "notes": "8x16 tiles; Ascenseur de retour; decoration variant: accès rapide rétabli par le terminal A07."
+    },
+    {
+      "id": "zone01_platforming_contact_v001",
+      "source": [
+        "Zone A platforming and corridor design"
+      ],
+      "family": "level_layout_contact_board",
+      "output": "assets/visuals/production/Zone01/Zone01_A01-A10_platforming_layouts_v001.png",
+      "size_px": [
+        2166,
+        1950
+      ],
+      "format": "RGB PNG design overview",
+      "status": "layout_review",
+      "map_attached": false,
+      "sha256": "16e22588adb8ff045288b913321cd28af9ce499f83b52b95b88a56a5631f32a7",
+      "notes": "Ten exact-grid room blockouts, variable room sizes; layout review only."
+    },
+    {
+      "id": "zone01_connectivity_v001",
+      "source": [
+        "Zone A platforming and corridor design"
+      ],
+      "family": "level_connectivity_diagram",
+      "output": "assets/visuals/production/Zone01/Zone01_connectivite_couloirs_v001.png",
+      "size_px": [
+        2200,
+        900
+      ],
+      "format": "RGB PNG design overview",
+      "status": "layout_review",
+      "map_attached": false,
+      "sha256": "131fd6c9fe552ad643f50a6a48600b1faea28cfda2bc10dcb10fd7c78188e5d3",
+      "notes": "Room and corridor topology; A07 restores lifts; C10 shortcut returns A08 to A03."
+    },
+    {
+      "id": "zone01_corridor_contact_v001",
+      "source": [
+        "Zone A platforming and corridor design"
+      ],
+      "family": "corridor_contact_board",
+      "output": "assets/visuals/production/Zone01/corridors/Zone01_couloirs_gabarits_v001.png",
+      "size_px": [
+        1932,
+        1180
+      ],
+      "format": "RGB PNG design overview",
+      "status": "layout_review",
+      "map_attached": false,
+      "sha256": "28f08ab8b8d96dbc3bbdc548b15075d1e8b8253bde310f5dae39b6a0ebb11814",
+      "notes": "Standardized horizontal and vertical corridor modules with decorative variants."
+    },
+    {
+      "id": "a01_platforming_layout_v002",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle01/gameplay/A01_platforming_layout_v002.png",
+      "size_px": [
+        1152,
+        680
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "2f1045b23ac6132f85a4f937c80a8f4e9d4cf217b5ba82e09b08b59b9bc465ba",
+      "notes": "48x20 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a02_platforming_layout_v002",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle02/gameplay/A02_platforming_layout_v002.png",
+      "size_px": [
+        960,
+        632
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "5a4d658683020321381aa0574a61a93501425a675590cd111ef26a1fb8d456fc",
+      "notes": "40x18 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a03_platforming_layout_v002",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle03/gameplay/A03_platforming_layout_v002.png",
+      "size_px": [
+        1440,
+        776
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "9d3daffb7a44396e4106bfdc88e7d4cbc5c768ade1dd0bed33757134d836da12",
+      "notes": "60x24 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a04_platforming_layout_v002",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle04/gameplay/A04_platforming_layout_v002.png",
+      "size_px": [
+        864,
+        728
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "e57bd1cef565eae3521ce06e1b7e822d6471ede584fddd7191fbaa31ea64c640",
+      "notes": "36x22 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a05_platforming_layout_v002",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle05/gameplay/A05_platforming_layout_v002.png",
+      "size_px": [
+        1248,
+        632
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "855e0edadb8a2b19c35037af2292e82a2fd9a3f5a18ac8b966b27f5dec9faece",
+      "notes": "52x18 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a06_platforming_layout_v002",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle06/gameplay/A06_platforming_layout_v002.png",
+      "size_px": [
+        960,
+        872
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "94e674ae52f20e42815e400c003aee5f502ea9fa3e3e255ac909486b15f97232",
+      "notes": "40x28 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a07_platforming_layout_v002",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle07/gameplay/A07_platforming_layout_v002.png",
+      "size_px": [
+        1152,
+        968
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "c3d541bc278cfb683b17363400cda3f009c5d5ca42660a62c195b372e361b944",
+      "notes": "48x32 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a08_platforming_layout_v002",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle08/gameplay/A08_platforming_layout_v002.png",
+      "size_px": [
+        768,
+        1160
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "09460e357aedf8dede511a7499cf58e09efa785c1ab318644af917e5e1cbbdc5",
+      "notes": "32x40 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a09_platforming_layout_v002",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle09/gameplay/A09_platforming_layout_v002.png",
+      "size_px": [
+        1344,
+        680
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "62ec63edb1bba97398a0ac92bea12944d330bc50ccac8e6d208d9c27e637b9c5",
+      "notes": "56x20 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a10_platforming_layout_v002",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle10/gameplay/A10_platforming_layout_v002.png",
+      "size_px": [
+        1056,
+        776
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "f7a640775901eba0fb7d63537b8a2e8c4142dc76002cb21c1e5b1b9aa4181f47",
+      "notes": "44x24 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "zone01_platforming_contact_v002",
+      "source": [
+        "Zone A platforming and corridor design"
+      ],
+      "family": "level_layout_contact_board",
+      "output": "assets/visuals/production/Zone01/Zone01_A01-A10_platforming_layouts_v002.png",
+      "size_px": [
+        2166,
+        1950
+      ],
+      "format": "RGB PNG design overview",
+      "status": "layout_review",
+      "map_attached": false,
+      "sha256": "d7a16f890c3283fec7c530b28dab1c363abe14e93fa1c15099fec7d4d0099599",
+      "notes": "Ten exact-grid room blockouts with ladders, high/low doors, drop chutes and varied platform routes; review only."
+    },
+    {
+      "id": "zone01_connectivity_v002",
+      "source": [
+        "Zone A platforming and corridor design"
+      ],
+      "family": "level_connectivity_diagram",
+      "output": "assets/visuals/production/Zone01/Zone01_connectivite_couloirs_v002.png",
+      "size_px": [
+        2200,
+        900
+      ],
+      "format": "RGB PNG design overview",
+      "status": "layout_review",
+      "map_attached": false,
+      "sha256": "40aac456a8c8b6b2c771432d0eaf47ddea536f6d81049726e52844aa451688b0",
+      "notes": "Room and corridor topology; A07 restores lifts; C10 shortcut returns A08 to A03."
+    },
+    {
+      "id": "a02_visual_concept_v002",
+      "source": [
+        "A01 style reference",
+        "room-specific platforming concept"
+      ],
+      "family": "room_mood_concept",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle02/concept/A02_visual_reference_v002.png",
+      "size_px": [
+        1942,
+        809
+      ],
+      "format": "PNG concept illustration",
+      "status": "visual_concept_for_review",
+      "map_attached": false,
+      "sha256": "95953ef422222f831ddeacbe436f416d0ed4d0fbd932bf49e3671a037af7bb21",
+      "notes": "Mood concept only; not a tile atlas, sprite sheet, or Tiled map."
+    },
+    {
+      "id": "a03_visual_concept_v002",
+      "source": [
+        "A01 style reference",
+        "room-specific platforming concept"
+      ],
+      "family": "room_mood_concept",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle03/concept/A03_visual_reference_v002.png",
+      "size_px": [
+        1983,
+        793
+      ],
+      "format": "PNG concept illustration",
+      "status": "visual_concept_for_review",
+      "map_attached": false,
+      "sha256": "ff38bf1d994ae0ab96ea70b16375538fad25db6c6d5b3b12b30f1ec38e314d58",
+      "notes": "Mood concept only; not a tile atlas, sprite sheet, or Tiled map."
+    },
+    {
+      "id": "a04_visual_concept_v002",
+      "source": [
+        "A01 style reference",
+        "room-specific platforming concept"
+      ],
+      "family": "room_mood_concept",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle04/concept/A04_visual_reference_v002.png",
+      "size_px": [
+        1774,
+        887
+      ],
+      "format": "PNG concept illustration",
+      "status": "visual_concept_for_review",
+      "map_attached": false,
+      "sha256": "4c8057f463633b5446ce9b6e8ce65c2568504f1c3fb04e1805b6158f052fb53b",
+      "notes": "Mood concept only; not a tile atlas, sprite sheet, or Tiled map."
+    },
+    {
+      "id": "a05_visual_concept_v002",
+      "source": [
+        "A01 style reference",
+        "room-specific platforming concept"
+      ],
+      "family": "room_mood_concept",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle05/concept/A05_visual_reference_v002.png",
+      "size_px": [
+        2172,
+        724
+      ],
+      "format": "PNG concept illustration",
+      "status": "visual_concept_for_review",
+      "map_attached": false,
+      "sha256": "a373b36941ee2618841b2830db07c1043bafddc4610a3fc92c426721702e8d29",
+      "notes": "Mood concept only; not a tile atlas, sprite sheet, or Tiled map."
+    },
+    {
+      "id": "a06_visual_concept_v002",
+      "source": [
+        "A01 style reference",
+        "room-specific platforming concept"
+      ],
+      "family": "room_mood_concept",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle06/concept/A06_visual_reference_v002.png",
+      "size_px": [
+        1920,
+        819
+      ],
+      "format": "PNG concept illustration",
+      "status": "visual_concept_for_review",
+      "map_attached": false,
+      "sha256": "f07c9ac144e828e7449b7f6fa5a6371b8344b237c2eacb2af2fb11959229fa32",
+      "notes": "Mood concept only; not a tile atlas, sprite sheet, or Tiled map."
+    },
+    {
+      "id": "a07_visual_concept_v002",
+      "source": [
+        "A01 style reference",
+        "room-specific platforming concept"
+      ],
+      "family": "room_mood_concept",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle07/concept/A07_visual_reference_v002.png",
+      "size_px": [
+        1774,
+        887
+      ],
+      "format": "PNG concept illustration",
+      "status": "visual_concept_for_review",
+      "map_attached": false,
+      "sha256": "e8f21565f33a8137a27a127ecd1373c08a08a62aff6be541597544fd04d747ca",
+      "notes": "Mood concept only; not a tile atlas, sprite sheet, or Tiled map."
+    },
+    {
+      "id": "a08_visual_concept_v002",
+      "source": [
+        "A01 style reference",
+        "room-specific platforming concept"
+      ],
+      "family": "room_mood_concept",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle08/concept/A08_visual_reference_v002.png",
+      "size_px": [
+        1402,
+        1122
+      ],
+      "format": "PNG concept illustration",
+      "status": "visual_concept_for_review",
+      "map_attached": false,
+      "sha256": "6a4987e2cd73bfa33a4acc088492e3c9ce03e8e128032e7ebeba3fa72406aabd",
+      "notes": "Mood concept only; not a tile atlas, sprite sheet, or Tiled map."
+    },
+    {
+      "id": "a09_visual_concept_v002",
+      "source": [
+        "A01 style reference",
+        "room-specific platforming concept"
+      ],
+      "family": "room_mood_concept",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle09/concept/A09_visual_reference_v002.png",
+      "size_px": [
+        2098,
+        749
+      ],
+      "format": "PNG concept illustration",
+      "status": "visual_concept_for_review",
+      "map_attached": false,
+      "sha256": "3120170183371496c1665a995a9ba639c0e0c885a84b1da3a02789f55ea3f3af",
+      "notes": "Mood concept only; not a tile atlas, sprite sheet, or Tiled map."
+    },
+    {
+      "id": "a10_visual_concept_v002",
+      "source": [
+        "A01 style reference",
+        "room-specific platforming concept"
+      ],
+      "family": "room_mood_concept",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle10/concept/A10_visual_reference_v002.png",
+      "size_px": [
+        2172,
+        724
+      ],
+      "format": "PNG concept illustration",
+      "status": "visual_concept_for_review",
+      "map_attached": false,
+      "sha256": "d9945f0f5656c3bc155fac5f3269f9783737094f482adf0d73030fc47af35f42",
+      "notes": "Mood concept only; not a tile atlas, sprite sheet, or Tiled map."
+    },
+    {
+      "id": "zone01_a02_a10_concepts_contact_v002",
+      "source": [
+        "nine new room visual concepts"
+      ],
+      "family": "room_concept_contact_board",
+      "output": "assets/visuals/production/Zone01/Zone01_A02-A10_concepts_v002.png",
+      "size_px": [
+        2812,
+        1522
+      ],
+      "format": "PNG review board",
+      "status": "visual_concept_for_review",
+      "map_attached": false,
+      "sha256": "e185da1af80164f7d8b3caf45500fd7ca571ebd410502c1e4680aa2c5bced433",
+      "notes": "Nine room concepts A02-A10 for collaborative art-direction review; not a tileset."
+    },
+    {
+      "id": "a01_platforming_layout_v003",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle01/gameplay/A01_platforming_layout_v003.png",
+      "size_px": [
+        1152,
+        680
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "199ae5bb9ca64a9c3566d5b6f4657f27dc2f07f197e48579d237f16cae29a70c",
+      "notes": "48x20 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a02_platforming_layout_v003",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle02/gameplay/A02_platforming_layout_v003.png",
+      "size_px": [
+        576,
+        536
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "9f9f2c3ee4597b2168639f1fac2d49f8db6125c7705fc6ae8ced2770e3050dd2",
+      "notes": "24x14 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a03_platforming_layout_v003",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle03/gameplay/A03_platforming_layout_v003.png",
+      "size_px": [
+        1920,
+        968
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "3fd72e4e034a800cd44fa841132849df15a6b2de035a9e5833a151731795266a",
+      "notes": "80x32 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a04_platforming_layout_v003",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle04/gameplay/A04_platforming_layout_v003.png",
+      "size_px": [
+        672,
+        632
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "74641bc9acc101be021d31fcf0649ed481d2dfa4a8506ed06fdc0a324783fe3d",
+      "notes": "28x18 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a05_platforming_layout_v003",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle05/gameplay/A05_platforming_layout_v003.png",
+      "size_px": [
+        1536,
+        680
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "bc9230b7900d6acf9425297de104f3db33441985f28b4679cc485e8b06f56924",
+      "notes": "64x20 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a06_platforming_layout_v003",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle06/gameplay/A06_platforming_layout_v003.png",
+      "size_px": [
+        864,
+        1064
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "f0d446c2f45eee76f7a39a22c358613701b422d8fd8087d4d65367a8af48922a",
+      "notes": "36x36 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a07_platforming_layout_v003",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle07/gameplay/A07_platforming_layout_v003.png",
+      "size_px": [
+        1536,
+        968
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "d9128ae2c5d2075359054c27b5439deeebccfec3e5a03e751706e1a5a4aafb25",
+      "notes": "64x32 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a08_platforming_layout_v003",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle08/gameplay/A08_platforming_layout_v003.png",
+      "size_px": [
+        768,
+        1544
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "1f956a449b7c64a71a8fb240e91d8371e9e34caf984f151c49abcfc8ab213795",
+      "notes": "32x56 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a09_platforming_layout_v003",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle09/gameplay/A09_platforming_layout_v003.png",
+      "size_px": [
+        1920,
+        776
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "dc74959acfe64a49fc27b84cf0fe217af33e0d827a0d914acae3ec5d497892bb",
+      "notes": "80x24 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "a10_platforming_layout_v003",
+      "source": [
+        "room concept and platforming design"
+      ],
+      "family": "level_layout",
+      "output": "assets/visuals/production/Zone01/rooms/Zone01_salle10/gameplay/A10_platforming_layout_v003.png",
+      "size_px": [
+        1152,
+        872
+      ],
+      "format": "RGB PNG exact tile-grid blockout with mood concept underlay",
+      "status": "platforming_blockout_review",
+      "map_attached": false,
+      "sha256": "4a464838dba7becf307b69be8f692170b90ef8289089cc0b8bc440fb54117334",
+      "notes": "48x28 tile room; ladders, high/low doors and drop shafts are annotated in sibling JSON. Not a finished TMX map."
+    },
+    {
+      "id": "zone01_platforming_contact_v003",
+      "source": [
+        "Zone A platforming and corridor design"
+      ],
+      "family": "level_layout_contact_board",
+      "output": "assets/visuals/production/Zone01/Zone01_A01-A10_platforming_layouts_v003.png",
+      "size_px": [
+        2166,
+        1950
+      ],
+      "format": "RGB PNG design overview",
+      "status": "layout_review",
+      "map_attached": false,
+      "sha256": "0c398cd0e4b5601d5cb113348b8698454c44d3baaf9fc306e1da76c8573e8fe7",
+      "notes": "Ten exact-grid room blockouts with ladders, high/low doors, drop chutes and varied platform routes; review only."
+    },
+    {
+      "id": "zone01_connectivity_v003",
+      "source": [
+        "Zone A platforming and corridor design"
+      ],
+      "family": "level_connectivity_diagram",
+      "output": "assets/visuals/production/Zone01/Zone01_connectivite_couloirs_v003.png",
+      "size_px": [
+        2200,
+        900
+      ],
+      "format": "RGB PNG design overview",
+      "status": "layout_review",
+      "map_attached": false,
+      "sha256": "728052cb346d30983e8adc74bb23cf9470e443811bde403428020f9d5ec1b1f6",
+      "notes": "Room and corridor topology; A07 restores lifts; C10 shortcut returns A08 to A03."
+    }
+  ],
+  "a01_status": "assembled_intro_draft_review",
+  "a01_map": "assets/maps/Zone01_salle01/A01.tmx",
+  "room_size_px": [
+    768,
+    320
+  ],
+  "camera": "horizontal follow; 512x320 view through a 768x320 room",
+  "room_concept_scope": "A01 is the active room; nine concept bundles A02-A10 are prepared, each with four planned extraction lots. Their visual references are not production-ready sprites or maps.",
+  "zone_a_layout_policy": "Finalize and review variable-size platforming geometry and corridor connections before extracting the four visual lots. Room moods are references only; map Tiled creation follows layout approval.",
+  "zone_a_transition_policy": "Automatic sensor doors for routine passages; very short fades only for sealed airlocks/elevators; open corridors transition seamlessly. A07 computer interaction restores elevator power."
+}

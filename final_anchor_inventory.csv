@@ -1,0 +1,21 @@
+Map,Layer,ObjectID,Name,Type,Class,X,Y,Width,Height,anchor_id,facing,support_y_px,support_checked,source_connector
+A01,Gameplay,6,PlayerSpawn_A01,Spawn,,128.0,260.0,0.0,0.0,A01_PlayerSpawn,,,,
+A01,Connector arrival anchors,17,A01_From_A02,SpawnAnchor,,672.0,228.0,32.0,32.0,A01_From_A02,right,260,true,A02
+A02,Connector arrival anchors,28,A02_From_A01,SpawnAnchor,,32.0,160.0,32.0,32.0,A02_From_A01,left,192,true,A01
+A02,Connector arrival anchors,29,A02_From_A03,SpawnAnchor,,320.0,112.0,32.0,32.0,A02_From_A03,right,144,true,A03
+A03,Connector arrival anchors,106,A03_From_A02,,SpawnAnchor,32.0,448.0,32.0,32.0,A03_From_A02,left,480,false,A02
+A03,Connector arrival anchors,107,A03_From_A04,,SpawnAnchor,128.0,80.0,32.0,32.0,A03_From_A04,down,112,false,A04
+A03,Connector arrival anchors,108,A03_From_A05,,SpawnAnchor,1216.0,448.0,32.0,32.0,A03_From_A05,right,480,false,A05
+A04,Connector arrival anchors,33,A04_From_A03,,SpawnAnchor,224.0,224.0,32.0,32.0,A04_From_A03,up,256,true,A03
+A05,Connector arrival anchors,45,A05_From_A03,,SpawnAnchor,32.0,256.0,32.0,32.0,A05_From_A03,left,288,true,A03
+A05,Connector arrival anchors,46,A05_From_A06,,SpawnAnchor,960.0,160.0,32.0,32.0,A05_From_A06,right,192,true,A06
+A06,Connector arrival anchors,48,A06_From_A05,,SpawnAnchor,32.0,416.0,32.0,32.0,A06_From_A05,left,448,true,A05
+A06,Connector arrival anchors,49,A06_From_A07,,SpawnAnchor,512.0,432.0,32.0,32.0,A06_From_A07,right,464,true,A07
+A07,Connector arrival anchors,81,A07_From_A06,,SpawnAnchor,32.0,368.0,32.0,32.0,A07_From_A06,left,400,true,A06
+A07,Connector arrival anchors,82,A07_From_A08,,SpawnAnchor,960.0,368.0,32.0,32.0,A07_From_A08,right,400,true,A08
+A08,Connector arrival anchors,75,A08_From_A07,,SpawnAnchor,32.0,752.0,32.0,32.0,A08_From_A07,left,784,false,A07
+A08,Connector arrival anchors,76,A08_From_A09,SpawnAnchor,SpawnAnchor,32.0,750.0,32.0,32.0,A08_From_A09,left,780,true,A09
+A09,Connector arrival anchors,72,A09_From_A10,,SpawnAnchor,1216.0,320.0,32.0,32.0,A09_From_A10,right,352,true,A10
+A09,Connector arrival anchors,73,A09_From_A08,SpawnAnchor,SpawnAnchor,1200.0,50.0,32.0,32.0,A09_From_A08,right,80,true,A08
+A10,Gameplay,38,A10_ReturnSpawn_FromZoneB,,SpawnAnchor,672.0,352.0,32.0,64.0,A10_FromZoneB_Return,left,,,
+A10,Connector arrival anchors,39,A10_From_A09,,SpawnAnchor,32.0,384.0,32.0,32.0,A10_From_A09,left,416,true,A09

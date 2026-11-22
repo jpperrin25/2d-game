@@ -1,0 +1,20 @@
+{
+  "corridor_id": "C01_A01_A02",
+  "connects": "A01 ↔ A02",
+  "orientation": "horizontal",
+  "dimensions_tiles": [
+    16,
+    8
+  ],
+  "dimensions_px": [
+    256,
+    128
+  ],
+  "standard_size": "16x8 tiles for horizontal segments; 8x16 only for elevator shafts",
+  "theme": "Sas pressurisé",
+  "room_specific_decor": "doubles joints, bandes ambre, lampes cyan",
+  "status": "tiled_connector_draft_created",
+  "note": "Shared corridor dimensions preserve consistent traversal feel; doors align to the main route in adjacent room layouts.",
+  "tiled_map": "assets/maps/Zone01_couloirs/C01_A01_A02/C01_A01_A02.tmx",
+  "handoff": "room → connector map → room"
+}

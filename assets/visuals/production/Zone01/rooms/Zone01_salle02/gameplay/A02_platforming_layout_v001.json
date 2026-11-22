@@ -1,0 +1,116 @@
+{
+  "room_id": "A02",
+  "title": "Sas de contrôle",
+  "role": "Portes et interrupteurs; premiers sauts courts.",
+  "dimensions_tiles": [
+    40,
+    18
+  ],
+  "tile_px": [
+    16,
+    16
+  ],
+  "dimensions_px": [
+    640,
+    288
+  ],
+  "floor_segments_x_tiles": [
+    [
+      0,
+      13
+    ],
+    [
+      17,
+      27
+    ],
+    [
+      32,
+      40
+    ]
+  ],
+  "platforms_x_y_length_tiles": [
+    [
+      8,
+      4,
+      7,
+      "ledge"
+    ],
+    [
+      19,
+      7,
+      7,
+      "ledge"
+    ],
+    [
+      29,
+      4,
+      6,
+      "ledge"
+    ]
+  ],
+  "exits": [
+    {
+      "side": "left",
+      "position_tile": 1,
+      "height_tiles": 5,
+      "destination": "A01"
+    },
+    {
+      "side": "right",
+      "position_tile": 1,
+      "height_tiles": 5,
+      "destination": "A03"
+    }
+  ],
+  "markers": [
+    {
+      "type": "SW",
+      "x_tile": 5,
+      "y_tile": 2,
+      "label": "ACCÈS"
+    }
+  ],
+  "main_route_points_tiles": [
+    [
+      2,
+      3
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      15,
+      5
+    ],
+    [
+      20,
+      8
+    ],
+    [
+      24,
+      8
+    ],
+    [
+      30,
+      5
+    ],
+    [
+      34,
+      3
+    ],
+    [
+      38,
+      3
+    ]
+  ],
+  "optional_routes_points_tiles": [],
+  "combat_zone_tiles": null,
+  "movement_assumption": "Current Player constants imply a theoretical jump peak near 84 logical px (about 5.25 tiles); main-route rises target 4 tiles or less and pit gaps target 7 tiles or less. This is a kinematic estimate; verify with in-game collisions and real movement before extraction. No unearned ability is required on the main route.",
+  "status": "platforming_blockout_review",
+  "visual_reference_only": "The room mood art is dimmed behind exact grid geometry; it is not a final game background."
+}

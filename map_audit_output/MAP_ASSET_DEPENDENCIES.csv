@@ -1,0 +1,42 @@
+Type,SourcePath,ReferencedBy,DestinationPath,MAINCompatible,Notes
+TMX,assets/maps/Zone01_salle01/A01.tmx,['A01'],assets/maps/Zone01_salle01/A01.tmx,True,Room 1 - Initial spawn
+TMX,assets/maps/Zone01_salle02/A02.tmx,['A02'],assets/maps/Zone01_salle02/A02.tmx,True,Room 2
+TMX,assets/maps/Zone01_salle03/A03.tmx,['A03'],assets/maps/Zone01_salle03/A03.tmx,True,Room 3 - Hub
+TMX,assets/maps/Zone01_salle04/A04.tmx,['A04'],assets/maps/Zone01_salle04/A04.tmx,True,Room 4 - Archive access
+TMX,assets/maps/Zone01_salle05/A05.tmx,['A05'],assets/maps/Zone01_salle05/A05.tmx,True,Room 5
+TMX,assets/maps/Zone01_salle06/A06.tmx,['A06'],assets/maps/Zone01_salle06/A06.tmx,True,Room 6
+TMX,assets/maps/Zone01_salle07/A07.tmx,['A07'],assets/maps/Zone01_salle07/A07.tmx,True,Room 7 - Elevator control
+TMX,assets/maps/Zone01_salle08/A08.tmx,['A08'],assets/maps/Zone01_salle08/A08.tmx,True,Room 8 - Vertical hub
+TMX,assets/maps/Zone01_salle09/A09.tmx,['A09'],assets/maps/Zone01_salle09/A09.tmx,True,Room 9
+TMX,assets/maps/Zone01_salle10/A10.tmx,['A10'],assets/maps/Zone01_salle10/A10.tmx,True,Room 10 - Zone B gate
+TMX,assets/maps/Zone01_couloirs/C08_A08_A09/C08_A08_A09.tmx,['C08'],assets/maps/Zone01_couloirs/C08_A08_A09/C08_A08_A09.tmx,False,ELEVATOR C08 - REMOVE
+TMX,assets/maps/Zone01_couloirs/C10_A08_A03/C10_A08_A03.tmx,['C10'],assets/maps/Zone01_couloirs/C10_A08_A03/C10_A08_A03.tmx,False,ELEVATOR C10 - REMOVE
+TSX,assets/tilesets/production/Zone01/terrain/terrain_core_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/terrain/terrain_core_v001.tsx,True,Core terrain
+TSX,assets/tilesets/production/Zone01/terrain/floor_panel_2x2_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/terrain/floor_panel_2x2_v001.tsx,True,Floor panels
+TSX,assets/tilesets/production/Zone01/terrain/floor_safety_panel_2x2_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/terrain/floor_safety_panel_2x2_v001.tsx,True,Safety floors
+TSX,assets/tilesets/production/Zone01/terrain/platform_lip_32x16_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/terrain/platform_lip_32x16_v001.tsx,True,Platform lips
+TSX,assets/tilesets/production/Zone01/terrain/wall_panel_single_16_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/terrain/wall_panel_single_16_v001.tsx,True,Wall panels
+TSX,assets/tilesets/production/Zone01/terrain/wall_brace_16_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/terrain/wall_brace_16_v001.tsx,True,Wall braces
+TSX,assets/tilesets/production/Zone01/terrain/wall_vent_16_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/terrain/wall_vent_16_v001.tsx,True,Wall vents
+TSX,assets/tilesets/production/Zone01/terrain/grate_surface_16_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/terrain/grate_surface_16_v001.tsx,True,Grate surfaces
+TSX,assets/tilesets/production/Zone01/terrain/a10_cavern_platform_lip_v001/a10_cavern_platform_lip_v001.tsx,['A10'],assets/tilesets/production/Zone01/terrain/a10_cavern_platform_lip_v001/a10_cavern_platform_lip_v001.tsx,True,A10 cavern
+TSX,assets/tilesets/production/Zone01/props/pipe_modules_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/props/pipe_modules_v001.tsx,True,Pipes
+TSX,assets/tilesets/production/Zone01/props/pipe_straight_32x16_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/props/pipe_straight_32x16_v001.tsx,True,Pipes
+TSX,assets/tilesets/production/Zone01/props/pipe_elbow_module_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/props/pipe_elbow_module_v001.tsx,True,Pipes
+TSX,assets/tilesets/production/Zone01/props/pipe_t_junction_32_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/props/pipe_t_junction_32_v001.tsx,True,Pipes
+TSX,assets/tilesets/production/Zone01/props/crate_standard_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/props/crate_standard_v001.tsx,True,Crates
+TSX,assets/tilesets/production/Zone01/props/debris_2x2_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/props/debris_2x2_v001.tsx,True,Debris
+TSX,assets/tilesets/production/Zone01/props/debris_scrap_16_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/props/debris_scrap_16_v001.tsx,True,Debris scrap
+TSX,assets/tilesets/production/Zone01/props/bolt_cluster_16_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/props/bolt_cluster_16_v001.tsx,True,Bolts
+TSX,assets/tilesets/production/Zone01/props/cable_scrap_16_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/props/cable_scrap_16_v001.tsx,True,Cables
+TSX,assets/tilesets/production/Zone01/props/generator_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/props/generator_v001.tsx,True,Generators
+TSX,assets/tilesets/production/Zone01/props/plate_shard_16_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/props/plate_shard_16_v001.tsx,True,Plate shards
+TSX,assets/tilesets/production/Zone01/props/terminal_wall_console_3x3_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/props/terminal_wall_console_3x3_v001.tsx,True,Terminals
+TSX,assets/tilesets/production/Zone01/traversal/ladder_core_v001.tsx,['A01-A10'],assets/tilesets/production/Zone01/traversal/ladder_core_v001.tsx,True,Ladders
+TSX,assets/tilesets/production/Zone01_A01/lot1_a01_extraction_draft.tsx,['A01'],assets/tilesets/production/Zone01_A01/lot1_a01_extraction_draft.tsx,True,A01 specific
+TSX,assets/sprites/zone1/animations/elevators/elevator_platform_8x2_v001.tsx,['A02-A10'],assets/sprites/zone1/animations/elevators/elevator_platform_8x2_v001.tsx,False,ELEVATOR PLATFORM - REMOVE
+TSX,assets/sprites/zone1/animations/doors/airlock_locked/airlock_locked_v001.tsx,['A02-A10'],assets/sprites/zone1/animations/doors/airlock_locked/airlock_locked_v001.tsx,False,AIRLOCK - REMOVE
+SPRITE_TSX,assets/sprites/zone1/animations/objects/wake_capsule_4f/capsule_wakeup_4f_v001.tsx,['A01'],assets/sprites/zone1/animations/objects/wake_capsule_4f/capsule_wakeup_4f_v001.tsx,True,A01 wake capsule
+SPRITE_TSX,assets/sprites/zone1/animations/objects/terminal_4f/terminal_states_4f_v001.tsx,['A01-A10'],assets/sprites/zone1/animations/objects/terminal_4f/terminal_states_4f_v001.tsx,True,Terminals
+SPRITE_TSX,assets/sprites/zone1/animations/objects/steam_vent_4f/steam_4f_v001.tsx,['A01-A10'],assets/sprites/zone1/animations/objects/steam_vent_4f/steam_4f_v001.tsx,True,Steam vents
+SPRITE_TSX,assets/sprites/zone1/animations/elevators/elevator_platform_8x2_v001.tsx,['A02-A10'],assets/sprites/zone1/animations/elevators/elevator_platform_8x2_v001.tsx,False,ELEVATOR - REMOVE

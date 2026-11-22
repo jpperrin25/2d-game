@@ -1,0 +1,147 @@
+{
+  "room_id": "A04",
+  "title": "Archives & laboratoire",
+  "role": "Branche facultative avec saut vers une archive en hauteur.",
+  "dimensions_tiles": [
+    36,
+    22
+  ],
+  "tile_px": [
+    16,
+    16
+  ],
+  "dimensions_px": [
+    576,
+    352
+  ],
+  "floor_segments_x_tiles": [
+    [
+      0,
+      12
+    ],
+    [
+      17,
+      36
+    ]
+  ],
+  "platforms_x_y_length_tiles": [
+    [
+      5,
+      4,
+      7,
+      "ledge"
+    ],
+    [
+      12,
+      7,
+      8,
+      "ledge"
+    ],
+    [
+      21,
+      10,
+      7,
+      "upper"
+    ],
+    [
+      28,
+      4,
+      7,
+      "ledge"
+    ],
+    [
+      8,
+      12,
+      7,
+      "upper"
+    ],
+    [
+      4,
+      16,
+      7,
+      "secret"
+    ]
+  ],
+  "exits": [
+    {
+      "side": "bottom",
+      "position_tile": 7,
+      "height_tiles": 5,
+      "destination": "A03"
+    }
+  ],
+  "markers": [
+    {
+      "type": "DATA",
+      "x_tile": 5,
+      "y_tile": 18,
+      "label": "ARCHIVE"
+    }
+  ],
+  "main_route_points_tiles": [
+    [
+      8,
+      3
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      14,
+      8
+    ],
+    [
+      21,
+      11
+    ],
+    [
+      27,
+      11
+    ],
+    [
+      31,
+      5
+    ],
+    [
+      34,
+      3
+    ]
+  ],
+  "optional_routes_points_tiles": [
+    [
+      [
+        14,
+        8
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        8,
+        15
+      ],
+      [
+        6,
+        18
+      ],
+      [
+        8,
+        15
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        14,
+        8
+      ]
+    ]
+  ],
+  "combat_zone_tiles": null,
+  "movement_assumption": "Current Player constants imply a theoretical jump peak near 84 logical px (about 5.25 tiles); main-route rises target 4 tiles or less and pit gaps target 7 tiles or less. This is a kinematic estimate; verify with in-game collisions and real movement before extraction. No unearned ability is required on the main route.",
+  "status": "platforming_blockout_review",
+  "visual_reference_only": "The room mood art is dimmed behind exact grid geometry; it is not a final game background."
+}

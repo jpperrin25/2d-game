@@ -1,0 +1,23 @@
+{
+  "revision": "v003",
+  "connector_id": "C04_A03_A05",
+  "connects": "A03 ↔ A05",
+  "orientation": "horizontal",
+  "dimensions_tiles": [
+    12,
+    8
+  ],
+  "dimensions_px": [
+    192,
+    128
+  ],
+  "standard_size": "8 tiles high for horizontal corridors; variable lengths. Vertical shafts are 8 tiles wide with varied heights.",
+  "theme": "galerie vitrée de quarantaine — marquage ambre; passage libre",
+  "transition_kind": "open_quarantine_gallery",
+  "screen_effect": "none",
+  "status": "visual_blockout_v003_ready_for_map_connection",
+  "tiled_map": "assets/maps/Zone01_couloirs/C04_A03_A05/C04_A03_A05.tmx",
+  "background": "assets/visuals/production/Zone01/corridors/C04_A03_A05/Lot02_Parallax/c04_a03_a05_backdrop_v002.png",
+  "layout_preview": "assets/maps/Zone01_couloirs/C04_A03_A05/C04_A03_A05_layout_v003.png",
+  "handoff": "standalone connector map; room entry/exit links to be connected in next pass"
+}

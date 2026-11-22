@@ -1,0 +1,213 @@
+{
+  "room_id": "A03",
+  "title": "Nœud des opérations",
+  "role": "Hub sûr; sauvegarde, carte et embranchements.",
+  "dimensions_tiles": [
+    60,
+    24
+  ],
+  "tile_px": [
+    16,
+    16
+  ],
+  "dimensions_px": [
+    960,
+    384
+  ],
+  "floor_segments_x_tiles": [
+    [
+      0,
+      60
+    ]
+  ],
+  "platforms_x_y_length_tiles": [
+    [
+      7,
+      5,
+      11,
+      "ledge"
+    ],
+    [
+      22,
+      7,
+      13,
+      "ledge"
+    ],
+    [
+      42,
+      5,
+      11,
+      "ledge"
+    ],
+    [
+      17,
+      10,
+      8,
+      "upper"
+    ],
+    [
+      11,
+      14,
+      8,
+      "upper"
+    ],
+    [
+      5,
+      18,
+      7,
+      "secret"
+    ],
+    [
+      34,
+      15,
+      10,
+      "upper"
+    ],
+    [
+      40,
+      9,
+      7,
+      "upper"
+    ],
+    [
+      44,
+      13,
+      7,
+      "upper"
+    ],
+    [
+      46,
+      17,
+      5,
+      "lift"
+    ]
+  ],
+  "exits": [
+    {
+      "side": "left",
+      "position_tile": 1,
+      "height_tiles": 5,
+      "destination": "A02"
+    },
+    {
+      "side": "right",
+      "position_tile": 1,
+      "height_tiles": 5,
+      "destination": "A05"
+    },
+    {
+      "side": "top",
+      "position_tile": 7,
+      "height_tiles": 5,
+      "destination": "A04"
+    },
+    {
+      "side": "top",
+      "position_tile": 47,
+      "height_tiles": 5,
+      "destination": "RETOUR A08"
+    }
+  ],
+  "markers": [
+    {
+      "type": "SAVE",
+      "x_tile": 9,
+      "y_tile": 2,
+      "label": "SAUVEGARDE"
+    },
+    {
+      "type": "MAP",
+      "x_tile": 28,
+      "y_tile": 2,
+      "label": "CARTE"
+    }
+  ],
+  "main_route_points_tiles": [
+    [
+      2,
+      3
+    ],
+    [
+      10,
+      3
+    ],
+    [
+      17,
+      6
+    ],
+    [
+      24,
+      8
+    ],
+    [
+      30,
+      8
+    ],
+    [
+      38,
+      6
+    ],
+    [
+      48,
+      3
+    ],
+    [
+      58,
+      3
+    ]
+  ],
+  "optional_routes_points_tiles": [
+    [
+      [
+        24,
+        8
+      ],
+      [
+        20,
+        11
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        10,
+        18
+      ],
+      [
+        8,
+        22
+      ]
+    ],
+    [
+      [
+        46,
+        3
+      ],
+      [
+        43,
+        6
+      ],
+      [
+        43,
+        10
+      ],
+      [
+        46,
+        14
+      ],
+      [
+        48,
+        18
+      ],
+      [
+        49,
+        21
+      ]
+    ]
+  ],
+  "combat_zone_tiles": null,
+  "movement_assumption": "Current Player constants imply a theoretical jump peak near 84 logical px (about 5.25 tiles); main-route rises target 4 tiles or less and pit gaps target 7 tiles or less. This is a kinematic estimate; verify with in-game collisions and real movement before extraction. No unearned ability is required on the main route.",
+  "status": "platforming_blockout_review",
+  "visual_reference_only": "The room mood art is dimmed behind exact grid geometry; it is not a final game background."
+}

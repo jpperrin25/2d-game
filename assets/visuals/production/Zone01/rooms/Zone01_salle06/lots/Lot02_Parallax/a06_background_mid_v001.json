@@ -1,0 +1,25 @@
+{
+  "asset_id": "a06_background_mid_v001",
+  "room_id": "A06",
+  "dimensions_px": [
+    576,
+    576
+  ],
+  "mode": "RGBA transparent",
+  "role": "midground silhouette and room-scale depth",
+  "status": "draft_review",
+  "grid_anchor_px": 8,
+  "tiled_editor_offset_px": [
+    0,
+    0
+  ],
+  "tiled_editor_parallax_factor": [
+    1.0,
+    1.0
+  ],
+  "runtime_parallax": "configure later with the room camera",
+  "collision": "none",
+  "player_path_clear": true,
+  "style": "ORPHEUS dark blue/cyan industrial pixel-art framing; amber accents; A10 violet bioluminescence",
+  "note": "Decorative layer only. No platform, door trigger, ladder, lift or collision is encoded here."
+}

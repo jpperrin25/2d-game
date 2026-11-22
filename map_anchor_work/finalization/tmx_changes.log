@@ -1,0 +1,14 @@
+TMX FINALIZATION LOG - 2026-11-21T23:45:15.718864
+============================================================
+BACKUP: map_anchor_backups/finalization_20261121_234515/A08.tmx.20261121_234515
+A08.Exit_2_top BEFORE: {'destination': 'A09', 'handoff': 'room_map', 'room_map': 'Zone01_salle09/A09.tmx', 'arrival_anchor': 'A09_From_A08', 'return_spawn_anchor': 'A08_From_A09', 'requires': 'none', 'transition': 'automatic_door', 'trigger': 'overlap', 'fade': 'none'}
+A08.Exit_2_top AFTER: {'destination': 'A09', 'handoff': 'room_map', 'room_map': 'Zone01_salle09/A09.tmx', 'arrival_anchor': 'A09_From_A08', 'return_spawn_anchor': 'A08_From_A09', 'requires': 'none', 'transition': 'automatic_door', 'trigger': 'overlap', 'fade': 'none'}
+SAVED: assets/maps/Zone01_salle08/A08.tmx
+BACKUP: map_anchor_backups/finalization_20261121_234515/A09.tmx.20261121_234515
+A09.Exit_1_bottom BEFORE: {'destination': 'A08', 'handoff': 'room_map', 'room_map': 'Zone01_salle08/A08.tmx', 'arrival_anchor': 'A08_From_A09', 'return_spawn_anchor': 'A09_From_A08', 'requires': 'none', 'transition': 'automatic_door', 'trigger': 'overlap', 'fade': 'none'}
+A09.Exit_1_bottom AFTER: {'destination': 'A08', 'handoff': 'room_map', 'room_map': 'Zone01_salle08/A08.tmx', 'arrival_anchor': 'A08_From_A09', 'return_spawn_anchor': 'A09_From_A08', 'requires': 'none', 'transition': 'automatic_door', 'trigger': 'overlap', 'fade': 'none'}
+SAVED: assets/maps/Zone01_salle09/A09.tmx
+BACKUP: map_anchor_backups/finalization_20261121_234515/A03.tmx.20261121_234515
+ERROR: Exit_4_top not found in A03
+BACKUP: map_anchor_backups/finalization_20261121_234515/A08.tmx.20261121_234515
+ERROR: Exit_3_bottom not found in A08

@@ -1,0 +1,23 @@
+{
+  "revision": "v002",
+  "connector_id": "C06_A06_A07",
+  "connects": "A06 ↔ A07",
+  "orientation": "horizontal",
+  "dimensions_tiles": [
+    16,
+    8
+  ],
+  "dimensions_px": [
+    256,
+    128
+  ],
+  "standard_size": "8 tiles high for horizontal corridors; variable lengths. Vertical shafts are 8 tiles wide with varied heights.",
+  "theme": "galerie de puissance — conduits massifs et caillebotis cyan; passage libre",
+  "transition_kind": "open_power_gallery",
+  "screen_effect": "none",
+  "status": "visual_blockout_v002_ready_for_map_connection",
+  "tiled_map": "assets/maps/Zone01_couloirs/C06_A06_A07/C06_A06_A07.tmx",
+  "background": "assets/visuals/production/Zone01/corridors/C06_A06_A07/Lot02_Parallax/c06_a06_a07_backdrop_v002.png",
+  "layout_preview": "assets/maps/Zone01_couloirs/C06_A06_A07/C06_A06_A07_layout_v002.png",
+  "handoff": "standalone connector map; room entry/exit links to be connected in next pass"
+}

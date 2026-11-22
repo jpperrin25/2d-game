@@ -1,0 +1,33 @@
+{
+  "id": "foreground_cable_layer_a01_v001",
+  "status": "draft_review",
+  "references": [
+    "assets/visuals/references/lot_04_foreground_immersion.png",
+    "assets/visuals/references/lot_01_industrial_tileset.png",
+    "assets/visuals/references/zone_a_a01_blueprint.png"
+  ],
+  "generated_source": "/home/cobras/.codex/generated_images/01a1ab22-54f7-7ff2-8bca-00278a462b86/exec-db537f9d-bb06-44e3-a90c-36bc1fee26a9.png",
+  "source_px": [
+    1586,
+    992
+  ],
+  "crop_xyxy": [
+    0,
+    0,
+    1586,
+    991
+  ],
+  "normalization": "center crop to 16:10; Lanczos downsample to 512x320; alpha preserved",
+  "file": "a01_cables_v001.png",
+  "size_px": [
+    512,
+    320
+  ],
+  "mode": "RGBA",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "sha256": "8002528b8d5f6c1c04ef71b87c9c1c583ff38e43e3ebbb788331bebfdbca8082",
+  "map_attached": false
+}

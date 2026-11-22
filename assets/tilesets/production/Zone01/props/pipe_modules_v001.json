@@ -1,0 +1,18 @@
+{
+  "id": "pipe_modules_family_v001",
+  "source": [
+    "Lot 1 pipes/conduits",
+    "Lot 4 foreground/immersion"
+  ],
+  "tile_count": 3,
+  "items": [
+    "pipe_elbow_module_v001.png",
+    "pipe_straight_32x16_v001.png",
+    "pipe_t_junction_32_v001.png"
+  ],
+  "format": "Tiled image-collection TSX referencing individual RGBA PNG assets",
+  "sha256": "b3b329bdd7f2227bfbcd754fdb02cba68c77686eed5aca745fc9a65bae08d61a",
+  "status": "draft_review",
+  "map_attached": false,
+  "notes": "Three modular pipe parts. The straight segment can be rotated in Tiled when useful."
+}

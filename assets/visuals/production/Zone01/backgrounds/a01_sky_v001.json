@@ -1,0 +1,29 @@
+{
+  "id": "parallax_sky_a01_v001",
+  "status": "draft_review",
+  "references": [
+    "assets/visuals/references/lot_02_parallax_backgrounds.png",
+    "assets/visuals/references/zone_a_a01_blueprint.png"
+  ],
+  "generated_source": "/home/cobras/.codex/generated_images/01a1ab22-54f7-7ff2-8bca-00278a462b86/exec-11b13745-22a8-42c2-8c22-206f2d593bd3.png",
+  "source_px": [
+    1586,
+    992
+  ],
+  "crop_xyxy": [
+    0,
+    0,
+    1586,
+    991
+  ],
+  "normalization": "center crop to 16:10; Lanczos downsample to 512x320",
+  "file": "a01_sky_v001.png",
+  "size_px": [
+    512,
+    320
+  ],
+  "mode": "RGB",
+  "layer": "far sky; opaque RGB; no structures",
+  "sha256": "be201eaf24c2cd2659db35d128acc8a4ca4d8078d32b21efc09f81cfc487609d",
+  "map_attached": false
+}

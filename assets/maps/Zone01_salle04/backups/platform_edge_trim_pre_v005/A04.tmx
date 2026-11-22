@@ -1,0 +1,307 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="28" height="18" tilewidth="16" tileheight="16" infinite="0" nextlayerid="11" nextobjectid="30">
+ <properties>
+  <property name="room_id" value="A04" />
+  <property name="zone" value="Zone 1 — ORPHEUS" />
+  <property name="design_status" value="A01_style_room_layers_backdrop_gameplay_and_collision_review_v005" />
+  <property name="logical_size" value="448x288" />
+  <property name="tile_size" value="16x16" />
+  <property name="image_alignment" value="visible layers offset 0,0 and no editor parallax; match A01" />
+  <property name="transition_model" value="explicit room-to-room object properties; runtime integration pending" />
+  <property name="door_alignment_revision" value="v005" />
+  <property name="art_status" value="room-specific full-frame architecture plus separately layered gameplay composition" />
+  <property name="starting_abilities" value="basic movement, run, single jump and ladder" />
+  <property name="main_route_requires_morph_ball" value="false" type="bool" />
+  <property name="main_route_requires_double_jump" value="false" type="bool" />
+  <property name="optional_upgrade_gates" value="see optional AbilityGate objects" />
+ </properties>
+ <tileset firstgid="1" source="../../tilesets/production/Zone01/terrain/terrain_core_v001.tsx" />
+ <tileset firstgid="17" source="../../tilesets/production/Zone01/traversal/ladder_core_v001.tsx" />
+ <tileset firstgid="20" source="../../tilesets/production/Zone01/props/terminal_wall_console_3x3_v001.tsx" />
+ <tileset firstgid="21" source="../../sprites/zone1/animations/elevators/elevator_platform_8x2_v001.tsx" />
+ <tileset firstgid="22" source="../../sprites/zone1/animations/doors/airlock_opening/airlock_opening_4f_v001.tsx" />
+ <tileset firstgid="26" source="../../tilesets/production/Zone01/props/crate_standard_v001.tsx" />
+ <tileset firstgid="27" source="../../tilesets/production/Zone01/props/generator_v001.tsx" />
+ <tileset firstgid="28" source="../../tilesets/production/Zone01/terrain/platform_lip_32x16_v001.tsx" />
+ <tileset firstgid="29" source="../../tilesets/production/Zone01/props/pipe_modules_v001.tsx" />
+ <tileset firstgid="32" source="../../sprites/zone1/animations/objects/steam_vent_4f/steam_4f_v001.tsx" />
+ <tileset firstgid="36" source="../../tilesets/production/Zone01/props/debris_scrap_16_v001.tsx" />
+ <imagelayer id="1" name="Background — Far Scene A04" visible="1" opacity="1" offsetx="0" offsety="0">
+  <image source="../../visuals/production/Zone01/rooms/Zone01_salle04/lots/Lot02_Parallax/a04_background_far_v001.png" width="448" height="288" />
+ </imagelayer>
+ <imagelayer id="2" name="Background — Architecture A04" visible="1" opacity="1" offsetx="0" offsety="0">
+  <image source="../../visuals/production/Zone01/rooms/Zone01_salle04/lots/Lot02_Parallax/a04_room_backdrop_v001.png" width="448" height="288" />
+ </imagelayer>
+ <layer id="3" name="Ground" width="28" height="18" visible="1">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+3,4,3,4,2,0,0,0,0,0,0,0,0,1,4,3,4,3,4,3,4,3,4,3,4,3,4,3
+</data>
+ </layer>
+ <layer id="4" name="Structures" width="28" height="18" visible="1">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,3,4,3,4,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,3,4,3,4,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,4,3,4,3,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,3,4,3,4,3,4,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,3,4,3,4,3,0,0,0,0,0,0,0,0,0,0,0,0,0,3,4,3,4,3,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <layer id="5" name="Ladders" width="28" height="18" visible="1">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <layer id="6" name="Details" width="28" height="18" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="7" name="Gameplay" draworder="topdown" visible="1">
+  <object id="4" name="PlatformLip_1_1" class="PlatformTrim" x="64" y="236" width="32" height="16" gid="28">
+   <properties>
+    <property name="visual_only" value="true" />
+   </properties>
+  </object>
+  <object id="5" name="PlatformLip_1_2" class="PlatformTrim" x="96" y="236" width="32" height="16" gid="28">
+   <properties>
+    <property name="visual_only" value="true" />
+   </properties>
+  </object>
+  <object id="7" name="PlatformLip_2_1" class="PlatformTrim" x="144" y="188" width="32" height="16" gid="28">
+   <properties>
+    <property name="visual_only" value="true" />
+   </properties>
+  </object>
+  <object id="8" name="PlatformLip_2_2" class="PlatformTrim" x="176" y="188" width="32" height="16" gid="28">
+   <properties>
+    <property name="visual_only" value="true" />
+   </properties>
+  </object>
+  <object id="9" name="PlatformLip_2_3" class="PlatformTrim" x="208" y="188" width="32" height="16" gid="28">
+   <properties>
+    <property name="visual_only" value="true" />
+   </properties>
+  </object>
+  <object id="11" name="PlatformLip_3_1" class="PlatformTrim" x="256" y="156" width="32" height="16" gid="28">
+   <properties>
+    <property name="visual_only" value="true" />
+   </properties>
+  </object>
+  <object id="12" name="PlatformLip_3_2" class="PlatformTrim" x="288" y="156" width="32" height="16" gid="28">
+   <properties>
+    <property name="visual_only" value="true" />
+   </properties>
+  </object>
+  <object id="14" name="PlatformLip_4_1" class="PlatformTrim" x="352" y="236" width="32" height="16" gid="28">
+   <properties>
+    <property name="visual_only" value="true" />
+   </properties>
+  </object>
+  <object id="15" name="PlatformLip_4_2" class="PlatformTrim" x="384" y="236" width="32" height="16" gid="28">
+   <properties>
+    <property name="visual_only" value="true" />
+   </properties>
+  </object>
+  <object id="17" name="PlatformLip_5_1" class="PlatformTrim" x="96" y="124" width="32" height="16" gid="28">
+   <properties>
+    <property name="visual_only" value="true" />
+   </properties>
+  </object>
+  <object id="18" name="PlatformLip_5_2" class="PlatformTrim" x="128" y="124" width="32" height="16" gid="28">
+   <properties>
+    <property name="visual_only" value="true" />
+   </properties>
+  </object>
+  <object id="20" name="PlatformLip_6_1" class="PlatformTrim" x="48" y="76" width="32" height="16" gid="28">
+   <properties>
+    <property name="visual_only" value="true" />
+   </properties>
+  </object>
+  <object id="21" name="PlatformLip_6_2" class="PlatformTrim" x="80" y="76" width="32" height="16" gid="28">
+   <properties>
+    <property name="visual_only" value="true" />
+   </properties>
+  </object>
+  <object id="22" name="Exit_1_bottom" class="RoomTransition" x="48.0" y="208" width="64" height="80">
+   <properties>
+    <property name="destination" value="A03" />
+    <property name="connector_id" value="C03_A03_A04" />
+    <property name="trigger" value="overlap" />
+    <property name="fade" value="none" />
+    <property name="requires" value="none" />
+    <property name="handoff" value="corridor_map" />
+    <property name="connector_map" value="C03_A03_A04" />
+    <property name="transition" value="open_seamless" />
+   </properties>
+  </object>
+  <object id="23" name="DoorVisual_1_bottom" class="AnimatedAirlock" x="48" y="288" width="64" height="96" gid="22">
+   <properties>
+    <property name="destination" value="A03" />
+    <property name="connector_id" value="C03_A03_A04" />
+    <property name="opens_automatically" value="true" />
+    <property name="requires" value="none" />
+   </properties>
+  </object>
+  <object id="24" name="Exit_2_top" class="RoomTransition" x="288.0" y="0" width="32" height="80">
+   <properties>
+    <property name="destination" value="ARCHIVE HAUTE" />
+    <property name="connector_id" value="" />
+    <property name="trigger" value="overlap" />
+    <property name="fade" value="none" />
+    <property name="requires" value="none" />
+    <property name="handoff" value="direct_room_handoff" />
+    <property name="connector_map" value="" />
+    <property name="transition" value="open_seamless" />
+   </properties>
+  </object>
+  <object id="25" name="DoorVisual_2_top" class="AnimatedAirlock" x="272" y="96" width="64" height="96" gid="22">
+   <properties>
+    <property name="destination" value="ARCHIVE HAUTE" />
+    <property name="connector_id" value="" />
+    <property name="opens_automatically" value="true" />
+    <property name="requires" value="none" />
+   </properties>
+  </object>
+  <object id="26" name="Ladder_1" class="Ladder" x="128" y="128" width="16" height="112">
+   <properties>
+    <property name="system" value="standard" />
+    <property name="label" value="ÉCHELLE ARCHIVES" />
+    <property name="player_armor" value="normal_and_ice" />
+   </properties>
+  </object>
+  <object id="27" name="Drop_1" class="DropChute" x="176" y="176" width="16" height="96">
+   <properties>
+    <property name="destination" value="PUITS DE RETOUR" />
+    <property name="one_way" value="true" type="bool" />
+   </properties>
+  </object>
+  <object id="28" name="Marker_1_DATA" class="GameplayMarker" x="64" y="32" width="16" height="16">
+   <properties>
+    <property name="marker_type" value="DATA" />
+    <property name="label" value="ARCHIVE" />
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="8" name="AnimatedProps" draworder="topdown" visible="1">
+  <object id="29" name="ArchiveTerminal_A04" class="DecorTerminal" x="64" y="240" width="48" height="48" gid="20">
+   <properties />
+  </object>
+ </objectgroup>
+ <objectgroup id="9" name="Collision" draworder="index" visible="0">
+  <object id="1" name="Floor_1" class="Solid" x="0" y="272" width="80" height="16">
+   <properties>
+    <property name="collision" value="true" type="bool" />
+    <property name="source" value="platforming blockout" />
+   </properties>
+  </object>
+  <object id="2" name="Floor_2" class="Solid" x="208" y="272" width="240" height="16">
+   <properties>
+    <property name="collision" value="true" type="bool" />
+    <property name="source" value="platforming blockout" />
+   </properties>
+  </object>
+  <object id="3" name="Platform_1_ledge" class="OneWayPlatform" x="64" y="224" width="80" height="16">
+   <properties>
+    <property name="collision" value="true" type="bool" />
+    <property name="platform_kind" value="ledge" />
+   </properties>
+  </object>
+  <object id="6" name="Platform_2_ledge" class="OneWayPlatform" x="144" y="176" width="96" height="16">
+   <properties>
+    <property name="collision" value="true" type="bool" />
+    <property name="platform_kind" value="ledge" />
+   </properties>
+  </object>
+  <object id="10" name="Platform_3_upper" class="OneWayPlatform" x="256" y="144" width="80" height="16">
+   <properties>
+    <property name="collision" value="true" type="bool" />
+    <property name="platform_kind" value="upper" />
+   </properties>
+  </object>
+  <object id="13" name="Platform_4_ledge" class="OneWayPlatform" x="352" y="224" width="80" height="16">
+   <properties>
+    <property name="collision" value="true" type="bool" />
+    <property name="platform_kind" value="ledge" />
+   </properties>
+  </object>
+  <object id="16" name="Platform_5_upper" class="OneWayPlatform" x="96" y="112" width="80" height="16">
+   <properties>
+    <property name="collision" value="true" type="bool" />
+    <property name="platform_kind" value="upper" />
+   </properties>
+  </object>
+  <object id="19" name="Platform_6_secret" class="OneWayPlatform" x="48" y="64" width="80" height="16">
+   <properties>
+    <property name="collision" value="true" type="bool" />
+    <property name="platform_kind" value="secret" />
+   </properties>
+  </object>
+ </objectgroup>
+ <imagelayer id="10" name="Foreground — Ceiling trim A04" visible="0" opacity="1" offsetx="0" offsety="0">
+  <image source="../../visuals/production/Zone01/rooms/Zone01_salle04/lots/Lot02_Parallax/a04_foreground_trim_v002.png" width="448" height="288" />
+ </imagelayer>
+</map>

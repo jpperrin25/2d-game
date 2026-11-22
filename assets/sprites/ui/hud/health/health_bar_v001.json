@@ -1,0 +1,24 @@
+{
+  "asset_id": "health_bar_v001",
+  "cell_size_px": [
+    128,
+    16
+  ],
+  "states": [
+    "empty",
+    "low",
+    "half",
+    "high",
+    "full",
+    "damage_flash"
+  ],
+  "row_order": "top_to_bottom",
+  "state_count": 6,
+  "notes": "Transparent, crisp-edge sprite atlas; no gameplay code or timing values embedded.",
+  "source_svg": "assets/character-pipeline/sources/ui/hud/health/health_bar_v001.svg",
+  "spritesheet": "assets/sprites/ui/hud/health/health_bar_v001.png",
+  "sheet_size_px": [
+    128,
+    96
+  ]
+}

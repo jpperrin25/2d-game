@@ -1,0 +1,23 @@
+Source,Exit_Name,Destination,Arrival_Anchor,Return_Anchor,Handoff,Room_Map,Connector_ID,Requires,Transition_Type,Layer
+A01,Exit_A02_Trigger,A02,A02_From_A01,A01_From_A02,room_map,Zone01_salle02/A02.tmx,,,door,Gameplay
+A02,Exit_1_left,A01,A01_From_A02,A02_From_A01,room_map,Zone01_salle01/A01.tmx,,none,automatic_door,Gameplay
+A02,Exit_2_right,A03,A03_From_A02,A02_From_A03,room_map,Zone01_salle03/A03.tmx,,none,automatic_door,Gameplay
+A03,Exit_1_left,A02,A02_From_A03,A03_From_A02,room_map,Zone01_salle02/A02.tmx,,none,automatic_door,Gameplay
+A03,Exit_2_right,A05,A05_From_A03,A03_From_A05,room_map,Zone01_salle05/A05.tmx,,none,automatic_door,Gameplay
+A03,Exit_3_top,A04,A04_From_A03,A03_From_A04,room_map,Zone01_salle04/A04.tmx,,none,open_seamless,Gameplay
+A03,Exit_4_top,A08,,,elevator_station_transfer,,C10_A08_A03,elevator_power,elevator,Gameplay
+A04,Exit_1_bottom,A03,A03_From_A04,A04_From_A03,room_map,Zone01_salle03/A03.tmx,,none,open_seamless,Gameplay
+A04,Exit_2_top,ARCHIVE HAUTE,,,direct_room_handoff,,,none,open_seamless,Gameplay
+A05,Exit_1_left,A03,A03_From_A05,A05_From_A03,room_map,Zone01_salle03/A03.tmx,,none,automatic_door,Gameplay
+A05,Exit_2_right,A06,A06_From_A05,A05_From_A06,room_map,Zone01_salle06/A06.tmx,,none,automatic_door,Gameplay
+A06,Exit_1_left,A05,A05_From_A06,A06_From_A05,room_map,Zone01_salle05/A05.tmx,,none,automatic_door,Gameplay
+A06,Exit_2_right,A07,A07_From_A06,A06_From_A07,room_map,Zone01_salle07/A07.tmx,,none,automatic_door,Gameplay
+A07,Exit_1_left,A06,A06_From_A07,A07_From_A06,room_map,Zone01_salle06/A06.tmx,,none,automatic_door,Gameplay
+A07,Exit_2_right,A08,A08_From_A07,A07_From_A08,room_map,Zone01_salle08/A08.tmx,,none,automatic_door,Gameplay
+A08,Exit_1_left,A07,A07_From_A08,A08_From_A07,room_map,Zone01_salle07/A07.tmx,,none,automatic_door,Gameplay
+A08,Exit_2_top,A09,,,elevator_station_transfer,,C08_A08_A09,elevator_power,elevator,Gameplay
+A08,Exit_3_bottom,A03,,,elevator_station_transfer,,C10_A08_A03,elevator_power,elevator,Gameplay
+A09,Exit_1_bottom,A08,,,elevator_station_transfer,,C08_A08_A09,elevator_power,elevator,Gameplay
+A09,Exit_2_right,A10,A10_From_A09,A09_From_A10,room_map,Zone01_salle10/A10.tmx,,none,automatic_door,Gameplay
+A10,Exit_1_left,A09,A09_From_A10,A10_From_A09,room_map,Zone01_salle09/A09.tmx,,none,automatic_door,Gameplay
+A10,Exit_2_right,ZONE B,ZoneB_FromA10_CaveEntrance,A10_FromZoneB_Return,loading_room_transition,,A10_ZONE_B_GATE,none,loading_gate,Gameplay

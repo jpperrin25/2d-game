@@ -1,0 +1,248 @@
+{
+  "room_id": "A06",
+  "title": "Couloir de maintenance",
+  "role": "Parcours vertical en boucle : échelles, chute de retour et route haute facultative.",
+  "size_class": "tall_medium",
+  "dimensions_tiles": [
+    36,
+    36
+  ],
+  "tile_px": [
+    16,
+    16
+  ],
+  "dimensions_px": [
+    576,
+    576
+  ],
+  "floor_segments_x_tiles": [
+    [
+      0,
+      8
+    ],
+    [
+      12,
+      18
+    ],
+    [
+      22,
+      36
+    ]
+  ],
+  "platforms_x_y_length_tiles": [
+    [
+      4,
+      6,
+      6,
+      "ledge"
+    ],
+    [
+      12,
+      12,
+      6,
+      "ledge"
+    ],
+    [
+      20,
+      17,
+      7,
+      "upper"
+    ],
+    [
+      9,
+      24,
+      7,
+      "secret"
+    ],
+    [
+      25,
+      9,
+      7,
+      "ledge"
+    ],
+    [
+      28,
+      24,
+      6,
+      "upper"
+    ],
+    [
+      0,
+      6,
+      4,
+      "door_landing"
+    ],
+    [
+      32,
+      5,
+      4,
+      "door_landing"
+    ]
+  ],
+  "exits": [
+    {
+      "side": "left",
+      "position_tile": 7,
+      "height_tiles": 6,
+      "destination": "A05",
+      "door_kind": "elevated_door",
+      "requires": "none"
+    },
+    {
+      "side": "right",
+      "position_tile": 6,
+      "height_tiles": 6,
+      "destination": "A07",
+      "door_kind": "elevated_door",
+      "requires": "none"
+    }
+  ],
+  "ladders": [
+    {
+      "x_tile": 10,
+      "bottom_y_tile": 4,
+      "height_tiles": 9,
+      "system": "standard",
+      "label": "ÉCHELLE DE PUITS"
+    },
+    {
+      "x_tile": 22,
+      "bottom_y_tile": 9,
+      "height_tiles": 9,
+      "system": "standard",
+      "label": "ÉCHELLE DE CONDUITS"
+    },
+    {
+      "x_tile": 29,
+      "bottom_y_tile": 13,
+      "height_tiles": 12,
+      "system": "standard",
+      "label": "ÉCHELLE HAUTE"
+    }
+  ],
+  "drop_chutes": [
+    {
+      "x_tile": 18,
+      "top_y_tile": 17,
+      "height_tiles": 10,
+      "destination": "CHUTE VERS GALERIE",
+      "one_way": true
+    },
+    {
+      "x_tile": 7,
+      "top_y_tile": 24,
+      "height_tiles": 15,
+      "destination": "CHUTE SECRÈTE",
+      "one_way": true
+    }
+  ],
+  "local_doors": [
+    {
+      "side": "top",
+      "x_tile": 30,
+      "y_tile": 33,
+      "destination": "PASSERELLE DE MAINTENANCE",
+      "requires": "future_access"
+    }
+  ],
+  "markers": [
+    {
+      "type": "VENT",
+      "x_tile": 21,
+      "y_tile": 3,
+      "label": "PURGE"
+    }
+  ],
+  "main_route_points_tiles": [
+    [
+      2,
+      4
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      14,
+      13
+    ],
+    [
+      20,
+      18
+    ],
+    [
+      23,
+      18
+    ],
+    [
+      27,
+      10
+    ],
+    [
+      32,
+      10
+    ]
+  ],
+  "optional_routes_points_tiles": [
+    [
+      [
+        20,
+        18
+      ],
+      [
+        17,
+        23
+      ],
+      [
+        13,
+        26
+      ],
+      [
+        10,
+        32
+      ]
+    ]
+  ],
+  "combat_zone_tiles": null,
+  "interactions": [],
+  "movement_assumption": "Current Player constants imply a theoretical jump peak near 84 logical px (about 5.25 tiles); main-route rises target 4 tiles or less and pit gaps target 7 tiles or less. This is a kinematic estimate; verify with in-game collisions and real movement before extraction. No unearned ability is required on the main route.",
+  "status": "platforming_blockout_review_v006_door_support",
+  "visual_reference_only": "The room mood art is dimmed behind exact grid geometry; it is not a final game background.",
+  "layout_version": "v004",
+  "ability_contract": {
+    "starting_route_abilities": [
+      "run",
+      "single_jump",
+      "standard_ladder"
+    ],
+    "main_route_requires_morph_ball": false,
+    "main_route_requires_double_jump": false,
+    "optional_ability_gates": [
+      {
+        "id": "OptionalServiceCrawl_A06",
+        "requires": "double_jump",
+        "purpose": "upper maintenance shortcut"
+      }
+    ]
+  },
+  "movement_design_notes": {
+    "player_model": "current Player.java constants; actual collision body not defined",
+    "jump_peak_estimate_px": 84,
+    "same_height_run_jump_estimate_px": 203,
+    "same_height_walk_jump_estimate_px": 117,
+    "unsupported_floor_gap_target_tiles": 6,
+    "unguided_vertical_rise_target_tiles": 4,
+    "larger_rises_use": "ladder, elevator or intermediate platform",
+    "verification": "Design estimate only; runtime collision and jump trajectory are not implemented yet."
+  },
+  "main_route_clearance_review": "Boucle de maintenance par trois échelles, plateformes de liaison et chutes de retour. Le raccourci haut est facultatif et réservé au double saut.",
+  "exit_alignment_revision": "v005",
+  "exit_alignment_rule": "Vertical exit triggers occupy the edge they name; each visual airlock is centered on its trigger. Linked side doors share a center height above the floor.",
+  "platform_edge_trim_revision": "v005",
+  "door_support_revision": "v006",
+  "door_support_rule": "Every visible door must rest on a full-width Solid floor or Platform collision surface; upper hatches use an exact-width landing platform."
+}

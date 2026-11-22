@@ -1,0 +1,25 @@
+{
+  "id": "debris_scrap_16_v001",
+  "source": [
+    "Lot 4 foreground/immersion",
+    "Zone01 palette/style reference"
+  ],
+  "size_px": [
+    16,
+    16
+  ],
+  "tile_size_px": [
+    16,
+    16
+  ],
+  "format": "PNG + Tiled image-collection TSX + JSON metadata",
+  "mode": "RGBA",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "sha256": "99b6a0bb428eb012875f9f4792419f7633d56150033e07f381f816345196b55b",
+  "status": "draft_review",
+  "map_attached": false,
+  "notes": "Single standalone 16×16 base tile; not yet placed in A01."
+}

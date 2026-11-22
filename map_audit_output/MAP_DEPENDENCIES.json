@@ -1,0 +1,766 @@
+{
+  "generated": "2026-11-21T22:40:21.922543",
+  "dependencies": {
+    "../../../tilesets/production/Zone01/terrain/terrain_core_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../../tilesets/production/Zone01/terrain/terrain_core_v001.tsx",
+      "referenced_by": [
+        "C08_A08_A09",
+        "C10_A08_A03"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/tilesets/production/Zone01/terrain/terrain_core_v001.tsx",
+      "missing": false
+    },
+    "../../../sprites/zone1/animations/doors/airlock_opening/airlock_opening_4f_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../../sprites/zone1/animations/doors/airlock_opening/airlock_opening_4f_v001.tsx",
+      "referenced_by": [
+        "C08_A08_A09",
+        "C10_A08_A03"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/sprites/zone1/animations/doors/airlock_opening/airlock_opening_4f_v001.tsx",
+      "missing": false
+    },
+    "../../../tilesets/production/Zone01/props/pipe_modules_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../../tilesets/production/Zone01/props/pipe_modules_v001.tsx",
+      "referenced_by": [
+        "C08_A08_A09",
+        "C10_A08_A03"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/tilesets/production/Zone01/props/pipe_modules_v001.tsx",
+      "missing": false
+    },
+    "../../../sprites/zone1/animations/objects/steam_vent_4f/steam_4f_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../../sprites/zone1/animations/objects/steam_vent_4f/steam_4f_v001.tsx",
+      "referenced_by": [
+        "C08_A08_A09",
+        "C10_A08_A03"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/sprites/zone1/animations/objects/steam_vent_4f/steam_4f_v001.tsx",
+      "missing": false
+    },
+    "../../../tilesets/production/Zone01/props/debris_scrap_16_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../../tilesets/production/Zone01/props/debris_scrap_16_v001.tsx",
+      "referenced_by": [
+        "C08_A08_A09",
+        "C10_A08_A03"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/tilesets/production/Zone01/props/debris_scrap_16_v001.tsx",
+      "missing": false
+    },
+    "../../../tilesets/production/Zone01/props/terminal_wall_console_3x3_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../../tilesets/production/Zone01/props/terminal_wall_console_3x3_v001.tsx",
+      "referenced_by": [
+        "C08_A08_A09",
+        "C10_A08_A03"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/tilesets/production/Zone01/props/terminal_wall_console_3x3_v001.tsx",
+      "missing": false
+    },
+    "../../../sprites/zone1/animations/elevators/elevator_platform_8x2_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../../sprites/zone1/animations/elevators/elevator_platform_8x2_v001.tsx",
+      "referenced_by": [
+        "C08_A08_A09",
+        "C10_A08_A03"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/sprites/zone1/animations/elevators/elevator_platform_8x2_v001.tsx",
+      "missing": false
+    },
+    "../../../visuals/production/Zone01/corridors/C08_A08_A09/Lot02_Parallax/c08_a08_a09_backdrop_v002.png": {
+      "type": "image",
+      "source_path": "../../../visuals/production/Zone01/corridors/C08_A08_A09/Lot02_Parallax/c08_a08_a09_backdrop_v002.png",
+      "referenced_by": [
+        "C08_A08_A09"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/corridors/C08_A08_A09/Lot02_Parallax/c08_a08_a09_backdrop_v002.png",
+      "missing": false
+    },
+    "../../../visuals/production/Zone01/corridors/C10_A08_A03/Lot02_Parallax/c10_a08_a03_backdrop_v002.png": {
+      "type": "image",
+      "source_path": "../../../visuals/production/Zone01/corridors/C10_A08_A03/Lot02_Parallax/c10_a08_a03_backdrop_v002.png",
+      "referenced_by": [
+        "C10_A08_A03"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/corridors/C10_A08_A03/Lot02_Parallax/c10_a08_a03_backdrop_v002.png",
+      "missing": false
+    },
+    "../../tilesets/production/Zone01/terrain/terrain_core_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../tilesets/production/Zone01/terrain/terrain_core_v001.tsx",
+      "referenced_by": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/tilesets/production/Zone01/terrain/terrain_core_v001.tsx",
+      "missing": false
+    },
+    "../../tilesets/production/Zone01/props/crate_standard_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../tilesets/production/Zone01/props/crate_standard_v001.tsx",
+      "referenced_by": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/tilesets/production/Zone01/props/crate_standard_v001.tsx",
+      "missing": false
+    },
+    "../../tilesets/production/Zone01/props/generator_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../tilesets/production/Zone01/props/generator_v001.tsx",
+      "referenced_by": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/tilesets/production/Zone01/props/generator_v001.tsx",
+      "missing": false
+    },
+    "../../tilesets/production/Zone01/props/pipe_modules_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../tilesets/production/Zone01/props/pipe_modules_v001.tsx",
+      "referenced_by": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/tilesets/production/Zone01/props/pipe_modules_v001.tsx",
+      "missing": false
+    },
+    "../../sprites/zone1/animations/doors/airlock_opening/airlock_opening_4f_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../sprites/zone1/animations/doors/airlock_opening/airlock_opening_4f_v001.tsx",
+      "referenced_by": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/sprites/zone1/animations/doors/airlock_opening/airlock_opening_4f_v001.tsx",
+      "missing": false
+    },
+    "../../sprites/zone1/animations/doors/airlock_locked/airlock_locked_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../sprites/zone1/animations/doors/airlock_locked/airlock_locked_v001.tsx",
+      "referenced_by": [
+        "A01"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/sprites/zone1/animations/doors/airlock_locked/airlock_locked_v001.tsx",
+      "missing": false
+    },
+    "../../sprites/zone1/animations/objects/terminal_4f/terminal_states_4f_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../sprites/zone1/animations/objects/terminal_4f/terminal_states_4f_v001.tsx",
+      "referenced_by": [
+        "A01"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/sprites/zone1/animations/objects/terminal_4f/terminal_states_4f_v001.tsx",
+      "missing": false
+    },
+    "../../sprites/zone1/animations/objects/steam_vent_4f/steam_4f_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../sprites/zone1/animations/objects/steam_vent_4f/steam_4f_v001.tsx",
+      "referenced_by": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/sprites/zone1/animations/objects/steam_vent_4f/steam_4f_v001.tsx",
+      "missing": false
+    },
+    "../../tilesets/production/Zone01/terrain/wall_panel_single_16_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../tilesets/production/Zone01/terrain/wall_panel_single_16_v001.tsx",
+      "referenced_by": [
+        "A01"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/tilesets/production/Zone01/terrain/wall_panel_single_16_v001.tsx",
+      "missing": false
+    },
+    "../../sprites/zone1/animations/objects/wake_capsule_4f/capsule_wakeup_4f_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../sprites/zone1/animations/objects/wake_capsule_4f/capsule_wakeup_4f_v001.tsx",
+      "referenced_by": [
+        "A01"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/sprites/zone1/animations/objects/wake_capsule_4f/capsule_wakeup_4f_v001.tsx",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/backgrounds/a01_room_backdrop_v002.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/backgrounds/a01_room_backdrop_v002.png",
+      "referenced_by": [
+        "A01"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/backgrounds/a01_room_backdrop_v002.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/foreground/a01_ceiling_cables_wide_v001.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/foreground/a01_ceiling_cables_wide_v001.png",
+      "referenced_by": [
+        "A01"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/foreground/a01_ceiling_cables_wide_v001.png",
+      "missing": false
+    },
+    "../../tilesets/production/Zone01/traversal/ladder_core_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../tilesets/production/Zone01/traversal/ladder_core_v001.tsx",
+      "referenced_by": [
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/tilesets/production/Zone01/traversal/ladder_core_v001.tsx",
+      "missing": false
+    },
+    "../../tilesets/production/Zone01/props/terminal_wall_console_3x3_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../tilesets/production/Zone01/props/terminal_wall_console_3x3_v001.tsx",
+      "referenced_by": [
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/tilesets/production/Zone01/props/terminal_wall_console_3x3_v001.tsx",
+      "missing": false
+    },
+    "../../sprites/zone1/animations/elevators/elevator_platform_8x2_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../sprites/zone1/animations/elevators/elevator_platform_8x2_v001.tsx",
+      "referenced_by": [
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/sprites/zone1/animations/elevators/elevator_platform_8x2_v001.tsx",
+      "missing": false
+    },
+    "../../tilesets/production/Zone01/terrain/platform_lip_32x16_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../tilesets/production/Zone01/terrain/platform_lip_32x16_v001.tsx",
+      "referenced_by": [
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/tilesets/production/Zone01/terrain/platform_lip_32x16_v001.tsx",
+      "missing": false
+    },
+    "../../tilesets/production/Zone01/props/debris_scrap_16_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../tilesets/production/Zone01/props/debris_scrap_16_v001.tsx",
+      "referenced_by": [
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/tilesets/production/Zone01/props/debris_scrap_16_v001.tsx",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle02/lots/Lot02_Parallax/a02_background_far_v001.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle02/lots/Lot02_Parallax/a02_background_far_v001.png",
+      "referenced_by": [
+        "A02"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle02/lots/Lot02_Parallax/a02_background_far_v001.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle02/lots/Lot02_Parallax/a02_room_backdrop_v001.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle02/lots/Lot02_Parallax/a02_room_backdrop_v001.png",
+      "referenced_by": [
+        "A02"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle02/lots/Lot02_Parallax/a02_room_backdrop_v001.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle02/lots/Lot02_Parallax/a02_foreground_trim_v002.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle02/lots/Lot02_Parallax/a02_foreground_trim_v002.png",
+      "referenced_by": [
+        "A02"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle02/lots/Lot02_Parallax/a02_foreground_trim_v002.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle03/lots/Lot02_Parallax/a03_background_far_v001.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle03/lots/Lot02_Parallax/a03_background_far_v001.png",
+      "referenced_by": [
+        "A03"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle03/lots/Lot02_Parallax/a03_background_far_v001.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle03/lots/Lot02_Parallax/a03_room_backdrop_v001.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle03/lots/Lot02_Parallax/a03_room_backdrop_v001.png",
+      "referenced_by": [
+        "A03"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle03/lots/Lot02_Parallax/a03_room_backdrop_v001.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle03/lots/Lot02_Parallax/a03_foreground_trim_v002.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle03/lots/Lot02_Parallax/a03_foreground_trim_v002.png",
+      "referenced_by": [
+        "A03"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle03/lots/Lot02_Parallax/a03_foreground_trim_v002.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle04/lots/Lot02_Parallax/a04_background_far_v001.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle04/lots/Lot02_Parallax/a04_background_far_v001.png",
+      "referenced_by": [
+        "A04"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle04/lots/Lot02_Parallax/a04_background_far_v001.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle04/lots/Lot02_Parallax/a04_room_backdrop_v001.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle04/lots/Lot02_Parallax/a04_room_backdrop_v001.png",
+      "referenced_by": [
+        "A04"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle04/lots/Lot02_Parallax/a04_room_backdrop_v001.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle04/lots/Lot02_Parallax/a04_foreground_trim_v002.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle04/lots/Lot02_Parallax/a04_foreground_trim_v002.png",
+      "referenced_by": [
+        "A04"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle04/lots/Lot02_Parallax/a04_foreground_trim_v002.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle05/lots/Lot02_Parallax/a05_background_far_v001.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle05/lots/Lot02_Parallax/a05_background_far_v001.png",
+      "referenced_by": [
+        "A05"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle05/lots/Lot02_Parallax/a05_background_far_v001.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle05/lots/Lot02_Parallax/a05_room_backdrop_v001.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle05/lots/Lot02_Parallax/a05_room_backdrop_v001.png",
+      "referenced_by": [
+        "A05"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle05/lots/Lot02_Parallax/a05_room_backdrop_v001.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle05/lots/Lot02_Parallax/a05_foreground_trim_v002.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle05/lots/Lot02_Parallax/a05_foreground_trim_v002.png",
+      "referenced_by": [
+        "A05"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle05/lots/Lot02_Parallax/a05_foreground_trim_v002.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle06/lots/Lot02_Parallax/a06_background_far_v001.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle06/lots/Lot02_Parallax/a06_background_far_v001.png",
+      "referenced_by": [
+        "A06"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle06/lots/Lot02_Parallax/a06_background_far_v001.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle06/lots/Lot02_Parallax/a06_room_backdrop_v001.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle06/lots/Lot02_Parallax/a06_room_backdrop_v001.png",
+      "referenced_by": [
+        "A06"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle06/lots/Lot02_Parallax/a06_room_backdrop_v001.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle06/lots/Lot02_Parallax/a06_foreground_trim_v002.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle06/lots/Lot02_Parallax/a06_foreground_trim_v002.png",
+      "referenced_by": [
+        "A06"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle06/lots/Lot02_Parallax/a06_foreground_trim_v002.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle07/lots/Lot02_Parallax/a07_background_far_v001.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle07/lots/Lot02_Parallax/a07_background_far_v001.png",
+      "referenced_by": [
+        "A07"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle07/lots/Lot02_Parallax/a07_background_far_v001.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle07/lots/Lot02_Parallax/a07_room_backdrop_v001.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle07/lots/Lot02_Parallax/a07_room_backdrop_v001.png",
+      "referenced_by": [
+        "A07"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle07/lots/Lot02_Parallax/a07_room_backdrop_v001.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle07/lots/Lot02_Parallax/a07_foreground_trim_v002.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle07/lots/Lot02_Parallax/a07_foreground_trim_v002.png",
+      "referenced_by": [
+        "A07"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle07/lots/Lot02_Parallax/a07_foreground_trim_v002.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle08/lots/Lot02_Parallax/a08_background_far_v001.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle08/lots/Lot02_Parallax/a08_background_far_v001.png",
+      "referenced_by": [
+        "A08"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle08/lots/Lot02_Parallax/a08_background_far_v001.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle08/lots/Lot02_Parallax/a08_room_backdrop_v001.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle08/lots/Lot02_Parallax/a08_room_backdrop_v001.png",
+      "referenced_by": [
+        "A08"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle08/lots/Lot02_Parallax/a08_room_backdrop_v001.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle08/lots/Lot02_Parallax/a08_foreground_trim_v002.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle08/lots/Lot02_Parallax/a08_foreground_trim_v002.png",
+      "referenced_by": [
+        "A08"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle08/lots/Lot02_Parallax/a08_foreground_trim_v002.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle09/lots/Lot02_Parallax/a09_background_far_v001.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle09/lots/Lot02_Parallax/a09_background_far_v001.png",
+      "referenced_by": [
+        "A09"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle09/lots/Lot02_Parallax/a09_background_far_v001.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle09/lots/Lot02_Parallax/a09_room_backdrop_v001.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle09/lots/Lot02_Parallax/a09_room_backdrop_v001.png",
+      "referenced_by": [
+        "A09"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle09/lots/Lot02_Parallax/a09_room_backdrop_v001.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle09/lots/Lot02_Parallax/a09_foreground_trim_v002.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle09/lots/Lot02_Parallax/a09_foreground_trim_v002.png",
+      "referenced_by": [
+        "A09"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle09/lots/Lot02_Parallax/a09_foreground_trim_v002.png",
+      "missing": false
+    },
+    "../../tilesets/production/Zone01/terrain/a10_cavern_platform_lip_v001/a10_cavern_platform_lip_v001.tsx": {
+      "type": "tileset",
+      "source_path": "../../tilesets/production/Zone01/terrain/a10_cavern_platform_lip_v001/a10_cavern_platform_lip_v001.tsx",
+      "referenced_by": [
+        "A10"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/tilesets/production/Zone01/terrain/a10_cavern_platform_lip_v001/a10_cavern_platform_lip_v001.tsx",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle10/lots/Lot02_Parallax/a10_background_far_v001.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle10/lots/Lot02_Parallax/a10_background_far_v001.png",
+      "referenced_by": [
+        "A10"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle10/lots/Lot02_Parallax/a10_background_far_v001.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle10/lots/Lot02_Parallax/a10_room_backdrop_open_cavemouth_v002.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle10/lots/Lot02_Parallax/a10_room_backdrop_open_cavemouth_v002.png",
+      "referenced_by": [
+        "A10"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle10/lots/Lot02_Parallax/a10_room_backdrop_open_cavemouth_v002.png",
+      "missing": false
+    },
+    "../../visuals/production/Zone01/rooms/Zone01_salle10/lots/Lot02_Parallax/a10_foreground_trim_v002.png": {
+      "type": "image",
+      "source_path": "../../visuals/production/Zone01/rooms/Zone01_salle10/lots/Lot02_Parallax/a10_foreground_trim_v002.png",
+      "referenced_by": [
+        "A10"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/assets/visuals/production/Zone01/rooms/Zone01_salle10/lots/Lot02_Parallax/a10_foreground_trim_v002.png",
+      "missing": false
+    },
+    "lot1_a01_extraction_draft.png": {
+      "type": "tsx_image",
+      "source_path": "lot1_a01_extraction_draft.png",
+      "referenced_by": [
+        "lwjgl3/build/resources/main/tilesets/production/Zone01_A01/lot1_a01_extraction_draft.tsx"
+      ],
+      "exists": false,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/lot1_a01_extraction_draft.png",
+      "missing": true
+    },
+    "ladder_core_v001.png": {
+      "type": "tsx_image",
+      "source_path": "ladder_core_v001.png",
+      "referenced_by": [
+        "lwjgl3/build/resources/main/tilesets/production/Zone01/traversal/ladder_core_v001.tsx"
+      ],
+      "exists": false,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/ladder_core_v001.png",
+      "missing": true
+    },
+    "terrain_core_v001.png": {
+      "type": "tsx_image",
+      "source_path": "terrain_core_v001.png",
+      "referenced_by": [
+        "lwjgl3/build/resources/main/tilesets/production/Zone01/terrain/terrain_core_v001.tsx"
+      ],
+      "exists": false,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/terrain_core_v001.png",
+      "missing": true
+    },
+    "floor_panel_2x2_v001.png": {
+      "type": "tsx_image",
+      "source_path": "floor_panel_2x2_v001.png",
+      "referenced_by": [
+        "lwjgl3/build/resources/main/tilesets/production/Zone01/terrain/floor_panel_2x2_v001.tsx"
+      ],
+      "exists": false,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/floor_panel_2x2_v001.png",
+      "missing": true
+    },
+    "floor_safety_panel_2x2_v001.png": {
+      "type": "tsx_image",
+      "source_path": "floor_safety_panel_2x2_v001.png",
+      "referenced_by": [
+        "lwjgl3/build/resources/main/tilesets/production/Zone01/terrain/floor_safety_panel_2x2_v001.tsx"
+      ],
+      "exists": false,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/floor_safety_panel_2x2_v001.png",
+      "missing": true
+    },
+    "debris_2x2_v001.png": {
+      "type": "tsx_image",
+      "source_path": "debris_2x2_v001.png",
+      "referenced_by": [
+        "lwjgl3/build/resources/main/tilesets/production/Zone01/props/debris_2x2_v001.tsx"
+      ],
+      "exists": false,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/debris_2x2_v001.png",
+      "missing": true
+    },
+    "elevator_platform_8x2_v001.png": {
+      "type": "tsx_image",
+      "source_path": "elevator_platform_8x2_v001.png",
+      "referenced_by": [
+        "lwjgl3/build/resources/main/sprites/zone1/animations/elevators/elevator_platform_8x2_v001.tsx"
+      ],
+      "exists": false,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/elevator_platform_8x2_v001.png",
+      "missing": true
+    },
+    "frame_01_locked_v001.png": {
+      "type": "tsx_image",
+      "source_path": "frame_01_locked_v001.png",
+      "referenced_by": [
+        "lwjgl3/build/resources/main/sprites/zone1/animations/doors/airlock_locked/airlock_locked_v001.tsx"
+      ],
+      "exists": false,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/frame_01_locked_v001.png",
+      "missing": true
+    },
+    "../airlock_opening_4f_v001.png": {
+      "type": "tsx_image",
+      "source_path": "../airlock_opening_4f_v001.png",
+      "referenced_by": [
+        "lwjgl3/build/resources/main/sprites/zone1/animations/doors/airlock_opening/airlock_opening_4f_v001.tsx"
+      ],
+      "exists": true,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/lwjgl3/build/resources/main/sprites/zone1/animations/doors/airlock_opening_4f_v001.png",
+      "missing": false
+    },
+    "terminal_states_4f_v001.png": {
+      "type": "tsx_image",
+      "source_path": "terminal_states_4f_v001.png",
+      "referenced_by": [
+        "lwjgl3/build/resources/main/sprites/zone1/animations/objects/terminal_4f/terminal_states_4f_v001.tsx"
+      ],
+      "exists": false,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/terminal_states_4f_v001.png",
+      "missing": true
+    },
+    "steam_4f_v001.png": {
+      "type": "tsx_image",
+      "source_path": "steam_4f_v001.png",
+      "referenced_by": [
+        "lwjgl3/build/resources/main/sprites/zone1/animations/objects/steam_vent_4f/steam_4f_v001.tsx"
+      ],
+      "exists": false,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/steam_4f_v001.png",
+      "missing": true
+    },
+    "capsule_wakeup_4f_v001.png": {
+      "type": "tsx_image",
+      "source_path": "capsule_wakeup_4f_v001.png",
+      "referenced_by": [
+        "lwjgl3/build/resources/main/sprites/zone1/animations/objects/wake_capsule_4f/capsule_wakeup_4f_v001.tsx"
+      ],
+      "exists": false,
+      "resolved_path": "/home/cobras/2DGame_develop_worktree_backup_20261121_165853/capsule_wakeup_4f_v001.png",
+      "missing": true
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "a10_cavern_platform_lip_v001",
+  "room_id": "A10",
+  "tile_px": [
+    32,
+    16
+  ],
+  "tile_count": 3,
+  "source_reference": "A10_visual_reference_v001.png",
+  "source_file": "source/a10_cavern_platform_lip_strip_source_v001.png",
+  "status": "draft_review_integrated_in_A10_v008",
+  "collision": "none; visual only; existing Tiled OneWayPlatform shapes remain authoritative",
+  "variants": [
+    "a10_cavern_platform_lip_a_v001.png",
+    "a10_cavern_platform_lip_b_v001.png",
+    "a10_cavern_platform_lip_c_v001.png"
+  ],
+  "notes": "Cave ledge tiles sampled from a transparent, seamlessly repeated platform strip and reduced to the exact 32x16 logical module. Used only on A10 organic platforms."
+}

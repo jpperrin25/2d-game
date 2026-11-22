@@ -1,0 +1,18 @@
+﻿Lot;Fichier;Rôle;Largeur_px;Hauteur_px;Rapport_L_H;Format;Mode_couleur;Transparence;Étendue_alpha;Poids_Ko;Dossier
+LOT 1 — BACKGROUNDS;gameover_background_v001.png;Fond de l'écran Game Over;2048;1280;1.6;PNG;RGB;Non — image opaque;Sans canal alpha;2946.3;01_backgrounds
+LOT 1 — BACKGROUNDS;menu_background_v001.png;Fond du menu principal;2048;1280;1.6;PNG;RGB;Non — image opaque;Sans canal alpha;3152.0;01_backgrounds
+LOT 2 — CHARACTERS & LOGO;orpheus_logo_v001.png;Logo ORPHEUS / NÉRÉIDE-7;1086;388;2.799;PNG;RGBA;Oui;(0, 254);406.2;02_characters_logo
+LOT 2 — CHARACTERS & LOGO;player_gameover_pose_v001.png;Explorateur au sol — Game Over;1171;367;3.191;PNG;RGBA;Oui;(0, 255);374.3;02_characters_logo
+LOT 2 — CHARACTERS & LOGO;player_menu_pose_v001.png;Explorateur debout — menu;475;717;0.662;PNG;RGBA;Oui;(0, 255);321.3;02_characters_logo
+LOT 3 — BUTTONS;btn_main_menu_hover.png;Bouton Retour au menu — hover;1536;512;3.0;PNG;RGBA;Oui;(0, 255);524.4;03_buttons
+LOT 3 — BUTTONS;btn_main_menu_normal.png;Bouton Retour au menu — normal;1536;512;3.0;PNG;RGBA;Oui;(0, 255);581.2;03_buttons
+LOT 3 — BUTTONS;btn_main_menu_pressed.png;Bouton Retour au menu — pressed;1536;512;3.0;PNG;RGBA;Oui;(0, 255);532.2;03_buttons
+LOT 3 — BUTTONS;btn_new_game_hover.png;Bouton Nouvelle partie — hover;1536;512;3.0;PNG;RGBA;Oui;(0, 255);550.5;03_buttons
+LOT 3 — BUTTONS;btn_new_game_normal.png;Bouton Nouvelle partie — normal;1536;512;3.0;PNG;RGBA;Oui;(0, 255);643.2;03_buttons
+LOT 3 — BUTTONS;btn_new_game_pressed.png;Bouton Nouvelle partie — pressed;1536;512;3.0;PNG;RGBA;Oui;(0, 255);609.0;03_buttons
+LOT 3 — BUTTONS;btn_quit_hover.png;Bouton Quitter — hover;1536;512;3.0;PNG;RGBA;Oui;(0, 255);524.4;03_buttons
+LOT 3 — BUTTONS;btn_quit_normal.png;Bouton Quitter — normal;1536;512;3.0;PNG;RGBA;Oui;(0, 255);581.2;03_buttons
+LOT 3 — BUTTONS;btn_quit_pressed.png;Bouton Quitter — pressed;1536;512;3.0;PNG;RGBA;Oui;(0, 255);532.2;03_buttons
+LOT 3 — BUTTONS;btn_restart_hover.png;Bouton Recommencer — hover;1536;512;3.0;PNG;RGBA;Oui;(0, 255);550.5;03_buttons
+LOT 3 — BUTTONS;btn_restart_normal.png;Bouton Recommencer — normal;1536;512;3.0;PNG;RGBA;Oui;(0, 255);643.2;03_buttons
+LOT 3 — BUTTONS;btn_restart_pressed.png;Bouton Recommencer — pressed;1536;512;3.0;PNG;RGBA;Oui;(0, 255);609.0;03_buttons

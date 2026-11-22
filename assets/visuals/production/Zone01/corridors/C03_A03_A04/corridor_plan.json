@@ -1,0 +1,20 @@
+{
+  "corridor_id": "C03_A03_A04",
+  "connects": "A03 ↔ A04",
+  "orientation": "vertical",
+  "dimensions_tiles": [
+    8,
+    16
+  ],
+  "dimensions_px": [
+    128,
+    256
+  ],
+  "standard_size": "16x8 tiles for horizontal segments; 8x16 only for elevator shafts",
+  "theme": "Escalier des archives",
+  "room_specific_decor": "paliers courts, vitres d’observation, lampes calmes",
+  "status": "tiled_connector_draft_created",
+  "note": "Shared corridor dimensions preserve consistent traversal feel; doors align to the main route in adjacent room layouts.",
+  "tiled_map": "assets/maps/Zone01_couloirs/C03_A03_A04/C03_A03_A04.tmx",
+  "handoff": "room → connector map → room"
+}
