@@ -17,21 +17,24 @@ public class AnimatedDoor {
     private float animationTime = 0f;
 
     public AnimatedDoor() {
+        this("sprites/doors/a01/a01_door_overlay_");
+    }
+
+    public AnimatedDoor(String texturePrefix) {
 
         textures = new Texture[FRAME_COUNT];
         TextureRegion[] frames = new TextureRegion[FRAME_COUNT];
 
         for (int i = 0; i < FRAME_COUNT; i++) {
 
-            String path = "sprites/doors/a01/a01_door_overlay_"
+            String path = texturePrefix
                     + String.format("%02d", i + 1) + ".png";
 
             textures[i] = new Texture(Gdx.files.internal(path));
 
             textures[i].setFilter(
                     Texture.TextureFilter.Nearest,
-                    Texture.TextureFilter.Nearest
-            );
+                    Texture.TextureFilter.Nearest);
 
             frames[i] = new TextureRegion(textures[i]);
         }
@@ -45,8 +48,7 @@ public class AnimatedDoor {
         if (playerNearby) {
             animationTime = Math.min(
                     animation.getAnimationDuration(),
-                    animationTime + delta
-            );
+                    animationTime + delta);
         } else {
             animationTime = Math.max(0f, animationTime - delta);
         }

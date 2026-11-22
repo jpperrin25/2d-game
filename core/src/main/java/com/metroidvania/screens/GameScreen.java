@@ -30,6 +30,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.metroidvania.characters.BasicEnemy;
 import com.metroidvania.ui.HUD;
 import com.metroidvania.doors.AnimatedDoor;
+import com.metroidvania.characters.AeralithBoss;
 
 public class GameScreen extends ScreenAdapter {
 
@@ -45,6 +46,8 @@ public class GameScreen extends ScreenAdapter {
     private static final float PLAYER_EXIT_X = 224f;
     private static final float PLAYER_EXIT_START_TIME = 2.30f;
     private final AnimatedDoor a01Door;
+    private final AnimatedDoor a02LeftDoor;
+    private final AnimatedDoor a02RightDoor;
 
     private static final String INTRO_PREFERENCE = "a01_wake_capsule_intro_seen";
 
@@ -53,6 +56,8 @@ public class GameScreen extends ScreenAdapter {
     private GameMapRenderer mapRenderer;
     private final Player player;
     private final ArrayList<BasicEnemy> enemies = new ArrayList<>();
+    private AeralithBoss boss;
+    private boolean aeralithDefeated = false;
     private final FitViewport viewport;
     private final Preferences preferences;
 
@@ -84,6 +89,8 @@ public class GameScreen extends ScreenAdapter {
         hud = new HUD();
         shapeRenderer = new ShapeRenderer();
         a01Door = new AnimatedDoor();
+        a02LeftDoor = new AnimatedDoor("sprites/doors/a02/a02_door_left_");
+        a02RightDoor = new AnimatedDoor("sprites/doors/a02/a02_door_right_");
         map = new CompatibleTmxMapLoader().load(mapPath);
         collisionManager = new CollisionManager(map);
         mapRenderer = new GameMapRenderer(map);
@@ -94,7 +101,11 @@ public class GameScreen extends ScreenAdapter {
         introActive = true;
         player = new Player(introActive ? PLAYER_START_X : PLAYER_EXIT_X, GROUND_HEIGHT);
         player.setCollisionManager(collisionManager);
+        if (preferences.getBoolean("aeralithDefeated", false)) {
+            player.unlockDoubleJump();
+        }
         spawnEnemies();
+        spawnBoss();
 
         capsuleTexture = loadNearest("sprites/zone1/animations/objects/wake_capsule_4f/capsule_wakeup_4f_v001.png");
         terminalTexture = loadNearest("sprites/zone1/animations/objects/terminal_4f/terminal_states_4f_v001.png");
@@ -170,6 +181,32 @@ public class GameScreen extends ScreenAdapter {
                     }
                 }
             }
+
+            // Collision des projectiles avec Aeralith
+            if (projectile.isActive() && boss != null && !boss.isDead()) {
+
+                Rectangle bossBounds = new Rectangle(
+                        boss.getPosition().x,
+                        boss.getPosition().y,
+                        boss.getWidth(),
+                        boss.getHeight());
+
+                if (projectile.getBounds().overlaps(bossBounds)) {
+                    boss.takeDamage(projectile.getDamage());
+                    projectile.deactivate();
+
+                    if (boss.isDead()) {
+
+                        aeralithDefeated = true;
+
+                        player.unlockDoubleJump();
+
+                        Gdx.app.log("Aeralith", "Boss defeated!");
+                        Gdx.app.log("Player", "Double jump unlocked!");
+                    }
+                }
+            }
+
             if (!projectile.isActive()
                     || projectile.getPosition().x < 0
                     || projectile.getPosition().x > mapWidth) {
@@ -188,8 +225,13 @@ public class GameScreen extends ScreenAdapter {
             }
         }
 
+        if (!introActive && boss != null && !boss.isDead()) {
+            boss.update(safeDelta);
+        }
+
         if (!introActive) {
             checkEnemyContact();
+            checkBossContact();
         }
 
         if (introActive) {
@@ -220,6 +262,19 @@ public class GameScreen extends ScreenAdapter {
                 boolean playerNearby = playerCenterX >= 600f;
 
                 a01Door.update(safeDelta, playerNearby);
+            }
+
+            if ("A02".equals(map.getProperties().get("room_id", String.class))) {
+
+                float playerCenterX = player.getPosition().x + player.getWidth() / 2f;
+
+                // Porte gauche : ouverture à l'approche
+                a02LeftDoor.update(safeDelta, playerCenterX <= 160f);
+
+                // Porte droite : ouverture uniquement après la victoire
+                a02RightDoor.update(
+                        safeDelta,
+                        aeralithDefeated && playerCenterX >= 600f);
             }
 
             transitionCooldown = Math.max(0f, transitionCooldown - safeDelta);
@@ -267,6 +322,12 @@ public class GameScreen extends ScreenAdapter {
         if (isA01Map()) {
             a01Door.render(batch, 0f, 0f, 768f, 320f);
         }
+
+        if ("A02".equals(map.getProperties().get("room_id", String.class))) {
+            a02LeftDoor.render(batch, 0f, 0f, 768f, 320f);
+            a02RightDoor.render(batch, 0f, 0f, 768f, 320f);
+        }
+
         if (!introActive || introTime >= 1.35f) {
             player.render(batch);
         }
@@ -279,6 +340,10 @@ public class GameScreen extends ScreenAdapter {
                     enemy.render(batch);
                 }
             }
+        }
+
+        if (!introActive && boss != null && !boss.isDead()) {
+            boss.render(batch);
         }
 
         batch.end();
@@ -335,6 +400,25 @@ public class GameScreen extends ScreenAdapter {
         enemies.add(mite3);
     }
 
+    private void spawnBoss() {
+
+        if (boss != null) {
+            boss.dispose();
+            boss = null;
+        }
+
+        if (!"A02".equals(map.getProperties().get("room_id", String.class))) {
+            return;
+        }
+
+        // Ne pas faire réapparaître Aeralith pendant cette partie
+        if (aeralithDefeated) {
+            return;
+        }
+
+        boss = new AeralithBoss(new Vector2(380f, 120f));
+    }
+
     private void checkEnemyContact() {
 
         if (player.isDead()) {
@@ -362,6 +446,29 @@ public class GameScreen extends ScreenAdapter {
             if (playerBounds.overlaps(enemyBounds)) {
                 player.takeDamage(enemy.getDamage());
             }
+        }
+    }
+
+    private void checkBossContact() {
+
+        if (player.isDead() || boss == null || boss.isDead()) {
+            return;
+        }
+
+        Rectangle playerBounds = new Rectangle(
+                player.getPosition().x,
+                player.getPosition().y,
+                player.getWidth(),
+                player.getHeight());
+
+        Rectangle bossBounds = new Rectangle(
+                boss.getPosition().x,
+                boss.getPosition().y,
+                boss.getWidth(),
+                boss.getHeight());
+
+        if (playerBounds.overlaps(bossBounds)) {
+            player.takeDamage(boss.getDamage());
         }
     }
 
@@ -582,6 +689,7 @@ public class GameScreen extends ScreenAdapter {
         updateMapDimensions();
         updateLayerGroups();
         spawnEnemies();
+        spawnBoss();
         player.setMapPosition(Math.max(0f, Math.min(mapWidth - PLAYER_SIZE, spawn[0])), spawn[1]);
         introActive = false;
         waitingForMovementRelease = true;
@@ -625,6 +733,9 @@ public class GameScreen extends ScreenAdapter {
         }
 
         enemies.clear();
+        if (boss != null) {
+            boss.dispose();
+        }
         capsuleTexture.dispose();
         terminalTexture.dispose();
         steamTexture.dispose();
@@ -634,5 +745,7 @@ public class GameScreen extends ScreenAdapter {
         shapeRenderer.dispose();
         hud.dispose();
         a01Door.dispose();
+        a02LeftDoor.dispose();
+        a02RightDoor.dispose();
     }
 }

@@ -21,6 +21,9 @@ public class Player extends Entity {
     private static final float INVULNERABILITY_DURATION = 1f;
     private float invulnerabilityTimer = 0f;
     private boolean grounded = false;
+    private boolean doubleJumpUnlocked = false;
+    private int jumpsUsed = 0;
+    private static final int MAX_JUMPS = 2;
     private boolean facingLeft;
     private boolean crouching;
     private static final float SHOOT_ANIMATION_DURATION = 0.8f;
@@ -73,9 +76,22 @@ public class Player extends Entity {
 
         boolean jumpPressed = manualJumpRequested || controller.isJumpJustPressed();
         manualJumpRequested = false;
-        if (grounded && jumpPressed) {
-            velocity.y = JUMP_SPEED;
-            grounded = false;
+
+        if (jumpPressed) {
+
+            if (grounded) {
+
+                // Premier saut depuis le sol
+                velocity.y = JUMP_SPEED;
+                grounded = false;
+                jumpsUsed = 1;
+
+            } else if (doubleJumpUnlocked && jumpsUsed < MAX_JUMPS) {
+
+                // Deuxième saut en l'air
+                velocity.y = JUMP_SPEED;
+                jumpsUsed++;
+            }
         }
 
         velocity.y -= GRAVITY * delta;
@@ -108,6 +124,7 @@ public class Player extends Entity {
                 position.y = verticalObstacle.y + verticalObstacle.height;
                 velocity.y = 0f;
                 grounded = true;
+                jumpsUsed = 0;
             } else if (velocity.y > 0) {
                 position.y = verticalObstacle.y - HEIGHT;
                 velocity.y = 0f;
@@ -142,6 +159,7 @@ public class Player extends Entity {
         grounded = false;
         manualDirectionSet = false;
         manualJumpRequested = false;
+        jumpsUsed = 0;
     }
 
     /**
@@ -186,31 +204,30 @@ public class Player extends Entity {
 
     private void updateAnimationState(float direction, boolean running) {
 
-    if (!grounded) {
-        animationManager.setState(
-            velocity.y > 0f ? PlayerState.JUMP : PlayerState.FALL
-        );
+        if (!grounded) {
+            animationManager.setState(
+                    velocity.y > 0f ? PlayerState.JUMP : PlayerState.FALL);
 
-    } else if (crouching) {
-        animationManager.setState(PlayerState.CROUCH);
+        } else if (crouching) {
+            animationManager.setState(PlayerState.CROUCH);
 
-    } else if (shootAnimationTimer > 0f) {
-        if (direction != 0f) {
-            animationManager.setState(PlayerState.SHOOT_MOVING);
+        } else if (shootAnimationTimer > 0f) {
+            if (direction != 0f) {
+                animationManager.setState(PlayerState.SHOOT_MOVING);
+            } else {
+                animationManager.setState(PlayerState.SHOOT);
+            }
+
+        } else if (direction == 0f) {
+            animationManager.setState(PlayerState.IDLE);
+
+        } else if (running) {
+            animationManager.setState(PlayerState.RUN);
+
         } else {
-            animationManager.setState(PlayerState.SHOOT);
+            animationManager.setState(PlayerState.WALK);
         }
 
-    } else if (direction == 0f) {
-        animationManager.setState(PlayerState.IDLE);
-
-    } else if (running) {
-        animationManager.setState(PlayerState.RUN);
-
-    } else {
-        animationManager.setState(PlayerState.WALK);
-    }
-    
     }
 
     public void render(SpriteBatch batch) {
@@ -258,21 +275,29 @@ public class Player extends Entity {
 
     public void respawn(float x, float y) {
 
-    health.reset();
-    invulnerabilityTimer = INVULNERABILITY_DURATION;
+        health.reset();
+        invulnerabilityTimer = INVULNERABILITY_DURATION;
 
-    setMapPosition(x, y);
-    
+        setMapPosition(x, y);
+
     }
 
     public void triggerShootAnimation() {
-    if (isDead()) {
-        return;
+        if (isDead()) {
+            return;
+        }
+
+        shootAnimationTimer = SHOOT_ANIMATION_DURATION;
+        animationManager.restartAnimation();
+
     }
 
-    shootAnimationTimer = SHOOT_ANIMATION_DURATION;
-    animationManager.restartAnimation();
+    public void unlockDoubleJump() {
+        doubleJumpUnlocked = true;
+    }
 
+    public boolean hasDoubleJump() {
+        return doubleJumpUnlocked;
     }
 
 }
