@@ -841,7 +841,7 @@ func _set_play() -> void:
 	_update_hud()
 
 func _show_menu() -> void:
-	_clear_overlay("menu","O R P H E U S","NÉRÉIDE-7    //    LOST SIGNAL    //    V2.2 / CAMPAGNE")
+	_clear_overlay("menu","O R P H E U S","NÉRÉIDE-7    //    LOST SIGNAL    //    V2.3 / CAMPAGNE")
 	_paragraph("Un SOS reçu avant la catastrophe. Un équipage disparu.\nVous êtes Orpheus, envoyé sur Néréide-7 pour retrouver la source du signal.",21)
 	_button("01   /   Nouvelle mission",_new_run)
 	_button("02   /   Continuer la mission",_continue_run,not FileAccess.file_exists(save_path))
