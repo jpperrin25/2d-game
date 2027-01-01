@@ -1,4 +1,4 @@
-# ORPHEUS — Néréide-7 / Lost Signal V2.2 alpha
+# ORPHEUS — Néréide-7 / Lost Signal V2.3 alpha
 
 Reconstruction personnelle **Godot 4.8 / GDScript**, distincte de la V1 Epitech Java/LibGDX conservée sur la branche archive/v1-epitech. Moteur de rendu Compatibility, cible matériel modeste ; le HP a rendu via llvmpipe logiciel, pas de benchmark annoncé. Campagne courte originale : la station de surface, le Nacre, Cryostase et le Réseau profond. 20 salles (dont 4 secrètes), 5 rencontres de boss dont les 3 canons historiques; retour en arrière, 5 modules (dont filin magnétique), quatre clés/terminaux séparés, arsenal fictif, archives, trois extensions PV et sauvegarde locale. La V2 alpha n'est pas une production commerciale achevée.
 
@@ -64,3 +64,12 @@ Ouvrir http://localhost:8000/ ; le preset ne requiert pas de threads/Cross-Origi
 - Les cinq boss possèdent trois tiers de santé et quinze attaques distinctes au total : anticipation visible, attaque, récupération et mutation. Des fenêtres permettent de contre-attaquer. La mort masque le sprite, les particules signalent la défaite et le moteur conserve les références nécessaires à l’attribution de récompense.
 - Les sorties en fin d’échelle vérifient la plateforme voisine, la place disponible et la collision du personnage ; on peut avancer à gauche ou à droite sans sauter.
 - Les commandes clavier sont affichées en deux colonnes depuis le menu et la pause. Le tactile peut contrôler simultanément mouvement, saut et tir et relâche les entrées en pause ou lors d'une annulation/focus perdu.
+
+
+## V2.3 — retours de jeu, enquête et identité des zones
+
+- Le clavier utilise les caractères logiques : le M imprimé fonctionne sur AZERTY comme sur QWERTY. Le test injecte de véritables événements clavier et reproduit le problème du point de vue du joueur dans B02.
+- Canon articulé à partir du sprite original, pose de tir, recul et flash cohérents avec l’origine du projectile dans les quatre directions ; la sphère blindée originale pivote selon le déplacement réel. Le jeu explique quand la capacité manque ou quand le plafond empêche de se relever.
+- Les sept créatures ordinaires ont des styles distincts, un avertissement lisible, une attaque active et une récupération ; leur patrouille respecte les supports et les obstacles.
+- Les quatre régions organisent désormais leurs défis, indices d'enquête et gardiens de fin de zone. L’antenne de maintenance puis la galerie thermique font partie de la progression principale ; des traces facultatives renseignent les quatre chambres secrètes. Les anciens états de sauvegarde demeurent lisibles.
+- Les portes sont contrôlées afin d’éviter la superposition des cibles comme en C01. Les indices liés à des archives, les capacités et les gardiens utilisent des conditions séparées, enregistrées sans changement de schéma.
