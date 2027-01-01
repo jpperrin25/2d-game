@@ -37,4 +37,5 @@ check boss_phases "$godot" --headless --path "$here" --script res://tests/test_b
 check ladder_exit "$godot" --headless --path "$here" --script res://tests/test_ladder_exit.gd --fixed-fps 60
 check keyboard_layout "$godot" --headless --path "$here" --script res://tests/test_keyboard_layout.gd --fixed-fps 60
 check cannon_v23 "$godot" --headless --path "$here" --script res://tests/test_cannon_v23.gd --fixed-fps 60
+check ordinary_v23 "$godot" --headless --path "$here" --script res://tests/test_ordinary_enemies_v23.gd --fixed-fps 60
 echo 'Recette automatisée OK (ne remplace pas un playtest graphique).'
