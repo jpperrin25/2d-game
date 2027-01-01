@@ -13,3 +13,6 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Local generated import metadata for documentation previews
+v2/docs/previews/*.webp.import

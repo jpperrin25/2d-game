@@ -42,6 +42,7 @@ var screen_decor: ExpeditionScreenDecor
 var signal_label: Label
 var signal_time:=0.0
 var scene_details:=true
+var scene_depth:=SceneDepth.new()
 var overlay: Control
 var overlay_box: VBoxContainer
 var overlay_panel: PanelContainer
@@ -227,6 +228,7 @@ func _enter_room(next: String, from: String, exact: Vector2) -> void:
 	terrain=WorldData.color_hex(biome["terrain"])
 	darkness=WorldData.color_hex(biome["dark"])
 	var biome_id: String=room["biome"]
+	scene_depth.configure(room_id,biome_id,world_size,floor_y,accent)
 	if not bg_cache.has(biome_id):
 		var path:="res://assets/backgrounds/"+biome_id+".webp"
 		bg_cache[biome_id]=load(path) as Texture2D if ResourceLoader.exists(path) else null
@@ -912,6 +914,7 @@ func _draw() -> void:
 	if world.is_empty() or room.is_empty():
 		return
 	draw_rect(Rect2(0,0,world_size.x,world_size.y),darkness)
+	var view_origin:=camera.position-Vector2(W,H)/2.0
 	if background!=null:
 		var size:=background.get_size()
 		# Reserve enough overscan for 10% parallax displacement across the
@@ -919,12 +922,12 @@ func _draw() -> void:
 		var travel:=Vector2(maxf(0.0,world_size.x-W),maxf(0.0,world_size.y-H))
 		var scale_factor:=maxf((W+140+travel.x*.20)/size.x,(H+100+travel.y*.20)/size.y)
 		var target:=size*scale_factor
-		var view_origin:=camera.position-Vector2(W,H)/2.0
 		var parallax:=view_origin*.90
 		draw_texture_rect(background,Rect2(parallax+(Vector2(W,H)-target)/2.0,target),false)
 		draw_rect(Rect2(0,0,world_size.x,world_size.y),Color(0.02,0.06,0.10,.30))
 	else:
 		_draw_fallback()
+	if scene_details: scene_depth.draw_mid(self,view_origin,world_clock)
 	# Controlled bottom shadow rail and ground. Geometry is separate from background.
 	for rect: Rect2 in solids:
 		_draw_terrain(rect)
@@ -950,6 +953,7 @@ func _draw() -> void:
 		var x:=fmod(float(i)*97.1+world_clock*(5.0+float(i%3)*3.0),world_size.x)
 		var y:=fmod(float(i)*143.3+sin(world_clock*.4+i)*32.0,world_size.y-80)
 		draw_circle(Vector2(x,y),1.0+float(i%3)*.65,Color(accent,.13))
+	if scene_details: scene_depth.draw_foreground(self,view_origin,world_clock)
 	if screen_flash>0:
 		draw_rect(Rect2(0,0,world_size.x,world_size.y),Color(accent,screen_flash*.5))
 
