@@ -1597,19 +1597,6 @@
           "x": 80,
           "y": 638,
           "label": "Cryostase"
-        },
-        {
-          "to": "C03",
-          "x": 1190,
-          "y": 638,
-          "label": "Faille vitrifiée",
-          "need": [
-            "ice_armor"
-          ],
-          "need_archive": "c04_voss",
-          "legacy_boss": "basalte",
-          "archive_requirement": "PROTOCOLE THERMIQUE REQUIS",
-          "archive_hint": "Retrouvez l’ordre d’arrêt dans la Galerie des glaces depuis l’anneau de cryostase."
         }
       ],
       "size": [
@@ -1657,12 +1644,6 @@
       ],
       "doors": [
         {
-          "to": "C02",
-          "x": 80,
-          "y": 738,
-          "label": "Crypte"
-        },
-        {
           "to": "D01",
           "x": 1350,
           "y": 738,
@@ -1674,9 +1655,9 @@
         },
         {
           "to": "C04",
-          "x": 1130,
-          "y": 600,
-          "label": "Galerie thermique",
+          "x": 80,
+          "y": 738,
+          "label": "Retour galerie des glaces",
           "need": [
             "ice_armor"
           ]
@@ -1924,18 +1905,7 @@
           "to": "C03",
           "x": 80,
           "y": 958,
-          "label": "Faille retour"
-        },
-        {
-          "to": "D01",
-          "x": 1210,
-          "y": 405,
-          "label": "ZONE 04 · Court-circuit minéral",
-          "need": [
-            "wall_break",
-            "double_jump"
-          ],
-          "mode": "wall"
+          "label": "Retour à la faille"
         }
       ],
       "secret": true,
@@ -2084,44 +2054,22 @@
           "to": "C03",
           "x": 80,
           "y": 758,
-          "label": "Faille"
+          "label": "Retour cryostase"
         },
         {
           "to": "D02",
           "x": 1670,
           "y": 758,
-          "label": "Cœur du Réseau",
+          "label": "Vers le cœur",
           "need": [
             "charged_plasma"
           ]
         },
         {
-          "to": "D03",
-          "x": 1460,
-          "y": 445,
-          "label": "Chambre scellée",
-          "need": [
-            "missiles",
-            "double_jump"
-          ],
-          "secret": true,
-          "clue": "d04_imprint",
-          "trace": "Des glyphes sous le blindage. Une signature de la liaison profonde pourrait révéler la chambre."
-        },
-        {
-          "to": "C05",
-          "x": 1180,
-          "y": 555,
-          "label": "Court-circuit minéral",
-          "need": [
-            "wall_break"
-          ]
-        },
-        {
           "to": "D04",
-          "x": 810,
+          "x": 910,
           "y": 640,
-          "label": "Souterrain des signatures"
+          "label": "Galerie secondaire"
         }
       ],
       "size": [
@@ -2266,10 +2214,10 @@
       ],
       "doors": [
         {
-          "to": "D01",
+          "to": "D04",
           "x": 80,
           "y": 678,
-          "label": "Retour aux archives"
+          "label": "Retour au souterrain"
         }
       ],
       "size": [
@@ -2350,6 +2298,19 @@
             "charged_plasma",
             "grapple"
           ]
+        },
+        {
+          "to": "D03",
+          "x": 1840,
+          "y": 640,
+          "label": "Sanctuaire secret",
+          "need": [
+            "missiles",
+            "double_jump"
+          ],
+          "secret": true,
+          "clue": "d04_imprint",
+          "trace": "Le blindage gravé réagit à la signature de Voss. Le relevé de la terrasse supérieure en contient la clé."
         }
       ],
       "floor_segments": [
@@ -2409,7 +2370,7 @@
           "y": 525,
           "title": "T+07 MINUTES · SOURCE RÉPÉTÉE",
           "author": "ARGOS",
-          "body": "Les signatures convergent vers Voss. L’appel est son dernier instant, rejoué parce que le cycle n’a pas reçu d’état terminal. Dans Les archives d'ARGOS, le blindage de la terrasse haute masque une chambre antérieure à la station. Ce relevé en mémorise les glyphes. Un bond amplifié et l’armurerie sont requis."
+          "body": "Les signatures convergent vers Voss. L’appel est son dernier instant, rejoué parce que le cycle n’a pas reçu d’état terminal. Dans le Souterrain des signatures, à l’est de cette terrasse, une dalle gravée sur le balcon inférieur masque une chambre antérieure à la station. Ce relevé en mémorise les glyphes. Un bond amplifié et l’armurerie sont requis."
         }
       ],
       "ladders": [

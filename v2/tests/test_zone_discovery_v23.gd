@@ -44,7 +44,7 @@ func _run() -> void:
 		state.keys[key]=true
 	for term:String in w["terminals"]:
 		state.activate_terminal(term,w["terminals"][term])
-	for spec:Array in [["A01","A03","A05","a05_warning"],["B03","B04","B01","b01_voss"],["C03","C05","C04","c04_voss"],["D01","D03","D04","d04_imprint"]]:
+	for spec:Array in [["A01","A03","A05","a05_warning"],["B03","B04","B01","b01_voss"],["C03","C05","C04","c04_voss"],["D04","D03","D04","d04_imprint"]]:
 		var src:String=spec[0]
 		var dst:String=spec[1]
 		var clue_room:String=spec[2]
@@ -86,13 +86,14 @@ func _run() -> void:
 	for spec:Array in [["B02","C01"],["B05","C01"]]:
 		expect(helper.door_is_unlocked(door(spec[0],spec[1]),fresh),"Cryostase unlocks once armurerie active through "+spec[0])
 	fresh.grant_boss("iskra",w["bosses"]["iskra"])
-	expect(not helper.door_is_unlocked(door("C02","C03"),fresh),"Iskra cannot immediately lead to Basalte")
+	expect(door("C02","C03").is_empty(),"Iskra chamber has no direct route to Basalte")
+	expect(not helper.door_is_unlocked(door("C04","C03"),fresh),"thermal gate needs the archive before Basalte")
 	expect(helper.door_is_unlocked(door("C01","C04"),fresh),"cryostable signature opens cold gallery")
 	fresh.archives["c04_voss"]=true
 	expect(helper.door_is_unlocked(door("C04","C03"),fresh),"cold gallery proof unlocks Basalte")
 	fresh.archives.erase("c04_voss")
 	fresh.grant_boss("basalte",w["bosses"]["basalte"])
-	expect(helper.door_is_unlocked(door("C02","C03"),fresh),"legacy Basalte save retains direct exit")
+	expect(helper.door_is_unlocked(door("C04","C03"),fresh),"legacy Basalte save retains access through the thermal gallery")
 	expect(not helper.door_is_unlocked(door("D02","D05"),state),"final relay remains closed before Echo defeat")
 	state.grant_boss("echo",w["bosses"]["echo"])
 	expect(helper.door_is_unlocked(door("D02","D05"),state),"final relay opens after Echo defeat")
@@ -129,6 +130,43 @@ func _run() -> void:
 		await physics_frame
 		await process_frame
 		expect(game.player.can_stand(),"C01 reciprocal spawn clear from "+pair[0])
+	# The signature clue and its secret now belong to one coherent side route.
+	expect(w["rooms"]["D01"]["doors"].size()==3 and door("D01","C05").is_empty() and door("D01","D03").is_empty(),"ARGOS archives have only main entrance, main exit and one side route")
+	expect(w["rooms"]["C03"]["doors"].size()==3 and door("C03","C02").is_empty(),"Basalte arena has left thermal entrance, right main exit and optional secret")
+	# Start from the actual archive platform; there is no teleport through the
+	# optional passage. The second balcony is lower and adjacent, and the
+	# door interaction must select only the sanctuary, not the relay below.
+	game._enter_room("D04","D01",Vector2.ZERO)
+	for e:NereideEnemy in game.enemies:
+		e.hp=0
+		e.hide()
+	game.player.invincible=100
+	game.player.reset_for_room(Vector2(1570,523))
+	for i in range(10):
+		await physics_frame
+		await process_frame
+	Input.action_press("move_right")
+	for i in range(90):
+		if game.player.position.x>=1835:break
+		await physics_frame
+		await process_frame
+	Input.action_release("move_right")
+	for i in range(15):
+		await physics_frame
+		await process_frame
+	expect(game.player.is_on_floor() and absf(game.player.position.y-640)<3 and absf(game.player.position.x-1840)<50,"signature archive terrace leads physically to the concealed balcony")
+	game._interaction()
+	expect(game.target_interaction.get("item",{}).get("to")=="D03","balcony selects sanctuary rather than lower relay")
+	Input.action_press("interact")
+	await physics_frame
+	await process_frame
+	Input.action_release("interact")
+	expect(game.room_id=="D03","real input opens sanctuary from D04")
+	game._do_interaction("doors",door("D03","D04"))
+	for i in range(8):
+		await physics_frame
+		await process_frame
+	expect(game.room_id=="D04" and game.player.can_stand() and game.player.is_on_floor() and absf(game.player.position.y-640)<3,"sanctuary return safely lands on same gallery balcony")
 	var zone_info:String=report.zone_report(w,state,"arrival") if report.has_method("zone_report") else ""
 	expect(zone_info.contains("1/1") and zone_info.contains("Aeralith"),"zone-specific dossier counts decoded secret and defeated guardian")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE))

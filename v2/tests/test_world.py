@@ -62,6 +62,24 @@ class WorldContract(unittest.TestCase):
         self.assertEqual(unlocked, {t["unlock"] for t in WORLD["terminals"].values()})
         self.assertEqual(powers,{"double_jump","morph","ice_armor","wall_break","grapple"})
         self.assertFalse(powers & unlocked)
+    def test_clear_navigation_and_return_routes(self):
+        exits = {rid: {d["to"] for d in room["doors"]} for rid,room in ROOMS.items()}
+        self.assertEqual(exits["D01"], {"C03","D02","D04"})
+        self.assertEqual(exits["D04"], {"D01","D03","D05"})
+        self.assertEqual(exits["D03"], {"D04"})
+        self.assertEqual(exits["C03"], {"C04","C05","D01"})
+        self.assertEqual(exits["C02"], {"C01"})
+        self.assertEqual(exits["C05"], {"C03"})
+        self.assertTrue(all(len(v) <= 3 for rid,v in exits.items() if rid != "C01"))
+        # Every side room retains a return path after all powers are unlocked.
+        for start in ROOMS:
+            reached={start}
+            pending=[start]
+            while pending:
+                for target in exits[pending.pop()]-reached:
+                    reached.add(target)
+                    pending.append(target)
+            self.assertEqual(reached,set(ROOMS),start)
     def test_large_room_platforming_contract(self):
         horizontal=ROOMS["A04"]; vertical=ROOMS["B05"]
         self.assertGreaterEqual(horizontal["size"][0],3*1280)

@@ -99,7 +99,7 @@ func _run() -> void:
 		expect(game.player.position.x<left-16 and game.player.is_on_floor(),"reverse physical crossing in "+room_id)
 	# Entry and return positions must have standing clearance when the room
 	# transition resets the morph form; this prevents a real corridor softlock.
-	for pair:Array in [["B02","C01"],["B03","B04"],["A03","A01"],["D03","D01"]]:
+	for pair:Array in [["B02","C01"],["B03","B04"],["A03","A01"],["D03","D04"]]:
 		game._enter_room(pair[0],pair[1],Vector2.ZERO)
 		await frames(8)
 		expect(game.player.can_stand(),"standing transition spawn clear in "+str(pair[0]))
