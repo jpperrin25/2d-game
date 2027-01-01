@@ -35,4 +35,5 @@ check touch_v22 "$godot" --headless --path "$here" --script res://tests/test_tou
 check morph_tunnels "$godot" --headless --path "$here" --script res://tests/test_morph_tunnels.gd --fixed-fps 60
 check boss_phases "$godot" --headless --path "$here" --script res://tests/test_boss_phases.gd --fixed-fps 60
 check ladder_exit "$godot" --headless --path "$here" --script res://tests/test_ladder_exit.gd --fixed-fps 60
+check keyboard_layout "$godot" --headless --path "$here" --script res://tests/test_keyboard_layout.gd --fixed-fps 60
 echo 'Recette automatisée OK (ne remplace pas un playtest graphique).'
