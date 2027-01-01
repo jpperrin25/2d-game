@@ -38,4 +38,6 @@ check ladder_exit "$godot" --headless --path "$here" --script res://tests/test_l
 check keyboard_layout "$godot" --headless --path "$here" --script res://tests/test_keyboard_layout.gd --fixed-fps 60
 check cannon_v23 "$godot" --headless --path "$here" --script res://tests/test_cannon_v23.gd --fixed-fps 60
 check ordinary_v23 "$godot" --headless --path "$here" --script res://tests/test_ordinary_enemies_v23.gd --fixed-fps 60
+check zone_discovery_v23 "$godot" --headless --path "$here" --script res://tests/test_zone_discovery_v23.gd --fixed-fps 60
+check zone_routes_v23 "$godot" --headless --path "$here" --script res://tests/test_zone_routes_v23.gd --fixed-fps 60
 echo 'Recette automatisée OK (ne remplace pas un playtest graphique).'
