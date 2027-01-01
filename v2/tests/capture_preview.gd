@@ -54,7 +54,7 @@ func _capture() -> void:
 			_grant_prerequisites([],["charged_plasma"])
 		game._enter_room(room_id,"",Vector2.ZERO)
 		# Place the explorer away from the dial to show the actual new art.
-		game.player.reset_for_room(Vector2(350,game.floor_y-2))
+		game.player.reset_for_room(Vector2(1300 if room_id=="D01" else 350,game.floor_y-2))
 		game.player.invincible=0.0
 		game._update_camera(0.0,true)
 		game.toast_time=0.0
@@ -122,6 +122,7 @@ func _capture() -> void:
 	Input.action_release("fire")
 	game.set_physics_process(false)
 	game._update_camera(0.0,true)
+	game.prompt_label.text=""
 	await _shot("cannon-fire")
 	game.set_physics_process(true)
 	# Prepared threat view: the ordinary enemy's actual warning before attack.
@@ -134,6 +135,7 @@ func _capture() -> void:
 			break
 	game.set_physics_process(false)
 	game._update_camera(0.0,true)
+	game.prompt_label.text=""
 	await _shot("enemy-warning")
 	game.set_physics_process(true)
 	game._enter_room("B01","",Vector2(550,818))
