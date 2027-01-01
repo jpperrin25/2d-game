@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+godot=$("$here/tools/resolve-godot.sh")
+echo "=== Godot ==="
+"$godot" --version
+echo "=== Contrat du monde ==="
+python3 -B "$here/tests/test_world.py"
+echo "=== Contrat des assets ==="
+python3 -B "$here/tests/test_assets.py"
+echo "=== Import / compilation Godot ==="
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+export XDG_DATA_HOME="$tmp/data"
+export XDG_CONFIG_HOME="$tmp/config"
+export XDG_CACHE_HOME="$tmp/cache"
+mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
+check() {
+  local name=$1; shift
+  if ! "$@" 2>&1 | tee "$tmp/$name.log"; then return 1; fi
+  if grep -Eq 'SCRIPT ERROR:|Parse Error:|(^|[[:space:]])ERROR:' "$tmp/$name.log"; then
+    printf 'Échec détecté dans le journal %s\n' "$name" >&2; return 1
+  fi
+}
+check import "$godot" --headless --path "$here" --editor --import --quit
+echo "=== Lancement du jeu ==="
+check smoke "$godot" --headless --path "$here" --quit-after 120
+echo "=== Scénarios de jeu ==="
+test -f "$here/tests/test_runtime.gd"
+check runtime "$godot" --headless --path "$here" --script res://tests/test_runtime.gd --fixed-fps 60
+echo 'Recette automatisée OK (ne remplace pas un playtest graphique).'

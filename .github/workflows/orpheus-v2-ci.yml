@@ -1,0 +1,23 @@
+name: ORPHEUS V2 - recette
+on:
+  push:
+    paths:
+      - 'v2/**'
+      - '.github/workflows/orpheus-v2-ci.yml'
+  pull_request:
+    paths:
+      - 'v2/**'
+      - '.github/workflows/orpheus-v2-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer Godot portable et vérifier son empreinte
+        run: v2/tools/install-godot-linux.sh
+      - name: Recette Godot et graphe
+        run: v2/tools/test.sh

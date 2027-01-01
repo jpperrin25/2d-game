@@ -1,0 +1,80 @@
+"""Static campaign contract: independent of the installed Godot version."""
+import json
+import pathlib
+import unittest
+
+WORLD = json.loads((pathlib.Path(__file__).parents[1] / "data/world.json").read_text())
+ROOMS = WORLD["rooms"]
+
+class WorldContract(unittest.TestCase):
+    def test_graph(self):
+        for room_id, room in ROOMS.items():
+            self.assertIn(room["biome"], WORLD["biomes"])
+            for door in room["doors"]:
+                self.assertIn(door["to"], ROOMS)
+                self.assertTrue(any(d["to"] == room_id for d in ROOMS[door["to"]]["doors"]), (room_id, door))
+            width,height=room["size"]
+            for x,y,w,h in room["platforms"]:
+                self.assertTrue(0 <= x < x+w <= width and 0 <= y < y+h <= height-60)
+            for door in room["doors"]:
+                self.assertTrue(0 < door["x"] < width and 0 < door["y"] < height)
+            for x,w in room.get("floor_segments",[]):
+                self.assertTrue(0<=x<x+w<=width)
+            for h in room.get("hazards",[]):
+                x,y,w,hg=h["rect"]
+                self.assertTrue(0<=x<x+w<=width and 0<=y<y+hg<=height)
+        self.assertEqual(len(WORLD["biomes"]), 4)
+        self.assertGreaterEqual(len({tuple(room["size"]) for room in ROOMS.values()}), 6)
+    def test_no_softlock_progression(self):
+        powers, keys, defeated, unlocked, reached = set(),set(),set(),set(),{WORLD["start"]}
+        for _ in range(50):
+            old = (len(powers),len(keys),len(defeated),len(unlocked),len(reached))
+            for rid in list(reached):
+                room=ROOMS[rid]
+                boss=room.get("boss")
+                if boss:
+                    defeated.add(boss)
+                    if WORLD["bosses"][boss]["power"]:
+                        powers.add(WORLD["bosses"][boss]["power"])
+                for key in room.get("keys", []):
+                    if not key.get("boss") or key["boss"] in defeated:
+                        keys.add(key["id"])
+                for terminal in room.get("terminals", []):
+                    item=WORLD["terminals"][terminal["id"]]
+                    if item["key"] in keys:
+                        unlocked.add(item["unlock"])
+                for door in room["doors"]:
+                    if set(door.get("need",[])) <= powers | unlocked:
+                        reached.add(door["to"])
+            if old == (len(powers),len(keys),len(defeated),len(unlocked),len(reached)):
+                break
+        self.assertEqual(reached,set(ROOMS))
+        self.assertEqual(defeated,set(WORLD["bosses"]))
+        self.assertEqual(unlocked, {t["unlock"] for t in WORLD["terminals"].values()})
+        self.assertEqual(powers,{"double_jump","morph","ice_armor","wall_break"})
+        self.assertFalse(powers & unlocked)
+    def test_large_room_platforming_contract(self):
+        horizontal=ROOMS["A04"]; vertical=ROOMS["B05"]
+        self.assertGreaterEqual(horizontal["size"][0],3*1280)
+        self.assertGreaterEqual(vertical["size"][1],2*720)
+        segments=horizontal["floor_segments"]
+        self.assertTrue(all(0 <= nxt[0]-(prev[0]+prev[1]) <= 165 for prev,nxt in zip(segments,segments[1:])))
+        ordered=sorted(vertical["platforms"],key=lambda p:-p[1])
+        for low,high in zip(ordered,ordered[1:]):
+            self.assertLessEqual(low[1]-high[1],125)
+            gap=max(high[0]-(low[0]+low[2]),low[0]-(high[0]+high[2]),0)
+            self.assertLessEqual(gap,100)
+    def test_unique_ids(self):
+        for kind in ("archives","keys","upgrades"):
+            ids=[item["id"] for r in ROOMS.values() for item in r.get(kind,[])]
+            self.assertEqual(len(ids),len(set(ids)))
+        self.assertEqual(len({t["key"] for t in WORLD["terminals"].values()}),4)
+    def test_named_canon_bosses(self):
+        self.assertEqual(WORLD["bosses"]["aeralith"]["power"],"double_jump")
+        self.assertEqual(WORLD["bosses"]["kerak"]["power"],"morph")
+        self.assertEqual(WORLD["bosses"]["echo"]["power"],"")
+        self.assertGreaterEqual(len([r for r in ROOMS.values() if r.get("secret")]),2)
+        self.assertTrue(all(sum(r["biome"]==b for r in ROOMS.values())>=4 for b in WORLD["biomes"]))
+
+if __name__ == "__main__":
+    unittest.main()

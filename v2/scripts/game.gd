@@ -1,0 +1,1051 @@
+extends Node2D
+# Entire gameplay loop; room geometry and gates are supplied by data/world.json.
+
+const W := 1280.0
+const H := 720.0
+const FLOOR := 660.0
+const MAIN_FONT := "Noto Sans"
+const SAVE_PATH := "user://orpheus-v2-campaign.json"
+var world_size := Vector2(1280,720)
+var floor_y := 660.0
+var camera: Camera2D
+var audio_muted:=false
+var audio_ambient: AudioStreamPlayer
+var audio_fx: Array[AudioStreamPlayer]=[]
+var audio_cache: Dictionary={}
+var audio_index:=0
+var current_ambient:=""
+var save_path := SAVE_PATH
+var world: Dictionary
+var run: RunState
+var room_id := "A01"
+var room: Dictionary
+var biome: Dictionary
+var accent := Color("#63DFD8")
+var terrain := Color("#233F49")
+var darkness := Color("#10232D")
+var background: Texture2D
+var bg_cache: Dictionary = {}
+var terrain_cache: Dictionary = {}
+var terrain_texture: Texture2D
+var icon_cache: Dictionary = {}
+var player: ExpeditionPlayer
+var enemies: Array[NereideEnemy] = []
+var projectiles: Array[Dictionary] = []
+var particles: Array[Dictionary] = []
+var solids: Array[Rect2] = []
+var level: Node2D
+var world_clock := 0.0
+var hud: CanvasLayer
+var overlay: Control
+var overlay_box: VBoxContainer
+var overlay_panel: PanelContainer
+var overlay_shade: ColorRect
+var title_label: Label
+var gameplay_hud_nodes: Array[Control]=[]
+var mission_label: Label
+var info_label: Label
+var hpbar: ProgressBar
+var enbar: ProgressBar
+var bossbar: ProgressBar
+var boss_label: Label
+var prompt_label: Label
+var toast_label: Label
+var toast_time := 0.0
+var mode := "menu"
+var toast_text := ""
+var screen_flash := 0.0
+var target_interaction: Dictionary = {}
+var font := ThemeDB.fallback_font
+
+func _ready() -> void:
+	_setup_inputs()
+	world=WorldData.load_world()
+	if world.is_empty():
+		push_error("ORPHEUS: data/world.json invalid")
+		return
+	run=RunState.new()
+	level=Node2D.new()
+	add_child(level)
+	player=ExpeditionPlayer.new()
+	player.game=self
+	add_child(player)
+	player.state=run
+	camera=Camera2D.new()
+	add_child(camera)
+	camera.enabled=true
+	camera.make_current()
+	_setup_audio()
+	_build_hud()
+	_enter_room(world["start"],"",Vector2.ZERO)
+	_show_menu()
+
+# Original environmental sound design; optional, low default volume.
+func _setup_audio() -> void:
+	if DisplayServer.get_name()=="headless":
+		audio_muted=true
+	audio_ambient=AudioStreamPlayer.new()
+	audio_ambient.volume_db=-28.0
+	add_child(audio_ambient)
+	for i in range(5):
+		var fx:=AudioStreamPlayer.new()
+		fx.volume_db=-23.0
+		add_child(fx)
+		audio_fx.append(fx)
+
+func _audio_stream(name: String) -> AudioStream:
+	if not audio_cache.has(name):
+		var path:="res://assets/audio/"+name+".wav"
+		audio_cache[name]=load(path) as AudioStream if ResourceLoader.exists(path) else null
+	return audio_cache[name] as AudioStream
+
+func _play_ambient(name: String) -> void:
+	if audio_ambient==null:
+		return
+	if current_ambient==name:
+		return
+	current_ambient=name
+	audio_ambient.stop()
+	var source:=_audio_stream(name)
+	if source is AudioStreamWAV:
+		var looped:AudioStreamWAV=source.duplicate() as AudioStreamWAV
+		looped.loop_mode=AudioStreamWAV.LOOP_FORWARD
+		looped.loop_begin=0
+		looped.loop_end=int(looped.get_length()*looped.mix_rate)
+		audio_ambient.stream=looped
+	else:
+		audio_ambient.stream=source
+	if not audio_muted and audio_ambient.stream!=null:
+		audio_ambient.play()
+
+func play_sfx(name: String) -> void:
+	if audio_muted or audio_fx.is_empty():
+		return
+	var source:=_audio_stream(name)
+	if source==null:
+		return
+	var fx:=audio_fx[audio_index%audio_fx.size()]
+	audio_index+=1
+	fx.stream=source
+	fx.play()
+
+func _toggle_audio() -> void:
+	audio_muted=not audio_muted
+	if audio_muted:
+		audio_ambient.stop()
+		for fx: AudioStreamPlayer in audio_fx:
+			fx.stop()
+	elif audio_ambient.stream!=null:
+		audio_ambient.play()
+	_show_toast("AUDIO COUPÉ" if audio_muted else "AUDIO ACTIF",2)
+	if mode=="menu":
+		_show_menu()
+
+func _setup_inputs() -> void:
+	var binds: Dictionary = {
+		"move_left":[KEY_LEFT,KEY_A,KEY_Q], "move_right":[KEY_RIGHT,KEY_D],
+		"jump":[KEY_SPACE], "fire":[KEY_F,KEY_J],
+		"interact":[KEY_E], "dash":[KEY_CTRL,KEY_K],
+		"run":[KEY_SHIFT], "morph":[KEY_M], "charge":[KEY_C],
+		"missile":[KEY_R], "aim_up":[KEY_UP,KEY_W,KEY_Z],
+		"aim_down":[KEY_DOWN,KEY_S], "pause":[KEY_ESCAPE],
+		"map":[KEY_TAB], "codex":[KEY_I], "mute":[KEY_V]
+	}
+	for action: String in binds:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action)
+		for physical: int in binds[action]:
+			var event := InputEventKey.new()
+			event.physical_keycode=physical
+			InputMap.action_add_event(action,event)
+	var joy: Dictionary = {"jump":JOY_BUTTON_A,"fire":JOY_BUTTON_X,"interact":JOY_BUTTON_Y,
+		"dash":JOY_BUTTON_B,"morph":JOY_BUTTON_LEFT_SHOULDER,"missile":JOY_BUTTON_RIGHT_SHOULDER,
+		"charge":JOY_BUTTON_RIGHT_STICK,"map":JOY_BUTTON_BACK,"pause":JOY_BUTTON_START,
+		"move_left":JOY_BUTTON_DPAD_LEFT,"move_right":JOY_BUTTON_DPAD_RIGHT,
+		"aim_up":JOY_BUTTON_DPAD_UP,"aim_down":JOY_BUTTON_DPAD_DOWN}
+	for action: String in joy:
+		var event := InputEventJoypadButton.new()
+		event.button_index=joy[action]
+		InputMap.action_add_event(action,event)
+	for pair: Array in [["move_left",JOY_AXIS_LEFT_X,-1.0],["move_right",JOY_AXIS_LEFT_X,1.0],["aim_up",JOY_AXIS_LEFT_Y,-1.0],["aim_down",JOY_AXIS_LEFT_Y,1.0]]:
+		var motion:=InputEventJoypadMotion.new()
+		motion.axis=int(pair[1])
+		motion.axis_value=float(pair[2])
+		InputMap.action_add_event(pair[0],motion)
+
+func _new_run() -> void:
+	run=RunState.new()
+	player.state=run
+	player.heal_full()
+	_enter_room(world["start"],"",Vector2.ZERO)
+	_set_play()
+	_show_toast("MISSION REÇUE  /  NÉRÉIDE-7 — Retrouvez les traces de l'expédition.",5)
+	_save()
+
+func _continue_run() -> void:
+	var loaded:=RunState.new()
+	if not loaded.load_from_disk(world,save_path):
+		_show_toast("Sauvegarde introuvable ou invalide.",4)
+		return
+	run=loaded
+	player.state=run
+	player.heal_full()
+	_enter_room(run.checkpoint,"",run.checkpoint_pos)
+	_set_play()
+	_show_toast("Sauvegarde reprise",3)
+
+func _save() -> void:
+	if not run.save_to_disk(save_path):
+		_show_toast("Sauvegarde impossible sur ce disque.",4)
+
+func _enter_room(next: String, from: String, exact: Vector2) -> void:
+	if not world["rooms"].has(next):
+		push_error("Unknown room: "+next)
+		return
+	for child: Node in level.get_children():
+		level.remove_child(child)
+		child.queue_free()
+	for enemy: NereideEnemy in enemies:
+		if is_instance_valid(enemy):
+			remove_child(enemy)
+			enemy.queue_free()
+	enemies.clear()
+	solids.clear()
+	projectiles.clear()
+	particles.clear()
+	room_id=next
+	room=world["rooms"][room_id]
+	world_size=WorldData.to_vec(room.get("size",[1280,720]))
+	floor_y=world_size.y-60.0
+	biome=world["biomes"][room["biome"]]
+	accent=WorldData.color_hex(biome["accent"])
+	terrain=WorldData.color_hex(biome["terrain"])
+	darkness=WorldData.color_hex(biome["dark"])
+	var biome_id: String=room["biome"]
+	if not bg_cache.has(biome_id):
+		var path:="res://assets/backgrounds/"+biome_id+".webp"
+		bg_cache[biome_id]=load(path) as Texture2D if ResourceLoader.exists(path) else null
+	background=bg_cache[biome_id] as Texture2D
+	if not terrain_cache.has(biome_id):
+		var texture_path:="res://assets/terrain/"+biome_id+".svg"
+		terrain_cache[biome_id]=load(texture_path) as Texture2D if ResourceLoader.exists(texture_path) else null
+	terrain_texture=terrain_cache[biome_id] as Texture2D
+	_play_ambient(biome_id)
+	var segments:Array=room.get("floor_segments",[[0,world_size.x]])
+	for part:Array in segments:
+		_add_platform(Rect2(float(part[0]),floor_y,float(part[1]),world_size.y-floor_y))
+	for raw: Array in room.get("platforms",[]):
+		_add_platform(Rect2(float(raw[0]),float(raw[1]),float(raw[2]),float(raw[3])))
+	# World boundaries do not have decorative hitboxes.
+	_add_boundary(Rect2(-24,0,24,world_size.y))
+	_add_boundary(Rect2(world_size.x,0,24,world_size.y))
+	_add_boundary(Rect2(0,-24,world_size.x,24))
+	for spec: Dictionary in room.get("enemies",[]):
+		_spawn_enemy(spec)
+	var boss_id: String=room.get("boss","")
+	if boss_id!="" and not run.bosses.has(boss_id):
+		var spec: Dictionary=world["bosses"][boss_id].duplicate()
+		spec["x"]=world_size.x*.56
+		spec["y"]=floor_y-200 if spec.get("type","")=="flying" else floor_y-22
+		_spawn_enemy(spec,boss_id)
+	var pos:=WorldData.to_vec(room["spawn"])
+	if exact!=Vector2.ZERO:
+		pos=exact
+	elif from!="":
+		for door: Dictionary in room.get("doors",[]):
+			if door["to"]==from:
+				pos=Vector2(clampf(float(door["x"])+(48 if float(door["x"])<640 else -48),45,world_size.x-45),float(door["y"]))
+				break
+	player.reset_for_room(pos)
+	_update_camera(0.0,true)
+	run.visited[room_id]=true
+	screen_flash=.22
+	queue_redraw()
+	_update_hud()
+
+func _add_platform(rect: Rect2) -> void:
+	solids.append(rect)
+	_add_boundary(rect)
+
+func _add_boundary(rect: Rect2) -> void:
+	var body:=StaticBody2D.new()
+	body.collision_layer=1
+	body.collision_mask=0
+	body.position=rect.get_center()
+	var shape:=RectangleShape2D.new()
+	shape.size=rect.size
+	var c:=CollisionShape2D.new()
+	c.shape=shape
+	body.add_child(c)
+	level.add_child(body)
+
+func _spawn_enemy(spec: Dictionary,boss_id: String="") -> void:
+	var e:=NereideEnemy.new()
+	e.configure(spec,self,boss_id)
+	add_child(e)
+	enemies.append(e)
+
+func fire_player(pos: Vector2,dir: Vector2,damage: int,color: Color,radius: float,speed: float) -> void:
+	projectiles.append({"pos":pos,"prev":pos,"vel":dir.normalized()*speed,"damage":damage,"color":color,"r":radius,"life":1.25,"enemy":false})
+	spawn_effect(pos,color,4)
+	play_sfx("fire")
+
+func fire_enemy(pos: Vector2,dir: Vector2,damage: int,color: Color,radius: float) -> void:
+	projectiles.append({"pos":pos,"prev":pos,"vel":dir.normalized()*330.0,"damage":damage,"color":color,"r":radius,"life":3.0,"enemy":true})
+	spawn_effect(pos,color,4)
+
+func enemy_defeated(enemy: NereideEnemy) -> void:
+	spawn_effect(enemy.hit_rect().get_center(),enemy.tint,35 if enemy.boss else 12)
+	player.energy=minf(100,player.energy+15)
+	if not enemy.boss:
+		player.health=mini(run.max_health,player.health+5)
+		return
+	var spec: Dictionary=world["bosses"][enemy.id]
+	if run.grant_boss(enemy.id,spec):
+		play_sfx("unlock")
+		player.heal_full()
+		_show_toast(spec["line"],6)
+		_save()
+		if run.won:
+			_show_ending()
+
+func player_hurt(pos: Vector2,remaining: int) -> void:
+	screen_flash=.15
+	play_sfx("hurt")
+	spawn_effect(pos-Vector2(0,20),Color("#FA736E"),12)
+	if remaining<=0:
+		_show_death()
+
+func spawn_effect(pos: Vector2,color: Color,count: int) -> void:
+	for i in range(count):
+		if particles.size() >= 230:
+			break
+		var d:=Vector2.from_angle(randf()*TAU)*randf_range(45,180)
+		var life:=randf_range(.15,.43)
+		particles.append({"pos":pos,"vel":d,"life":life,"max":life,"color":color,"size":randf_range(1.5,4.0)})
+
+func _update_camera(dt: float,snap: bool=false) -> void:
+	if camera==null:
+		return
+	var desired:=player.position+Vector2(player.face*64,-125)
+	# If the room is smaller than the viewport, center it. Otherwise clamp to real room bounds.
+	var min_x:=minf(W*.5,world_size.x*.5)
+	var max_x:=maxf(world_size.x-W*.5,world_size.x*.5)
+	var min_y:=minf(H*.5,world_size.y*.5)
+	var max_y:=maxf(world_size.y-H*.5,world_size.y*.5)
+	desired.x=clampf(desired.x,min_x,max_x)
+	desired.y=clampf(desired.y,min_y,max_y)
+	camera.position=desired if snap else camera.position.lerp(desired,1.0-exp(-dt*8.0))
+	camera.offset=Vector2.ZERO if snap else Vector2(sin(world_clock*85.0),cos(world_clock*77.0))*screen_flash*12
+
+func _physics_process(dt: float) -> void:
+	if world.is_empty():
+		return
+	world_clock+=dt
+	screen_flash=maxf(0,screen_flash-dt)
+	toast_time=maxf(0,toast_time-dt)
+	toast_label.visible=toast_time>0
+	toast_label.modulate.a=minf(1.0,toast_time*2.0)
+	if mode=="play":
+		player.step(dt)
+		_hazard_step()
+		for enemy: NereideEnemy in enemies:
+			if enemy.hp>0 and mode=="play":
+				enemy.step(dt,player)
+		if mode=="play":
+			_step_projectiles(dt)
+			_interaction()
+		_step_particles(dt)
+		_update_camera(dt)
+	_update_hud()
+	queue_redraw()
+
+func _step_projectiles(dt: float) -> void:
+	for i in range(projectiles.size()-1,-1,-1):
+		var p: Dictionary=projectiles[i]
+		var old: Vector2=p["pos"]
+		var v: Vector2=p["vel"]
+		var new_pos: Vector2=old+v*dt
+		p["prev"]=old
+		p["pos"]=new_pos
+		p["life"]=float(p["life"])-dt
+		var dead: bool=p["life"]<=0 or new_pos.x<0 or new_pos.x>world_size.x or new_pos.y<0 or new_pos.y>world_size.y
+		for rect: Rect2 in solids:
+			if rect.has_point(new_pos):
+				dead=true
+				break
+		if not dead:
+			var radius: float=p["r"]
+			var hit:=Rect2(new_pos-Vector2.ONE*radius,Vector2.ONE*radius*2.0)
+			if bool(p["enemy"]):
+				if hit.intersects(player.hit_rect()):
+					player.damage(int(p["damage"]),old.x)
+					dead=true
+			else:
+				for enemy: NereideEnemy in enemies:
+					if enemy.hp>0 and hit.intersects(enemy.hit_rect()):
+						enemy.take_hit(int(p["damage"]))
+						dead=true
+						break
+		if dead:
+			spawn_effect(new_pos,p["color"],4)
+			projectiles.remove_at(i)
+
+func movement_multiplier(rect: Rect2) -> float:
+	for hazard: Dictionary in room.get("hazards",[]):
+		var raw:Array=hazard["rect"]
+		var area:=Rect2(float(raw[0]),float(raw[1]),float(raw[2]),float(raw[3]))
+		if hazard["kind"]=="water" and area.intersects(rect):
+			return .64
+	return 1.0
+
+func _hazard_step() -> void:
+	for hazard: Dictionary in room.get("hazards",[]):
+		var raw:Array=hazard["rect"]
+		var area:=Rect2(float(raw[0]),float(raw[1]),float(raw[2]),float(raw[3]))
+		if not area.intersects(player.hit_rect()):
+			continue
+		var kind:String=hazard["kind"]
+		if kind=="water" or (kind=="cold" and run.has("ice_armor")):
+			continue
+		# Steam and energy pulses have cyclic safe intervals.
+		if kind in ["steam","pulse"] and fmod(world_clock,2.4)>1.05:
+			continue
+		player.damage(int(hazard.get("damage",8)),area.get_center().x)
+
+func _step_particles(dt: float) -> void:
+	for i in range(particles.size()-1,-1,-1):
+		var p: Dictionary=particles[i]
+		p["pos"]+=p["vel"]*dt
+		p["vel"]*=pow(.15,dt)
+		p["life"]-=dt
+		if p["life"]<=0:
+			particles.remove_at(i)
+
+func _objects() -> Array[Dictionary]:
+	var list: Array[Dictionary]=[]
+	for kind: String in ["doors","keys","terminals","archives","upgrades"]:
+		for item: Dictionary in room.get(kind,[]):
+			if kind=="keys" and (run.keys.has(item["id"]) or (item.has("boss") and not run.bosses.has(item["boss"]))):
+				continue
+			if kind=="upgrades" and run.upgrades.has(item["id"]):
+				continue
+			list.append({"kind":kind,"item":item,"pos":Vector2(float(item["x"]),float(item["y"]))})
+	if room.has("checkpoint"):
+		list.append({"kind":"checkpoint","item":{},"pos":WorldData.to_vec(room["checkpoint"])})
+	return list
+
+func _interaction() -> void:
+	target_interaction={}
+	var best:=104.0
+	for obj: Dictionary in _objects():
+		var p: Vector2=obj["pos"]
+		var d:=player.position.distance_to(p)
+		if d<best:
+			target_interaction=obj
+			best=d
+	prompt_label.text=""
+	if target_interaction.is_empty():
+		return
+	var kind: String=target_interaction["kind"]
+	var item: Dictionary=target_interaction["item"]
+	var line: String=""
+	match kind:
+		"doors":
+			line=item["label"]
+			if not run.meets(item.get("need",[])):
+				line+="  /  VERROUILLÉ : "+_requirements(item.get("need",[]))
+			elif item.get("mode","")=="morph" and not player.morphed:
+				line+="  /  Activez M (morphose)"
+		"keys":
+			line="Récupérer "+item["id"]
+		"terminals":
+			var t: Dictionary=world["terminals"][item["id"]]
+			line=t["name"]+("  /  ACTIVE" if run.has(t["unlock"]) else "")
+		"archives":
+			line="Lire "+item["title"]
+		"upgrades":
+			line="Intégrer module de santé"
+		"checkpoint":
+			line="Synchroniser / soigner / sauvegarder"
+	prompt_label.text="[E] / [Y]   "+line
+	if Input.is_action_just_pressed("interact"):
+		_do_interaction(kind,item)
+
+func _do_interaction(kind: String,item: Dictionary) -> void:
+	match kind:
+		"doors":
+			if not run.meets(item.get("need",[])):
+				_show_toast("Accès refusé : "+_requirements(item.get("need",[])),3)
+				return
+			if item.get("mode","")=="morph" and not player.morphed:
+				_show_toast("Activez la morphose avec M pour passer.",3)
+				return
+			if item.get("mode","")=="wall":
+				spawn_effect(player.position-Vector2(0,22),accent,24)
+			var old:=room_id
+			_enter_room(item["to"],old,Vector2.ZERO)
+			_show_toast(biome["name"]+"  //  "+room["name"],2.5)
+		"keys":
+			run.keys[item["id"]]=true
+			play_sfx("unlock")
+			_show_toast("CLÉ ACQUISE : "+item["id"],3)
+			_save()
+		"terminals":
+			var t: Dictionary=world["terminals"][item["id"]]
+			if run.has(t["unlock"]):
+				_show_toast(t["name"]+" déjà active",2)
+			elif run.activate_terminal(item["id"],t):
+				play_sfx("unlock")
+				player.missile_charge=4
+				_show_toast("TERMINAL ACTIF : "+t["name"],4)
+				_save()
+			else:
+				_show_toast("Clé requise : "+t["key"],3)
+		"archives":
+			run.archives[item["id"]]=true
+			play_sfx("archive")
+			_save()
+			_show_archive(item)
+		"upgrades":
+			if run.collect_upgrade(item["id"],int(item["amount"])):
+				play_sfx("unlock")
+				player.heal_full()
+				_show_toast("MODULE INTÉGRÉ  +"+str(item["amount"])+" SANTÉ MAX",4)
+				_save()
+		"checkpoint":
+			run.checkpoint=room_id
+			run.checkpoint_pos=WorldData.to_vec(room["checkpoint"])
+			player.heal_full()
+			_save()
+			_show_toast("SYNCHRONISATION OK  /  SAUVEGARDE",3)
+
+func _requirements(needs: Array) -> String:
+	var names: Dictionary={"morph":"Morphose","double_jump":"Double saut","elevators":"Ascenseurs","portals":"Portails","missiles":"Armurerie","ice_armor":"Armure cryostable","wall_break":"Brise-paroi","charged_plasma":"Plasma chargé"}
+	var missing:=PackedStringArray()
+	for flag: String in needs:
+		if not run.has(flag):
+			missing.append(names.get(flag,flag))
+	return ", ".join(missing)
+
+# ----- HUD / menus (CanvasLayer, all in design resolution) -----
+func _label(text: String,size: int,color: Color=Color("#E3F7F1")) -> Label:
+	var label:=Label.new()
+	label.text=text
+	label.add_theme_font_size_override("font_size",size)
+	label.add_theme_color_override("font_color",color)
+	return label
+
+func _style(bg: Color,border: Color=Color("#365669")) -> StyleBoxFlat:
+	var s:=StyleBoxFlat.new()
+	s.bg_color=bg
+	s.border_color=border
+	s.set_border_width_all(1)
+	s.set_corner_radius_all(3)
+	s.content_margin_left=12
+	s.content_margin_right=12
+	s.content_margin_top=8
+	s.content_margin_bottom=8
+	return s
+
+func _bar(color: Color,max_val: float) -> ProgressBar:
+	var b:=ProgressBar.new()
+	b.max_value=max_val
+	b.value=max_val
+	b.show_percentage=false
+	b.custom_minimum_size=Vector2(200,9)
+	b.add_theme_stylebox_override("background",_style(Color("#142635"),Color("#3A596A")))
+	b.add_theme_stylebox_override("fill",_style(color,color))
+	return b
+
+func _build_hud() -> void:
+	hud=CanvasLayer.new()
+	add_child(hud)
+	var top:=PanelContainer.new()
+	top.position=Vector2(22,16)
+	top.size=Vector2(352,94)
+	top.add_theme_stylebox_override("panel",_style(Color("#102531BA")))
+	hud.add_child(top)
+	gameplay_hud_nodes.append(top)
+	var vb:=VBoxContainer.new()
+	top.add_child(vb)
+	title_label=_label("ORPHEUS // SUIT TELEMETRY",15,Color("#96F4E2"))
+	title_label.clip_text=true
+	title_label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	vb.add_child(title_label)
+	hpbar=_bar(Color("#71DFC9"),100)
+	enbar=_bar(Color("#F1BC76"),100)
+	vb.add_child(hpbar)
+	vb.add_child(enbar)
+	info_label=_label("100 PV / 100 ÉNERGIE",12)
+	vb.add_child(info_label)
+	var right:=PanelContainer.new()
+	right.position=Vector2(906,16)
+	right.size=Vector2(352,88)
+	right.add_theme_stylebox_override("panel",_style(Color("#102531BA")))
+	hud.add_child(right)
+	gameplay_hud_nodes.append(right)
+	mission_label=_label("",14)
+	mission_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	right.add_child(mission_label)
+	boss_label=_label("",20,Color("#F6D6C0"))
+	boss_label.position=Vector2(400,106)
+	boss_label.size=Vector2(480,25)
+	boss_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	hud.add_child(boss_label)
+	bossbar=_bar(Color("#EA98C9"),100)
+	bossbar.position=Vector2(420,132)
+	bossbar.size=Vector2(440,12)
+	hud.add_child(bossbar)
+	prompt_label=_label("",18,Color("#F4EBD0"))
+	prompt_label.position=Vector2(230,594)
+	prompt_label.size=Vector2(820,44)
+	prompt_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	prompt_label.add_theme_color_override("font_shadow_color",Color.BLACK)
+	prompt_label.add_theme_constant_override("shadow_offset_x",2)
+	prompt_label.add_theme_constant_override("shadow_offset_y",2)
+	hud.add_child(prompt_label)
+	toast_label=_label("",18,Color("#A9FAE7"))
+	toast_label.position=Vector2(180,169)
+	toast_label.size=Vector2(920,52)
+	toast_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	toast_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	toast_label.add_theme_color_override("font_outline_color",Color("#101D2B"))
+	toast_label.add_theme_constant_override("outline_size",6)
+	hud.add_child(toast_label)
+	var controls:=_label("← → / Q D  DÉPLACER    ESPACE  SAUT    F  PLASMA    E  INTERAGIR    TAB  CARTE    I  ARCHIVES    ESC  PAUSE",13,Color("#B0C7CA"))
+	controls.position=Vector2(165,684)
+	controls.size=Vector2(970,22)
+	controls.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	hud.add_child(controls)
+	gameplay_hud_nodes.append(controls)
+	overlay=Control.new()
+	overlay.mouse_filter=Control.MOUSE_FILTER_STOP
+	hud.add_child(overlay)
+	overlay.size=Vector2(W,H)
+	overlay_shade=ColorRect.new()
+	overlay_shade.color=Color("#08131ED8")
+	overlay_shade.size=Vector2(W,H)
+	overlay.add_child(overlay_shade)
+	overlay_panel=PanelContainer.new()
+	overlay_panel.position=Vector2(260,105)
+	overlay_panel.size=Vector2(760,510)
+	overlay_panel.add_theme_stylebox_override("panel",_style(Color("#132935EC"),Color("#5F9DA8")))
+	overlay.add_child(overlay_panel)
+	var scroll:=ScrollContainer.new()
+	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	overlay_panel.add_child(scroll)
+	overlay_box=VBoxContainer.new()
+	overlay_box.custom_minimum_size=Vector2(710,0)
+	overlay_box.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	overlay_box.add_theme_constant_override("separation",10)
+	scroll.add_child(overlay_box)
+
+func _update_hud() -> void:
+	if hud==null or player==null:
+		return
+	for control:Control in gameplay_hud_nodes:
+		control.visible=mode not in ["menu","controls"]
+	title_label.text="ORPHEUS   //   "+room_id+"   •   "+room["name"]
+	hpbar.max_value=run.max_health
+	hpbar.value=player.health
+	enbar.value=player.energy
+	info_label.text="%d/%d PV  •  %d ÉNERGIE   •  %d MISSILES   •  %d/4 MODULES" % [player.health,run.max_health,int(player.energy),player.missile_charge if run.has("missiles") else 0,run.powers.size()]
+	mission_label.text=biome["name"]+"\n"+_mission()
+	var boss:NereideEnemy=null
+	for e: NereideEnemy in enemies:
+		if e.boss and e.hp>0:
+			boss=e
+			break
+	boss_label.visible=boss!=null and mode=="play"
+	bossbar.visible=boss_label.visible
+	if boss!=null:
+		boss_label.text=boss.display_name
+		bossbar.max_value=boss.max_hp
+		bossbar.value=boss.hp
+	if mode!="play":
+		prompt_label.text=""
+
+func _mission() -> String:
+	if run.won:
+		return "Signal apaisé / exploration libre"
+	if not run.has("double_jump"):
+		return "Explorer la station / Confinement"
+	if not run.has("elevators"):
+		return "Récupérer clé A / activer l'ascenseur"
+	if not run.has("morph"):
+		return "Traverser le Nacre / trouver Kérak"
+	if not run.has("portals"):
+		return "Rétablir les portails"
+	if not run.has("ice_armor"):
+		return "Cryostase / trouver Iskra"
+	if not run.has("wall_break"):
+		return "Explorer la faille vitrifiée"
+	if not run.has("charged_plasma"):
+		return "Retrouver la clé D et la console"
+	return "Atteindre le cœur du Réseau"
+
+func _show_toast(text: String,secs: float) -> void:
+	toast_text=text
+	toast_label.text=text
+	toast_label.modulate.a=1.0
+	toast_time=secs
+	toast_label.visible=true
+
+func _clear_overlay(next: String,title: String,kicker: String) -> void:
+	mode=next
+	for c: Node in overlay_box.get_children():
+		overlay_box.remove_child(c)
+		c.queue_free()
+	overlay.visible=true
+	var cinema:=next=="menu"
+	overlay_shade.color=Color("#08131E7A" if cinema else "#08131ED8")
+	overlay_panel.position=Vector2(72,113) if cinema else Vector2(260,105)
+	overlay_panel.size=Vector2(630,490) if cinema else Vector2(760,510)
+	overlay_box.custom_minimum_size=Vector2(568 if cinema else 710,0)
+	overlay_panel.add_theme_stylebox_override("panel",_style(Color("#102632DC" if cinema else "#132935EC"),Color("#5F9DA8")))
+	var small:=_label(kicker,15,Color("#87DED6"))
+	overlay_box.add_child(small)
+	var big:=_label(title,36,Color("#E8F4EA"))
+	big.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	overlay_box.add_child(big)
+	var sep:=HSeparator.new()
+	overlay_box.add_child(sep)
+
+func _paragraph(text: String,size: int=20) -> void:
+	var l:=_label(text,size,Color("#D7E5E3"))
+	l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	overlay_box.add_child(l)
+
+func _button(text: String,fn: Callable,disabled: bool=false) -> void:
+	var b:=Button.new()
+	b.text=text
+	b.disabled=disabled
+	b.custom_minimum_size=Vector2(0,42)
+	b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	b.add_theme_font_size_override("font_size",19)
+	b.add_theme_stylebox_override("normal",_style(Color("#173B49"),Color("#426C7A")))
+	b.add_theme_stylebox_override("hover",_style(Color("#245567"),Color("#83E4D6")))
+	b.add_theme_stylebox_override("focus",_style(Color("#1C4657"),Color("#ACFFF1")))
+	b.pressed.connect(fn)
+	overlay_box.add_child(b)
+	if overlay_box.get_child_count()==5 and not disabled:
+		b.grab_focus()
+
+func _set_play() -> void:
+	mode="play"
+	overlay.visible=false
+	_update_hud()
+
+func _show_menu() -> void:
+	_clear_overlay("menu","O R P H E U S","NÉRÉIDE-7    //    LOST SIGNAL    //    V2 ALPHA")
+	_paragraph("Le dernier signal a précédé la catastrophe.\nUne mission de secours devient une enquête sur le Réseau.",21)
+	_button("Nouvelle mission",_new_run)
+	_button("Continuer la mission",_continue_run,not FileAccess.file_exists(save_path))
+	_button("Commandes et systèmes",_show_controls)
+	_button("Audio : coupé" if audio_muted else "Audio : actif",_toggle_audio)
+	_button("Quitter",func(): get_tree().quit())
+
+func _show_controls() -> void:
+	_clear_overlay("controls","Commandes","DOSSIER D'EXPÉDITION")
+	_paragraph("Clavier : flèches ou Q/D (A/D) pour avancer, Espace pour sauter, Maj pour courir. F : plasma, Z / ↑ : viser haut, S / ↓ : viser bas en l'air. Ctrl/K : dash. E : interaction. M : morphose débloquée, R : missile débloqué, C maintenu puis relâché : plasma chargé. TAB : carte, I : archives, V : audio, Échap : pause.",18)
+	_paragraph("Manette : stick gauche / croix, A : saut, X : tir, Y : interaction, B : dash, LB : morphose, RB : missile, clic stick droit : charge. Start : pause, Back : carte.",18)
+	_paragraph("Les checkpoints soignent et sauvegardent. Les modules et clés sont persistés immédiatement. Les créatures ordinaires réapparaissent au retour dans une salle.",18)
+	_button("Menu principal",_show_menu)
+
+func _show_pause() -> void:
+	_clear_overlay("pause","Mission suspendue","RELAIS ARGOS")
+	_button("Reprendre",_set_play)
+	_button("Carte des secteurs",_show_map)
+	_button("Archives collectées",_show_codex)
+	_button("Retour au menu (dernière sauvegarde)",_show_menu)
+
+func _show_death() -> void:
+	_clear_overlay("dead","Signal interrompu","ARMURE HORS SERVICE")
+	_paragraph("Votre mémoire d'expédition est synchronisée au dernier relais. Les modules acquis et les archives sauvegardées sont conservés.")
+	_button("Revenir au checkpoint",_continue_run)
+	_button("Menu principal",_show_menu)
+
+func _show_archive(item: Dictionary) -> void:
+	_clear_overlay("archive",item["title"],"ARCHIVE  /  "+item["author"])
+	_paragraph(item["body"],23)
+	_button("Fermer l'archive",_set_play)
+
+func _show_codex() -> void:
+	_clear_overlay("codex","Archives du Réseau","%d FRAGMENTS COLLECTÉS"%run.archives.size())
+	if run.archives.is_empty():
+		_paragraph("Aucune archive collectée. Les bornes lumineuses se consultent avec E.")
+	for rid: String in world["rooms"]:
+		for item: Dictionary in world["rooms"][rid].get("archives",[]):
+			if run.archives.has(item["id"]):
+				_paragraph(item["title"]+" — "+item["author"],18)
+				_paragraph(item["body"],16)
+	_button("Retour mission",_set_play)
+
+func _show_map() -> void:
+	_clear_overlay("map","Atlas de Néréide-7","%d / %d SALLES DÉCOUVERTES"%[run.visited.size(),world["rooms"].size()])
+	var map_view:=WorldMapView.new()
+	map_view.setup(world,run,room_id)
+	overlay_box.add_child(map_view)
+	var module_names: Dictionary = {"double_jump":"Double saut","morph":"Morphose","ice_armor":"Armure cryo","wall_break":"Brise-paroi"}
+	var labels:=PackedStringArray()
+	for flag: String in run.powers:
+		labels.append(module_names.get(flag,flag))
+	_paragraph("Modules : "+(", ".join(labels) if not labels.is_empty() else "Aucun")+"   /   Terminaux : "+str(run.terminals.size())+" sur "+str(world["terminals"].size()),14)
+	_button("Retour mission",_set_play)
+
+func _show_ending() -> void:
+	_clear_overlay("ending","Le silence retrouvé","TRANSMISSION FINALE  /  ARGOS")
+	_paragraph("Venn voulait maintenir une liaison permanente. Voss a tenté de la sectionner ; ARGOS a obéi au dernier protocole valide, MAINTENIR. Le Réseau gardait des empreintes d'expériences vécues — pas des personnes ressuscitées. L'avertissement répété était l'empreinte de Voss, piégée dans ce cycle.",21)
+	_paragraph("Vous interrompez la boucle sans effacer les souvenirs. Vous ne ramenez pas les disparus : vous leur rendez une fin. ARGOS revient au silence, Néréide-7 répond une dernière fois, puis les échos s'apaisent.",21)
+	_paragraph("%d archives • %d modules • %d salles découvertes"%[run.archives.size(),run.powers.size(),run.visited.size()],18)
+	_button("Explorer les secrets restants",_set_play)
+	_button("Menu principal",_show_menu)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("mute"):
+		_toggle_audio()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("pause"):
+		if mode=="play":
+			_show_pause()
+		elif mode in ["pause","map","codex","archive","ending"]:
+			_set_play()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("map") and mode in ["play","map"]:
+		if mode=="play":
+			_show_map()
+		else:
+			_set_play()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("codex") and mode in ["play","codex"]:
+		if mode=="play":
+			_show_codex()
+		else:
+			_set_play()
+		get_viewport().set_input_as_handled()
+
+# ----- original scene art / procedural fallback -----
+func _draw() -> void:
+	if world.is_empty() or room.is_empty():
+		return
+	draw_rect(Rect2(0,0,world_size.x,world_size.y),darkness)
+	if background!=null:
+		var size:=background.get_size()
+		# Reserve enough overscan for 10% parallax displacement across the
+		# entire room, including a long traversal or vertical shaft.
+		var travel:=Vector2(maxf(0.0,world_size.x-W),maxf(0.0,world_size.y-H))
+		var scale_factor:=maxf((W+140+travel.x*.20)/size.x,(H+100+travel.y*.20)/size.y)
+		var target:=size*scale_factor
+		var view_origin:=camera.position-Vector2(W,H)/2.0
+		var parallax:=view_origin*.90
+		draw_texture_rect(background,Rect2(parallax+(Vector2(W,H)-target)/2.0,target),false)
+		draw_rect(Rect2(0,0,world_size.x,world_size.y),Color(0.02,0.06,0.10,.30))
+	else:
+		_draw_fallback()
+	# Controlled bottom shadow rail and ground. Geometry is separate from background.
+	for rect: Rect2 in solids:
+		_draw_terrain(rect)
+	_draw_architecture()
+	_draw_hazards()
+	for obj: Dictionary in _objects():
+		_draw_object(obj)
+	for p: Dictionary in projectiles:
+		var pos: Vector2=p["pos"]
+		var prev: Vector2=p["prev"]
+		var c: Color=p["color"]
+		var r: float=p["r"]
+		draw_line(prev,pos,Color(c,.45),r*2.5,true)
+		draw_circle(pos,r*2.1,Color(c,.12))
+		draw_circle(pos,r,c)
+		draw_circle(pos,r*.5,Color("#F5FFF1"))
+	for p: Dictionary in particles:
+		var alpha: float=float(p["life"])/float(p["max"])
+		draw_circle(p["pos"],p["size"],Color(p["color"],alpha))
+	for i in range(28):
+		var x:=fmod(float(i)*97.1+world_clock*(5.0+float(i%3)*3.0),world_size.x)
+		var y:=fmod(float(i)*143.3+sin(world_clock*.4+i)*32.0,world_size.y-80)
+		draw_circle(Vector2(x,y),1.0+float(i%3)*.65,Color(accent,.13))
+	if screen_flash>0:
+		draw_rect(Rect2(0,0,world_size.x,world_size.y),Color(accent,screen_flash*.5))
+
+func _draw_fallback() -> void:
+	var bio: String=room["biome"]
+	for i in range(ceili(world_size.y/90.0)):
+		var y:=float(i)*90
+		draw_rect(Rect2(0,y,world_size.x,90),darkness.lightened(float(i)*.016))
+	for i in range(ceili(world_size.x/136.0)+1):
+		var x:=float(i)*136-30
+		var h:=250+float((i*71)%180)
+		if bio=="arrival":
+			draw_rect(Rect2(x+23,175,96,floor_y-175),darkness.lightened(.08))
+			draw_rect(Rect2(x+30,192,3,floor_y-200),accent.darkened(.68))
+			draw_rect(Rect2(x+38,260,55,3),accent.darkened(.48))
+		elif bio=="organic":
+			draw_colored_polygon(PackedVector2Array([Vector2(x,floor_y),Vector2(x+35,floor_y-h),Vector2(x+105,floor_y-h-44),Vector2(x+116,floor_y)]),darkness.lightened(.07))
+			draw_line(Vector2(x+43,floor_y),Vector2(x+74,floor_y-h),accent.darkened(.7),6,true)
+		elif bio=="cryo":
+			draw_colored_polygon(PackedVector2Array([Vector2(x,floor_y),Vector2(x+50,floor_y-h),Vector2(x+113,floor_y)]),darkness.lightened(.12))
+			draw_line(Vector2(x+50,floor_y-h),Vector2(x+78,floor_y-55),accent.darkened(.69),2,true)
+		else:
+			draw_circle(Vector2(x+58,370+sin(float(i))*70),55.0,Color(accent,.07))
+			draw_arc(Vector2(x+58,370+sin(float(i))*70),51.0,0,TAU,18,accent.darkened(.62),2,true)
+	draw_rect(Rect2(0,0,world_size.x,145),Color(0.02,0.04,0.07,.23))
+	draw_rect(Rect2(0,floor_y-70,world_size.x,70),Color(0.02,0.04,0.07,.21))
+
+func _draw_terrain(rect: Rect2) -> void:
+	var bio:String=room["biome"]
+	var x0:=rect.position.x
+	var y0:=rect.position.y
+	var y1:=rect.end.y
+	# Decorative supports are deliberately darker than collidable tops.
+	if y0<floor_y-35 and rect.size.x>40:
+		var support_color:=terrain.darkened(.45)
+		for fraction:float in [.22,.78]:
+			var x:=x0+rect.size.x*fraction
+			var depth:=minf(40.0,floor_y-y1-3.0)
+			if depth>8:
+				if bio=="arrival":
+					draw_colored_polygon(PackedVector2Array([Vector2(x-14,y1-1),Vector2(x+18,y1-1),Vector2(x+7,y1+depth),Vector2(x-4,y1+depth)]),support_color)
+					draw_line(Vector2(x-10,y1),Vector2(x+5,y1+depth-2),terrain.darkened(.2),2,true)
+				elif bio=="organic":
+					draw_line(Vector2(x,y1-1),Vector2(x+10,y1+depth*.75),support_color,7,true)
+					draw_line(Vector2(x,y1+9),Vector2(x-17,y1+depth),support_color,4,true)
+				elif bio=="cryo":
+					draw_colored_polygon(PackedVector2Array([Vector2(x-11,y1),Vector2(x+14,y1),Vector2(x+3,y1+depth)]),support_color)
+				else:
+					draw_line(Vector2(x-12,y1),Vector2(x+5,y1+depth*.5),support_color,5,true)
+					draw_line(Vector2(x+5,y1+depth*.5),Vector2(x+5,y1+depth),support_color,5,true)
+	draw_rect(rect,terrain.darkened(.38))
+	draw_rect(Rect2(x0,y0,rect.size.x,minf(11,rect.size.y)),terrain)
+	# Geometry's top edge is precise; the detailing sits inside collision.
+	draw_line(Vector2(x0,y0+.7),Vector2(rect.end.x,y0+.7),accent.lightened(.10),2,true)
+	draw_line(Vector2(x0+2,y0+7),Vector2(rect.end.x-2,y0+7),terrain.lightened(.2),1,true)
+	if terrain_texture!=null and rect.size.y>9:
+		draw_texture_rect(terrain_texture,Rect2(x0,y0+9,rect.size.x,rect.size.y-9),true,Color(1,1,1,.84))
+		if rect.size.y>24:
+			draw_line(Vector2(x0,y1-2),Vector2(rect.end.x,y1-2),darkness.lightened(.15),2)
+		return
+	var columns:=ceili(rect.size.x/58.0)
+	for i in range(columns):
+		var x:=x0+float(i)*58+8
+		if x+22>rect.end.x:
+			continue
+		var h:=minf(rect.size.y-12,32)
+		if bio=="arrival":
+			draw_colored_polygon(PackedVector2Array([Vector2(x,y0+11),Vector2(x+36,y0+11),Vector2(x+40,y0+17),Vector2(x+31,y0+11+h),Vector2(x,y0+11+h)]),terrain.darkened(.08))
+			draw_line(Vector2(x,y0+12),Vector2(x,y0+11+h),terrain.lightened(.08),1)
+			draw_circle(Vector2(x+5,y0+15),1.7,accent.darkened(.32))
+		elif bio=="organic":
+			var end:=Vector2(x+22,minf(y1-2,y0+21))
+			draw_line(Vector2(x,y0+8),end,accent.darkened(.58),2,true)
+			draw_line(end,Vector2(x+40,minf(y1-2,y0+13)),terrain.lightened(.24),2,true)
+			draw_circle(end,2.4,accent.darkened(.15))
+		elif bio=="cryo":
+			draw_colored_polygon(PackedVector2Array([Vector2(x,y0+9),Vector2(x+21,y0+10+h),Vector2(x+40,y0+9)]),terrain.lightened(.12))
+			draw_line(Vector2(x+21,y0+10+h),Vector2(x+27,y0+10),Color(accent,.4),1,true)
+		else:
+			draw_line(Vector2(x,y0+10),Vector2(x+14,minf(y1-2,y0+18)),accent.darkened(.44),2,true)
+			draw_line(Vector2(x+14,minf(y1-2,y0+18)),Vector2(x+38,minf(y1-2,y0+18)),accent.darkened(.44),2,true)
+			draw_circle(Vector2(x+38,minf(y1-2,y0+18)),2.0,accent)
+	if rect.size.y>24:
+		draw_line(Vector2(x0,y1-2),Vector2(rect.end.x,y1-2),darkness.lightened(.15),2)
+
+func _draw_hazards() -> void:
+	# Pits have a visible lower warning band; floor collision comes from segments.
+	if room.has("floor_segments"):
+		draw_line(Vector2(0,world_size.y-4),Vector2(world_size.x,world_size.y-4),Color("#C36F55"),3,true)
+	for hazard: Dictionary in room.get("hazards",[]):
+		var raw:Array=hazard["rect"]
+		var area:=Rect2(float(raw[0]),float(raw[1]),float(raw[2]),float(raw[3]))
+		var kind:String=hazard["kind"]
+		var colors:Dictionary={"steam":Color("#F2B46D"),"cold":Color("#84CAF4"),"spores":Color("#ACDD6F"),"water":Color("#5CB8C9"),"pulse":Color("#EF8FB1")}
+		var c:Color=colors.get(kind,accent)
+		var pulse:float=.36+.23*sin(world_clock*3.0)
+		if kind in ["steam","pulse"] and fmod(world_clock,2.4)>1.05:
+			pulse=.09
+		draw_rect(area,Color(c,pulse*.35))
+		draw_line(area.position,Vector2(area.end.x,area.position.y),Color(c,pulse),2,true)
+		var count:=maxi(3,int(area.size.x/20))
+		for i in range(count):
+			var x:=area.position.x+fmod(i*37.0+world_clock*13,area.size.x)
+			var y:=area.end.y-fmod(float(i)*29.0+world_clock*18.0,area.size.y)
+			draw_circle(Vector2(x,y),2.0+float(i%2),Color(c,pulse))
+
+func _draw_architecture() -> void:
+	var bio: String=room["biome"]
+	for x in [32.0,world_size.x-32.0]:
+		draw_rect(Rect2(x-8,160,16,floor_y-160),Color(darkness,.82))
+		draw_line(Vector2(x,165),Vector2(x,floor_y-10),accent.darkened(.42),2)
+	if bio=="arrival" or bio=="cryo":
+		draw_line(Vector2(50,285),Vector2(world_size.x-50,285),Color(accent,.16),2)
+		for x in range(110,int(world_size.x)-80,155):
+			draw_rect(Rect2(x,281,24,8),accent.darkened(.37))
+	elif bio=="organic":
+		for i in range(ceili(world_size.x/125.0)):
+			var x:=130.0+i*125
+			draw_arc(Vector2(x,floor_y-32),32+float(i%3)*7,PI,TAU,13,Color(accent,.28),2,true)
+	else:
+		var center:=world_size/2.0
+		draw_arc(center,170,0,TAU,48,Color(accent,.20),2,true)
+		draw_arc(center,185,world_clock*.12,world_clock*.12+TAU*.62,48,Color(accent,.27),2,true)
+
+func _icon(name: String) -> Texture2D:
+	if not icon_cache.has(name):
+		var path:="res://assets/ui/"+name+".svg"
+		icon_cache[name]=load(path) as Texture2D if ResourceLoader.exists(path) else null
+	return icon_cache[name] as Texture2D
+
+func _draw_object(obj: Dictionary) -> void:
+	var p: Vector2=obj["pos"]
+	var item: Dictionary=obj["item"]
+	var kind: String=obj["kind"]
+	if kind=="doors":
+		var locked:=not run.meets(item.get("need",[]))
+		var secret:=bool(item.get("secret",false))
+		var c:=Color("#EAA16D") if locked else accent
+		var h:=48.0 if secret else 94.0
+		var t:=p.y-h+18
+		var door_shape:=PackedVector2Array([Vector2(p.x-30,p.y+22),Vector2(p.x-30,t+18),Vector2(p.x-18,t),Vector2(p.x+18,t),Vector2(p.x+30,t+18),Vector2(p.x+30,p.y+22)])
+		draw_colored_polygon(door_shape,Color("#101C28"))
+		draw_polyline(PackedVector2Array([door_shape[0],door_shape[1],door_shape[2],door_shape[3],door_shape[4],door_shape[5]]),c.darkened(.15),4,true)
+		draw_line(Vector2(p.x-23,t+25),Vector2(p.x-23,p.y+14),Color(c,.35),2,true)
+		draw_line(Vector2(p.x+23,t+25),Vector2(p.x+23,p.y+14),Color(c,.35),2,true)
+		if locked:
+			draw_line(Vector2(p.x-17,t+34),Vector2(p.x+17,p.y-4),c.darkened(.45),3,true)
+			draw_line(Vector2(p.x+17,t+34),Vector2(p.x-17,p.y-4),c.darkened(.45),3,true)
+		else:
+			var sweep:=fmod(world_clock*29,h-15)
+			draw_line(Vector2(p.x-19,t+sweep+8),Vector2(p.x+19,t+sweep+8),Color(c,.30),2,true)
+		draw_rect(Rect2(p.x-7,p.y-10,14,7),c)
+		var caption: String="?" if secret and locked else ("VERROU" if locked else "ACCÈS")
+		draw_string(font,p+Vector2(-30,-h+12),caption,HORIZONTAL_ALIGNMENT_LEFT,80,11,c)
+		return
+	var color:=accent
+	var icon_name: String=""
+	match kind:
+		"keys":
+			color=Color("#FFD073")
+			icon_name="key"
+		"terminals":
+			color=Color("#A5F1CF") if run.has(world["terminals"][item["id"]]["unlock"]) else Color("#F3BF6F")
+			icon_name="terminal"
+		"archives":
+			color=Color("#AFC8F0") if not run.archives.has(item["id"]) else Color("#718B99")
+			icon_name="archive"
+		"checkpoint":
+			color=Color("#8DF4C5")
+			icon_name="checkpoint"
+		"upgrades":
+			color=Color("#F2BAEA")
+			icon_name="plasma"
+	var center:=p+Vector2(0,-20)
+	draw_circle(center,23+sin(world_clock*3.0)*3,Color(color,.09))
+	draw_rect(Rect2(p.x-15,p.y-3,30,12),darkness.lightened(.14))
+	draw_rect(Rect2(p.x-13,p.y-37,26,34),color.darkened(.65))
+	draw_rect(Rect2(p.x-13,p.y-37,26,34),color,false,2)
+	var tx:=_icon(icon_name)
+	if tx!=null:
+		draw_texture_rect(tx,Rect2(center-Vector2.ONE*13,Vector2.ONE*26),false,color)
+	else:
+		draw_circle(center,6,color)

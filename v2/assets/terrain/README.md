@@ -1,0 +1,2 @@
+# Terrain v2 — textures vectorielles originales
+Quatre textures 128×64, horizontales et répétables, conçues pour cette campagne. Couleurs sombres sans bord jouable lumineux : le moteur dessine séparément le bord solide et les télégraphes. Aucune ressource externe. Le terrain est une première peau de prototype ; les tilesets détaillés, les variants de coins et le décor de premier plan restent des étapes de production.

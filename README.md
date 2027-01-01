@@ -1,92 +1,51 @@
-# Metroidvania
+# ORPHEUS — Néréide-7 / Lost Signal
 
-ORPHEUS — Metroidvania 2D
+**V2 alpha personnelle · Godot 4.8 · GDScript**
 
-Projet de jeu de plateforme / action en 2D réalisé dans le cadre du module Java d'Epitech, avec Java et LibGDX.
+Une station scientifique silencieuse, un réseau organique incompris, des archives contradictoires. ORPHEUS est un metroidvania 2D original dont l'exploration repose sur des capacités, des connexions et le retour dans les anciennes salles.
 
-Présentation
+![Station de surface, capture du moteur Godot](v2/docs/previews/arrival.webp)
 
-Le joueur explore un complexe scientifique de science-fiction, affronte des créatures extraterrestres et débloque de nouvelles capacités pour progresser.
+## Jouer localement
 
-Cette version est une démo jouable composée des salles A01 et A02 :
+Sur Linux x86_64, depuis ce dépôt :
 
-- A01 — Laboratoire : introduction avec sortie de stase, déplacements, plateformes, trois ennemis et porte de transition animée.
+```bash
+./v2/tools/install-godot-linux.sh
+./v2/tools/run.sh
+```
 
-- A02 — Chambre de confinement : affrontement contre le miniboss Aeralith, dont la défaite débloque le double saut et permet d'atteindre une sortie surélevée.
-Fonctionnalités
+Le script installe un moteur Godot portable officiel et vérifie son SHA-512. Si Godot 4.8 est déjà installé, on peut ouvrir `v2/project.godot` et lancer F5 directement ou définir `GODOT_BIN`.
 
-- Déplacements, course, saut, accroupissement et tir.
+- Clavier : Q/D ou A/D/flèches, espace saut, F tir, E interaction, TAB carte, I archives, Esc pause, V audio.
+- Les commandes complètes (dash, morphose, tir chargé, manette) sont dans le menu.
+- Aucun service cloud ni compte nécessaire pour jouer. Sauvegarde locale ; le jeu ne collecte pas de données.
 
-- Animations du personnage selon ses actions.
+## Première campagne V2
 
-- Collisions avec le sol et les plateformes définies dans les fichiers Tiled (.tmx).
+| État de l’alpha | Contenu |
+|---|---|
+| Monde | 4 régions, 20 salles connectées ; traversée de 3840 × 780 et puits de 1550 × 1800 |
+| Défis | 5 boss, 4 modules, 4 clés/terminaux indépendants, 4 secrets, 20 archives |
+| Graphismes | 4 fonds panoramiques originaux, 13 sprites de base, 8 poses de déplacement, 4 matières de terrain, 10 icônes |
+| Son | 4 ambiances environnementales et 6 effets originaux, désactivables |
+| Systèmes | Combat fictif, projectiles, sauts/plateformes, caméra, carte graphique, codex, sauvegarde |
 
-- Ennemis avec patrouille, points de vie, dégâts et réapparition lors du retour dans A01.
+## Recette et extension
 
-- Miniboss Aeralith : déplacement aérien, préparation, plongeon, phase de vulnérabilité et dégâts au contact.
+```bash
+./v2/tools/test.sh
+python3 -B v2/tools/world_report.py --output v2/docs/atlas-maps.html
+```
 
-- Déblocage du double saut après la victoire contre Aeralith.
+Recette automatisée : 103 assertions moteur, 5 tests du graphe/plateformes, 5 tests d’assets. Les tests de moteur simulent des entrées, des interactions et un accès préparé aux salles ; ils ne sont pas un playthrough humain complet. La carte et les captures sont des preuves de l’alpha et non des promesses de produit commercial fini.
 
-- Transitions entre les salles et portes animées.
+Les dossiers [v2/README.md](v2/README.md), [audit et direction](v2/docs/AUDIT-ET-DIRECTION-V2.md), [recette](v2/docs/VALIDATION-ALPHA.md) et [atlas de conception](v2/docs/atlas-maps.html) décrivent l'architecture et la façon d'ajouter un biome, des pièces et des accès depuis le registre de données.
 
-- Interface affichant la santé du joueur et système de réapparition.
+## Historique et limites
 
-Progression : aucune sauvegarde de partie. La progression et la victoire contre le boss sont conservées pendant la session, puis réinitialisées au redémarrage du jeu.
+La V1 Java/LibGDX a été réalisée en binôme à Epitech. Elle est conservée à l’identique sur [archive/v1-epitech](https://github.com/jpperrin25/2d-game/tree/archive/v1-epitech) ; le dépôt école n’est pas modifié. Cette branche constitue le nouveau chantier personnel, pas la réattribution du travail étudiant.
 
-Commandes
-Action	Touche
-Déplacer le personnage	Flèches gauche / droite
-Courir	Maj gauche (Shift)
-Sauter / double sauter (après déblocage)	Espace
-Tirer	F
-Réapparaître après une mort	R
+La V2 est une **alpha jouable** : davantage d'animations image par image pour les créatures et les combats, des terrains plus détaillés, l'équilibrage humain complet, les réglages d’accessibilité et l'export Linux/Windows sont des chantiers de production. Aucun asset d’un jeu commercial n’a été repris. Voir les documents de provenance dans `v2/assets/`.
 
-
-L'accroupissement est également disponible via le contrôleur du joueur.
-
-Prérequis
-
-- JDK 21
-
-- Un système compatible avec le backend de bureau LibGDX / LWJGL3
-Le projet inclut le Gradle Wrapper : il n'est pas nécessaire d'installer Gradle séparément.
-
-Installation et lancement
-
-Depuis la racine du dépôt :
-
-./gradlew lwjgl3:run
-Pour vérifier uniquement la compilation Java :
-
-./gradlew core:compileJava
-
-Sous Windows, utiliser gradlew.bat à la place de ./gradlew.
-
-Organisation du projet
-
-assets/                      Cartes TMX, images, sprites et animations
-
-core/src/main/java/         Logique du jeu Java
-  com/metroidvania/
-
-    characters/             Joueur, ennemis et miniboss
-
-    animation/              États et gestion des animations
-
-    combat/                 Projectiles
-
-    doors/                  Portes animées
-
-    physics/                Collisions
-
-    screens/                Écran de jeu et déroulement de la partie
-
-    world/                  Chargement et rendu des cartes
-
-lwjgl3/                     Lanceur de la version bureau
-
-État de la démo
-
-Cette version représente un premier niveau jouable, et non un jeu complet. Certains éléments visuels, notamment l'alignement et les transitions graphiques des panneaux des portes d'A02, restent perfectibles. Les fonctionnalités de combat, de déplacement et de progression sont prioritaires dans cette livraison.
-Réalisation
-Projet étudiant réalisé en binôme dans le cadre d'Epitech.
+Auteur du chantier personnel : Jean-Philippe Perrin. Aucune licence générale de redistribution n'est attribuée par ce document.

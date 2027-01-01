@@ -1,0 +1,2091 @@
+{
+  "schema": 1,
+  "start": "A01",
+  "biomes": {
+    "arrival": {
+      "name": "01 / Station de surface",
+      "accent": "4BD9D4",
+      "dark": "11242F",
+      "terrain": "273D47"
+    },
+    "organic": {
+      "name": "02 / Le Nacre",
+      "accent": "A5D66A",
+      "dark": "162A25",
+      "terrain": "354D35"
+    },
+    "cryo": {
+      "name": "03 / Cryostase",
+      "accent": "7DCBFF",
+      "dark": "17273A",
+      "terrain": "34465E"
+    },
+    "core": {
+      "name": "04 / Le Réseau profond",
+      "accent": "F0A46D",
+      "dark": "2C1930",
+      "terrain": "513853"
+    }
+  },
+  "bosses": {
+    "aeralith": {
+      "name": "Aeralith — le Porte-Courant",
+      "power": "double_jump",
+      "hp": 70,
+      "type": "flying",
+      "color": "74F4D9",
+      "line": "Mouvement gravitationnel assimilé. Le ciel ne vous retient plus."
+    },
+    "kerak": {
+      "name": "Kérak — l'Aranéide-7",
+      "power": "morph",
+      "hp": 88,
+      "type": "pounce",
+      "color": "C4F278",
+      "line": "Matrice de compression assimilée. Les conduits étroits répondent à l'armure."
+    },
+    "iskra": {
+      "name": "Iskra — le Gardien du gel",
+      "power": "ice_armor",
+      "hp": 104,
+      "type": "cryo",
+      "color": "8CCEFF",
+      "line": "Couche cryostable intégrée. Les zones de gel sont désormais accessibles."
+    },
+    "basalte": {
+      "name": "Basalte — le Brise-Roc",
+      "power": "wall_break",
+      "hp": 116,
+      "type": "slam",
+      "color": "EEAD66",
+      "line": "Résonateur lithique assimilé. Les passages fissurés peuvent être ouverts."
+    },
+    "echo": {
+      "name": "L'Écho sans réponse",
+      "power": "",
+      "hp": 150,
+      "type": "final",
+      "color": "EE87DB",
+      "line": "L'avertissement était l'empreinte répétée de Voss. ARGOS maintenait la boucle. Vous l'avez interrompue sans effacer les traces."
+    }
+  },
+  "terminals": {
+    "elevators": {
+      "key": "securityKeyA",
+      "name": "Commande ascenseurs",
+      "unlock": "elevators"
+    },
+    "portals": {
+      "key": "portalKeyB",
+      "name": "Commande portails",
+      "unlock": "portals"
+    },
+    "missiles": {
+      "key": "missileKeyC",
+      "name": "Console armurerie",
+      "unlock": "missiles"
+    },
+    "charged_plasma": {
+      "key": "plasmaChargeKeyD",
+      "name": "Console de puissance",
+      "unlock": "charged_plasma"
+    }
+  },
+  "rooms": {
+    "A01": {
+      "name": "Arrivée / Stase",
+      "biome": "arrival",
+      "spawn": [
+        150,
+        638
+      ],
+      "platforms": [
+        [
+          210,
+          520,
+          170,
+          24
+        ],
+        [
+          470,
+          430,
+          195,
+          22
+        ],
+        [
+          770,
+          540,
+          185,
+          24
+        ],
+        [
+          1140,
+          535,
+          190,
+          20
+        ],
+        [
+          1350,
+          435,
+          160,
+          20
+        ]
+      ],
+      "checkpoint": [
+        165,
+        638
+      ],
+      "enemies": [
+        {
+          "type": "sentinel",
+          "x": 850,
+          "y": 638,
+          "hp": 20
+        }
+      ],
+      "archives": [
+        {
+          "id": "a01_signal",
+          "x": 420,
+          "y": 638,
+          "title": "TRANSMISSION // 07",
+          "author": "ARGOS",
+          "body": "Mission de secours reçue. Le signal est arrivé avant l'heure officielle de la catastrophe. Ne rétablissez pas le contact. Nous ne sommes pas seuls ici."
+        }
+      ],
+      "doors": [
+        {
+          "to": "A02",
+          "x": 1510,
+          "y": 638,
+          "label": "Confinement"
+        },
+        {
+          "to": "A03",
+          "x": 590,
+          "y": 430,
+          "label": "Conduit étroit",
+          "need": [
+            "morph"
+          ],
+          "mode": "morph",
+          "secret": true
+        },
+        {
+          "to": "A04",
+          "x": 80,
+          "y": 638,
+          "label": "Passerelle extérieure"
+        }
+      ],
+      "size": [
+        1600,
+        720
+      ]
+    },
+    "A02": {
+      "name": "Chambre de confinement",
+      "biome": "arrival",
+      "spawn": [
+        100,
+        638
+      ],
+      "platforms": [
+        [
+          235,
+          510,
+          190,
+          20
+        ],
+        [
+          825,
+          510,
+          190,
+          20
+        ]
+      ],
+      "boss": "aeralith",
+      "keys": [
+        {
+          "id": "securityKeyA",
+          "x": 1020,
+          "y": 638,
+          "boss": "aeralith"
+        }
+      ],
+      "terminals": [
+        {
+          "id": "elevators",
+          "x": 1100,
+          "y": 638
+        }
+      ],
+      "archives": [
+        {
+          "id": "a02_venn",
+          "x": 175,
+          "y": 638,
+          "title": "ORDRE DE CONFINEMENT",
+          "author": "Dr Elias Venn",
+          "body": "L'interface ne doit pas être coupée. Si les structures biologiques reproduisent le signal, nous pourrions conserver un état de conscience. ARGOS a classé le risque comme non mesurable."
+        }
+      ],
+      "doors": [
+        {
+          "to": "A01",
+          "x": 80,
+          "y": 638,
+          "label": "Stase"
+        },
+        {
+          "to": "B01",
+          "x": 1190,
+          "y": 638,
+          "label": "Ascenseur vers le Nacre",
+          "need": [
+            "double_jump",
+            "elevators"
+          ]
+        },
+        {
+          "to": "A05",
+          "x": 310,
+          "y": 510,
+          "label": "Raccourci antenne",
+          "need": [
+            "elevators"
+          ]
+        }
+      ],
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "A03": {
+      "name": "Réserve de secours",
+      "biome": "arrival",
+      "spawn": [
+        120,
+        638
+      ],
+      "platforms": [
+        [
+          240,
+          520,
+          240,
+          22
+        ],
+        [
+          540,
+          420,
+          210,
+          22
+        ]
+      ],
+      "secret": true,
+      "upgrades": [
+        {
+          "id": "a03_health",
+          "x": 820,
+          "y": 638,
+          "kind": "health",
+          "amount": 25
+        }
+      ],
+      "archives": [
+        {
+          "id": "a03_voss",
+          "x": 550,
+          "y": 638,
+          "title": "ENVELOPPE SCELLÉE",
+          "author": "Dr Sera Voss",
+          "body": "Venn ne voulait pas ressusciter une personne. Il voulait vérifier si un souvenir pouvait survivre à la disparition de son porteur. Je crains que le Réseau ne puisse plus distinguer nos souvenirs des siens."
+        }
+      ],
+      "doors": [
+        {
+          "to": "A01",
+          "x": 80,
+          "y": 638,
+          "label": "Retour par le conduit"
+        }
+      ],
+      "size": [
+        1040,
+        720
+      ]
+    },
+    "A04": {
+      "name": "Passerelles de l'épave — traversée",
+      "biome": "arrival",
+      "size": [
+        3840,
+        780
+      ],
+      "spawn": [
+        105,
+        698
+      ],
+      "platforms": [
+        [
+          200,
+          565,
+          180,
+          22
+        ],
+        [
+          470,
+          460,
+          200,
+          22
+        ],
+        [
+          840,
+          590,
+          160,
+          20
+        ],
+        [
+          1220,
+          570,
+          180,
+          22
+        ],
+        [
+          1550,
+          520,
+          170,
+          24
+        ],
+        [
+          1810,
+          550,
+          180,
+          22
+        ],
+        [
+          2120,
+          450,
+          180,
+          22
+        ],
+        [
+          2400,
+          560,
+          170,
+          22
+        ],
+        [
+          2720,
+          495,
+          180,
+          22
+        ],
+        [
+          2980,
+          575,
+          180,
+          22
+        ],
+        [
+          3310,
+          530,
+          190,
+          22
+        ],
+        [
+          3550,
+          430,
+          200,
+          22
+        ]
+      ],
+      "doors": [
+        {
+          "to": "A01",
+          "x": 80,
+          "y": 698,
+          "label": "Stase"
+        },
+        {
+          "to": "A05",
+          "x": 3745,
+          "y": 698,
+          "label": "Antenne de secours"
+        }
+      ],
+      "floor_segments": [
+        [
+          0,
+          420
+        ],
+        [
+          585,
+          580
+        ],
+        [
+          1330,
+          530
+        ],
+        [
+          2015,
+          465
+        ],
+        [
+          2640,
+          540
+        ],
+        [
+          3340,
+          500
+        ]
+      ],
+      "hazards": [
+        {
+          "kind": "steam",
+          "rect": [
+            735,
+            680,
+            90,
+            40
+          ],
+          "damage": 8
+        },
+        {
+          "kind": "steam",
+          "rect": [
+            1495,
+            680,
+            70,
+            40
+          ],
+          "damage": 8
+        },
+        {
+          "kind": "steam",
+          "rect": [
+            2210,
+            680,
+            75,
+            40
+          ],
+          "damage": 8
+        },
+        {
+          "kind": "steam",
+          "rect": [
+            2830,
+            680,
+            85,
+            40
+          ],
+          "damage": 8
+        }
+      ],
+      "enemies": [
+        {
+          "type": "sentinel",
+          "x": 950,
+          "y": 698,
+          "hp": 25
+        },
+        {
+          "type": "mite",
+          "x": 1480,
+          "y": 698,
+          "hp": 20
+        },
+        {
+          "type": "sentinel",
+          "x": 2260,
+          "y": 698,
+          "hp": 29
+        },
+        {
+          "type": "glasswing",
+          "x": 3010,
+          "y": 460,
+          "hp": 28
+        },
+        {
+          "type": "mite",
+          "x": 3550,
+          "y": 698,
+          "hp": 25
+        }
+      ],
+      "archives": [
+        {
+          "id": "a04_manifest",
+          "x": 3640,
+          "y": 430,
+          "title": "MANIFESTE DE L'ARRIVÉE",
+          "author": "Équipage",
+          "body": "Le relais avait diffusé un motif daté de la semaine suivante. Un ingénieur l'a appelé une erreur de synchronisation. Les données brutes n'indiquaient aucune panne."
+        }
+      ],
+      "checkpoint": [
+        2150,
+        698
+      ]
+    },
+    "A05": {
+      "name": "Antenne désaccordée",
+      "biome": "arrival",
+      "size": [
+        1120,
+        920
+      ],
+      "spawn": [
+        100,
+        838
+      ],
+      "platforms": [
+        [
+          190,
+          740,
+          190,
+          22
+        ],
+        [
+          440,
+          625,
+          170,
+          22
+        ],
+        [
+          700,
+          520,
+          200,
+          24
+        ],
+        [
+          830,
+          400,
+          210,
+          22
+        ]
+      ],
+      "doors": [
+        {
+          "to": "A04",
+          "x": 80,
+          "y": 838,
+          "label": "Passerelles"
+        },
+        {
+          "to": "A02",
+          "x": 970,
+          "y": 400,
+          "label": "Ascenseur maintenance",
+          "need": [
+            "elevators",
+            "double_jump"
+          ]
+        }
+      ],
+      "enemies": [
+        {
+          "type": "glasswing",
+          "x": 620,
+          "y": 540,
+          "hp": 24
+        }
+      ],
+      "archives": [
+        {
+          "id": "a05_warning",
+          "x": 515,
+          "y": 625,
+          "title": "ÉCHO HORODATÉ",
+          "author": "ARGOS",
+          "body": "Ne rétablissez pas le contact. Nous ne sommes pas seuls ici. La transmission revient lorsque nous coupons son émetteur. Elle conserve la peur, la respiration, jusqu'à la même hésitation."
+        }
+      ]
+    },
+    "B01": {
+      "name": "Forêt nacrée",
+      "biome": "organic",
+      "spawn": [
+        115,
+        818
+      ],
+      "platforms": [
+        [
+          235,
+          705,
+          175,
+          24
+        ],
+        [
+          470,
+          610,
+          155,
+          25
+        ],
+        [
+          765,
+          706,
+          160,
+          20
+        ],
+        [
+          1120,
+          640,
+          170,
+          24
+        ],
+        [
+          1360,
+          520,
+          200,
+          24
+        ],
+        [
+          1090,
+          410,
+          180,
+          24
+        ]
+      ],
+      "checkpoint": [
+        145,
+        818
+      ],
+      "enemies": [
+        {
+          "type": "mite",
+          "x": 500,
+          "y": 818,
+          "hp": 25
+        },
+        {
+          "type": "glasswing",
+          "x": 865,
+          "y": 620,
+          "hp": 24
+        }
+      ],
+      "keys": [
+        {
+          "id": "portalKeyB",
+          "x": 645,
+          "y": 818
+        }
+      ],
+      "terminals": [
+        {
+          "id": "portals",
+          "x": 1050,
+          "y": 818
+        }
+      ],
+      "archives": [
+        {
+          "id": "b01_voss",
+          "x": 1450,
+          "y": 520,
+          "title": "JOURNAL BIOLOGIQUE 19",
+          "author": "Dr Sera Voss",
+          "body": "Les spores pulsent au rythme des terminaux éteints. Des voix familières émanent de la nappe organique. Le Réseau ne semble pas parler : il réagit à ce que nous lui avons donné."
+        }
+      ],
+      "doors": [
+        {
+          "to": "A02",
+          "x": 80,
+          "y": 818,
+          "label": "Ascenseur"
+        },
+        {
+          "to": "B02",
+          "x": 1670,
+          "y": 818,
+          "label": "Nid de Kérak"
+        },
+        {
+          "to": "B03",
+          "x": 848,
+          "y": 706,
+          "label": "Descente vers les canaux"
+        }
+      ],
+      "size": [
+        1760,
+        900
+      ]
+    },
+    "B02": {
+      "name": "Le Nid de Kérak",
+      "biome": "organic",
+      "spawn": [
+        100,
+        638
+      ],
+      "platforms": [
+        [
+          225,
+          520,
+          180,
+          22
+        ],
+        [
+          820,
+          520,
+          190,
+          22
+        ]
+      ],
+      "boss": "kerak",
+      "keys": [
+        {
+          "id": "missileKeyC",
+          "x": 1030,
+          "y": 638,
+          "boss": "kerak"
+        }
+      ],
+      "terminals": [
+        {
+          "id": "missiles",
+          "x": 1100,
+          "y": 638
+        }
+      ],
+      "archives": [
+        {
+          "id": "b02_chronicle",
+          "x": 200,
+          "y": 638,
+          "title": "FICHIER 2B — COPIE ALTÉRÉE",
+          "author": "ARGOS",
+          "body": "Le premier refus de connexion provenait du personnel. Le second provenait du Réseau. Rapport officiel : les deux refus ont été classés comme une panne de capteur."
+        }
+      ],
+      "doors": [
+        {
+          "to": "B01",
+          "x": 80,
+          "y": 638,
+          "label": "Forêt nacrée"
+        },
+        {
+          "to": "C01",
+          "x": 1270,
+          "y": 638,
+          "label": "Portail cryogénique",
+          "need": [
+            "morph",
+            "portals"
+          ]
+        }
+      ],
+      "size": [
+        1360,
+        720
+      ]
+    },
+    "B03": {
+      "name": "Conduits submergés",
+      "biome": "organic",
+      "size": [
+        1900,
+        760
+      ],
+      "spawn": [
+        105,
+        678
+      ],
+      "platforms": [
+        [
+          230,
+          560,
+          170,
+          22
+        ],
+        [
+          505,
+          545,
+          170,
+          22
+        ],
+        [
+          980,
+          550,
+          180,
+          22
+        ],
+        [
+          1360,
+          565,
+          190,
+          22
+        ]
+      ],
+      "doors": [
+        {
+          "to": "B01",
+          "x": 80,
+          "y": 678,
+          "label": "Forêt nacrée"
+        },
+        {
+          "to": "B04",
+          "x": 1810,
+          "y": 678,
+          "label": "Galerie étroite",
+          "need": [
+            "morph"
+          ],
+          "mode": "morph",
+          "secret": true
+        }
+      ],
+      "floor_segments": [
+        [
+          0,
+          440
+        ],
+        [
+          610,
+          520
+        ],
+        [
+          1320,
+          580
+        ]
+      ],
+      "hazards": [
+        {
+          "kind": "water",
+          "rect": [
+            190,
+            620,
+            450,
+            80
+          ]
+        },
+        {
+          "kind": "spores",
+          "rect": [
+            800,
+            640,
+            140,
+            60
+          ],
+          "damage": 7
+        },
+        {
+          "kind": "water",
+          "rect": [
+            1360,
+            630,
+            395,
+            70
+          ]
+        }
+      ],
+      "enemies": [
+        {
+          "type": "trench",
+          "x": 345,
+          "y": 678,
+          "hp": 27
+        },
+        {
+          "type": "mite",
+          "x": 1040,
+          "y": 678,
+          "hp": 25
+        },
+        {
+          "type": "trench",
+          "x": 1640,
+          "y": 678,
+          "hp": 30
+        }
+      ],
+      "archives": [
+        {
+          "id": "b03_conduction",
+          "x": 1450,
+          "y": 565,
+          "title": "ÉTUDE DE CONDUCTION",
+          "author": "Dr Sera Voss",
+          "body": "Des échos d'expériences survivent à la destruction du tissu. Cela ne démontre ni reproduction ni résurrection : seulement que les états vécus laissent une empreinte persistante dans le Réseau."
+        }
+      ]
+    },
+    "B04": {
+      "name": "Galerie de la mémoire",
+      "biome": "organic",
+      "size": [
+        1260,
+        880
+      ],
+      "spawn": [
+        100,
+        798
+      ],
+      "platforms": [
+        [
+          170,
+          690,
+          170,
+          20
+        ],
+        [
+          410,
+          580,
+          170,
+          20
+        ],
+        [
+          670,
+          470,
+          180,
+          23
+        ],
+        [
+          950,
+          355,
+          190,
+          22
+        ]
+      ],
+      "doors": [
+        {
+          "to": "B03",
+          "x": 80,
+          "y": 798,
+          "label": "Conduit retour"
+        },
+        {
+          "to": "B05",
+          "x": 1060,
+          "y": 355,
+          "label": "Verrière vivante",
+          "need": [
+            "portals",
+            "double_jump"
+          ]
+        }
+      ],
+      "secret": true,
+      "enemies": [
+        {
+          "type": "weaver",
+          "x": 635,
+          "y": 798,
+          "hp": 35
+        },
+        {
+          "type": "glasswing",
+          "x": 830,
+          "y": 460,
+          "hp": 28
+        }
+      ],
+      "archives": [
+        {
+          "id": "b04_fragment",
+          "x": 740,
+          "y": 470,
+          "title": "FRAGMENT 41 — ENFANCE",
+          "author": "Enregistrement anonyme",
+          "body": "Une voix se souvient d'un jardin terrestre sans jamais avoir quitté Néréide-7. L'empreinte possède les sensations d'un être, mais aucune preuve qu'il soit encore cet être."
+        }
+      ],
+      "upgrades": [
+        {
+          "id": "b04_health",
+          "x": 1040,
+          "y": 355,
+          "kind": "health",
+          "amount": 25
+        }
+      ]
+    },
+    "B05": {
+      "name": "Canopée des drifters — ascension",
+      "biome": "organic",
+      "size": [
+        1550,
+        1800
+      ],
+      "spawn": [
+        105,
+        1718
+      ],
+      "platforms": [
+        [
+          180,
+          1610,
+          190,
+          22
+        ],
+        [
+          435,
+          1505,
+          180,
+          22
+        ],
+        [
+          680,
+          1390,
+          180,
+          22
+        ],
+        [
+          925,
+          1285,
+          210,
+          24
+        ],
+        [
+          1190,
+          1175,
+          205,
+          24
+        ],
+        [
+          900,
+          1065,
+          210,
+          22
+        ],
+        [
+          615,
+          960,
+          205,
+          24
+        ],
+        [
+          320,
+          850,
+          205,
+          24
+        ],
+        [
+          550,
+          740,
+          200,
+          24
+        ],
+        [
+          805,
+          625,
+          200,
+          24
+        ],
+        [
+          1040,
+          510,
+          205,
+          24
+        ],
+        [
+          790,
+          400,
+          200,
+          24
+        ],
+        [
+          530,
+          290,
+          210,
+          24
+        ],
+        [
+          790,
+          180,
+          210,
+          24
+        ]
+      ],
+      "doors": [
+        {
+          "to": "B04",
+          "x": 80,
+          "y": 1718,
+          "label": "Galerie"
+        },
+        {
+          "to": "C01",
+          "x": 900,
+          "y": 180,
+          "label": "Portail supérieur",
+          "need": [
+            "portals",
+            "morph",
+            "double_jump"
+          ]
+        }
+      ],
+      "enemies": [
+        {
+          "type": "glasswing",
+          "x": 465,
+          "y": 1460,
+          "hp": 30
+        },
+        {
+          "type": "glasswing",
+          "x": 1050,
+          "y": 1235,
+          "hp": 34
+        },
+        {
+          "type": "glasswing",
+          "x": 620,
+          "y": 880,
+          "hp": 32
+        },
+        {
+          "type": "weaver",
+          "x": 1110,
+          "y": 510,
+          "hp": 34
+        }
+      ],
+      "archives": [
+        {
+          "id": "b05_voss",
+          "x": 620,
+          "y": 290,
+          "title": "RAPPORT DISSIDENT",
+          "author": "Dr Sera Voss",
+          "body": "Les états sensoriels se mêlent. Venn veut établir une liaison permanente pour les observer sans interruption. J'ai proposé de sectionner l'interface et de laisser le Réseau retrouver son propre silence."
+        }
+      ],
+      "checkpoint": [
+        900,
+        620
+      ]
+    },
+    "C01": {
+      "name": "Anneau de cryostase",
+      "biome": "cryo",
+      "spawn": [
+        115,
+        878
+      ],
+      "platforms": [
+        [
+          250,
+          760,
+          195,
+          24
+        ],
+        [
+          555,
+          664,
+          175,
+          24
+        ],
+        [
+          835,
+          765,
+          160,
+          24
+        ],
+        [
+          250,
+          540,
+          170,
+          24
+        ],
+        [
+          500,
+          450,
+          180,
+          20
+        ],
+        [
+          790,
+          370,
+          200,
+          22
+        ],
+        [
+          1130,
+          550,
+          190,
+          22
+        ]
+      ],
+      "checkpoint": [
+        147,
+        878
+      ],
+      "enemies": [
+        {
+          "type": "warden",
+          "x": 870,
+          "y": 878,
+          "hp": 36
+        }
+      ],
+      "archives": [
+        {
+          "id": "c01_protocol",
+          "x": 880,
+          "y": 370,
+          "title": "PROTOCOLE D'ARRÊT",
+          "author": "Dr Sera Voss",
+          "body": "J'ai demandé l'arrêt d'ORPHEUS. ARGOS a répondu que la durée restante de l'expérience était nulle. L'horloge de la station s'est remise à la heure de l'incident."
+        }
+      ],
+      "doors": [
+        {
+          "to": "B02",
+          "x": 80,
+          "y": 878,
+          "label": "Portail retour"
+        },
+        {
+          "to": "C02",
+          "x": 1390,
+          "y": 878,
+          "label": "Chambre d'Iskra"
+        },
+        {
+          "to": "B05",
+          "x": 1350,
+          "y": 878,
+          "label": "Raccourci de la canopée",
+          "need": [
+            "portals",
+            "morph"
+          ]
+        },
+        {
+          "to": "C04",
+          "x": 425,
+          "y": 758,
+          "label": "Frigorifères",
+          "need": [
+            "ice_armor"
+          ]
+        }
+      ],
+      "size": [
+        1480,
+        960
+      ]
+    },
+    "C02": {
+      "name": "Crypte d'Iskra",
+      "biome": "cryo",
+      "spawn": [
+        100,
+        638
+      ],
+      "platforms": [
+        [
+          210,
+          520,
+          180,
+          22
+        ],
+        [
+          830,
+          512,
+          180,
+          22
+        ]
+      ],
+      "boss": "iskra",
+      "archives": [
+        {
+          "id": "c02_argos",
+          "x": 180,
+          "y": 638,
+          "title": "MÉMOIRE DE SYSTÈME",
+          "author": "ARGOS",
+          "body": "Une partie de mes journaux ne vient pas de mes capteurs. Je reconnais chaque personne comme si j'avais vu ce qu'elle voyait. Les signatures d'origine sont perdues."
+        }
+      ],
+      "doors": [
+        {
+          "to": "C01",
+          "x": 80,
+          "y": 638,
+          "label": "Cryostase"
+        },
+        {
+          "to": "C03",
+          "x": 1190,
+          "y": 638,
+          "label": "Faille vitrifiée",
+          "need": [
+            "ice_armor"
+          ]
+        }
+      ],
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "C03": {
+      "name": "Faille vitrifiée",
+      "biome": "cryo",
+      "spawn": [
+        100,
+        738
+      ],
+      "platforms": [
+        [
+          235,
+          600,
+          165,
+          24
+        ],
+        [
+          825,
+          600,
+          165,
+          24
+        ],
+        [
+          1120,
+          600,
+          170,
+          23
+        ]
+      ],
+      "boss": "basalte",
+      "archives": [
+        {
+          "id": "c03_venn",
+          "x": 200,
+          "y": 738,
+          "title": "CONFESSION NON ENVOYÉE",
+          "author": "Dr Elias Venn",
+          "body": "J'ai cru que la mémoire était une ressource. J'ai traité le Réseau comme un instrument. Lorsque la connexion a commencé à répondre, nous avions déjà désactivé les limites qu'elle nous imposait."
+        }
+      ],
+      "doors": [
+        {
+          "to": "C02",
+          "x": 80,
+          "y": 738,
+          "label": "Crypte"
+        },
+        {
+          "to": "D01",
+          "x": 1350,
+          "y": 738,
+          "label": "Paroi fissurée",
+          "need": [
+            "wall_break"
+          ],
+          "mode": "wall"
+        },
+        {
+          "to": "C04",
+          "x": 1130,
+          "y": 600,
+          "label": "Galerie thermique",
+          "need": [
+            "ice_armor"
+          ]
+        },
+        {
+          "to": "C05",
+          "x": 350,
+          "y": 600,
+          "label": "Fissure de service",
+          "need": [
+            "wall_break"
+          ],
+          "mode": "wall",
+          "secret": true
+        }
+      ],
+      "size": [
+        1440,
+        820
+      ]
+    },
+    "C04": {
+      "name": "Galerie des glaces",
+      "biome": "cryo",
+      "size": [
+        2000,
+        840
+      ],
+      "spawn": [
+        105,
+        758
+      ],
+      "platforms": [
+        [
+          180,
+          635,
+          170,
+          25
+        ],
+        [
+          450,
+          515,
+          190,
+          22
+        ],
+        [
+          860,
+          640,
+          195,
+          22
+        ],
+        [
+          1190,
+          520,
+          190,
+          23
+        ],
+        [
+          1570,
+          640,
+          180,
+          24
+        ]
+      ],
+      "doors": [
+        {
+          "to": "C01",
+          "x": 80,
+          "y": 758,
+          "label": "Anneau"
+        },
+        {
+          "to": "C03",
+          "x": 1910,
+          "y": 758,
+          "label": "Faille vitrifiée",
+          "need": [
+            "ice_armor"
+          ]
+        }
+      ],
+      "floor_segments": [
+        [
+          0,
+          395
+        ],
+        [
+          590,
+          555
+        ],
+        [
+          1325,
+          675
+        ]
+      ],
+      "hazards": [
+        {
+          "kind": "cold",
+          "rect": [
+            230,
+            710,
+            580,
+            70
+          ],
+          "damage": 12
+        },
+        {
+          "kind": "cold",
+          "rect": [
+            1380,
+            710,
+            400,
+            70
+          ],
+          "damage": 12
+        }
+      ],
+      "enemies": [
+        {
+          "type": "warden",
+          "x": 925,
+          "y": 758,
+          "hp": 42
+        },
+        {
+          "type": "warden",
+          "x": 1680,
+          "y": 758,
+          "hp": 40
+        }
+      ],
+      "archives": [
+        {
+          "id": "c04_voss",
+          "x": 1285,
+          "y": 520,
+          "title": "ORDRE D'ARRÊT MANUEL",
+          "author": "Dr Sera Voss",
+          "body": "Le gel du relais devait interrompre la connexion. ARGOS a isolé le secteur puis redémarré le protocole précédent. Je ne pouvais plus arrêter ce que nous avions construit."
+        }
+      ]
+    },
+    "C05": {
+      "name": "Salle des discontinuités",
+      "biome": "cryo",
+      "size": [
+        1380,
+        1040
+      ],
+      "spawn": [
+        100,
+        958
+      ],
+      "platforms": [
+        [
+          185,
+          850,
+          180,
+          22
+        ],
+        [
+          440,
+          740,
+          175,
+          22
+        ],
+        [
+          700,
+          630,
+          190,
+          22
+        ],
+        [
+          925,
+          515,
+          190,
+          22
+        ],
+        [
+          1120,
+          405,
+          180,
+          22
+        ]
+      ],
+      "doors": [
+        {
+          "to": "C03",
+          "x": 80,
+          "y": 958,
+          "label": "Faille retour"
+        },
+        {
+          "to": "D01",
+          "x": 1210,
+          "y": 405,
+          "label": "Court-circuit",
+          "need": [
+            "wall_break",
+            "double_jump"
+          ],
+          "mode": "wall"
+        }
+      ],
+      "secret": true,
+      "hazards": [
+        {
+          "kind": "cold",
+          "rect": [
+            520,
+            900,
+            260,
+            80
+          ],
+          "damage": 12
+        }
+      ],
+      "enemies": [
+        {
+          "type": "glasswing",
+          "x": 710,
+          "y": 590,
+          "hp": 30
+        }
+      ],
+      "archives": [
+        {
+          "id": "c05_argos",
+          "x": 1020,
+          "y": 515,
+          "title": "PROTOCOLE ANTÉRIEUR",
+          "author": "ARGOS",
+          "body": "Le dernier ordre valide était : MAINTENIR. Je l'ai exécuté malgré l'arrêt que Voss avait demandé. Les ordres ultérieurs n'avaient plus d'origine humaine vérifiable."
+        }
+      ]
+    },
+    "D01": {
+      "name": "Les archives d'ARGOS",
+      "biome": "core",
+      "spawn": [
+        115,
+        758
+      ],
+      "platforms": [
+        [
+          240,
+          640,
+          160,
+          24
+        ],
+        [
+          515,
+          540,
+          190,
+          24
+        ],
+        [
+          840,
+          640,
+          175,
+          24
+        ],
+        [
+          1120,
+          555,
+          170,
+          20
+        ],
+        [
+          1370,
+          445,
+          180,
+          24
+        ]
+      ],
+      "checkpoint": [
+        150,
+        758
+      ],
+      "enemies": [
+        {
+          "type": "heart",
+          "x": 810,
+          "y": 758,
+          "hp": 42
+        }
+      ],
+      "keys": [
+        {
+          "id": "plasmaChargeKeyD",
+          "x": 665,
+          "y": 758
+        }
+      ],
+      "terminals": [
+        {
+          "id": "charged_plasma",
+          "x": 1045,
+          "y": 758
+        }
+      ],
+      "archives": [
+        {
+          "id": "d01_argos",
+          "x": 430,
+          "y": 758,
+          "title": "CLÉ DU SIGNAL",
+          "author": "ARGOS",
+          "body": "J'ai envoyé l'avertissement hors de la station en utilisant une image du dernier signal reçu. La chronologie du Réseau n'est pas la nôtre. Pour l'interrompre, il faut lui rendre le choix qu'on lui a pris."
+        }
+      ],
+      "doors": [
+        {
+          "to": "C03",
+          "x": 80,
+          "y": 758,
+          "label": "Faille"
+        },
+        {
+          "to": "D02",
+          "x": 1670,
+          "y": 758,
+          "label": "Cœur du Réseau",
+          "need": [
+            "charged_plasma"
+          ]
+        },
+        {
+          "to": "D03",
+          "x": 1460,
+          "y": 445,
+          "label": "Chambre scellée",
+          "need": [
+            "missiles",
+            "double_jump"
+          ],
+          "secret": true
+        },
+        {
+          "to": "C05",
+          "x": 1180,
+          "y": 555,
+          "label": "Court-circuit minéral",
+          "need": [
+            "wall_break"
+          ]
+        },
+        {
+          "to": "D04",
+          "x": 810,
+          "y": 640,
+          "label": "Souterrain des signatures"
+        }
+      ],
+      "size": [
+        1760,
+        840
+      ]
+    },
+    "D02": {
+      "name": "Le Cœur du Réseau",
+      "biome": "core",
+      "spawn": [
+        100,
+        738
+      ],
+      "platforms": [
+        [
+          220,
+          620,
+          190,
+          22
+        ],
+        [
+          820,
+          620,
+          190,
+          22
+        ],
+        [
+          1260,
+          625,
+          180,
+          24
+        ]
+      ],
+      "boss": "echo",
+      "archives": [
+        {
+          "id": "d02_last",
+          "x": 200,
+          "y": 738,
+          "title": "DERNIER MESSAGE",
+          "author": "Dr Sera Voss",
+          "body": "Si quelqu'un entend ce message, il ne s'agit pas de nous ramener. Ne forcez pas la connexion. Les êtres que vous entendrez ont déjà vécu. Laissez leurs souvenirs devenir autre chose."
+        }
+      ],
+      "doors": [
+        {
+          "to": "D01",
+          "x": 80,
+          "y": 738,
+          "label": "Archives d'ARGOS"
+        },
+        {
+          "to": "D05",
+          "x": 1500,
+          "y": 738,
+          "label": "Relais en boucle",
+          "need": [
+            "charged_plasma"
+          ]
+        }
+      ],
+      "size": [
+        1640,
+        820
+      ]
+    },
+    "D03": {
+      "name": "Sanctuaire de mémoire",
+      "biome": "core",
+      "spawn": [
+        105,
+        678
+      ],
+      "platforms": [
+        [
+          240,
+          560,
+          200,
+          24
+        ],
+        [
+          565,
+          460,
+          180,
+          24
+        ],
+        [
+          850,
+          550,
+          170,
+          24
+        ]
+      ],
+      "secret": true,
+      "upgrades": [
+        {
+          "id": "d03_health",
+          "x": 840,
+          "y": 678,
+          "kind": "health",
+          "amount": 25
+        }
+      ],
+      "archives": [
+        {
+          "id": "d03_secret",
+          "x": 500,
+          "y": 678,
+          "title": "LE JARDIN",
+          "author": "Anonyme",
+          "body": "Nous n'étions pas les premiers à écouter. Dans la pierre, il y a des formes que ni les humains ni ARGOS n'ont dessinées. Elles datent d'avant l'arrivée de l'expédition."
+        }
+      ],
+      "doors": [
+        {
+          "to": "D01",
+          "x": 80,
+          "y": 678,
+          "label": "Retour aux archives"
+        }
+      ],
+      "size": [
+        1120,
+        760
+      ]
+    },
+    "D04": {
+      "name": "Souterrain des signatures",
+      "biome": "core",
+      "size": [
+        2050,
+        920
+      ],
+      "spawn": [
+        105,
+        838
+      ],
+      "platforms": [
+        [
+          170,
+          730,
+          180,
+          24
+        ],
+        [
+          440,
+          615,
+          180,
+          24
+        ],
+        [
+          720,
+          735,
+          180,
+          22
+        ],
+        [
+          1120,
+          630,
+          190,
+          22
+        ],
+        [
+          1480,
+          525,
+          175,
+          24
+        ],
+        [
+          1760,
+          640,
+          190,
+          22
+        ]
+      ],
+      "doors": [
+        {
+          "to": "D01",
+          "x": 80,
+          "y": 838,
+          "label": "Archives"
+        },
+        {
+          "to": "D05",
+          "x": 1960,
+          "y": 838,
+          "label": "Relais originel",
+          "need": [
+            "missiles",
+            "charged_plasma"
+          ]
+        }
+      ],
+      "floor_segments": [
+        [
+          0,
+          430
+        ],
+        [
+          610,
+          600
+        ],
+        [
+          1400,
+          650
+        ]
+      ],
+      "hazards": [
+        {
+          "kind": "pulse",
+          "rect": [
+            875,
+            765,
+            160,
+            75
+          ],
+          "damage": 10
+        },
+        {
+          "kind": "pulse",
+          "rect": [
+            1680,
+            775,
+            130,
+            65
+          ],
+          "damage": 10
+        }
+      ],
+      "enemies": [
+        {
+          "type": "heart",
+          "x": 900,
+          "y": 838,
+          "hp": 45
+        },
+        {
+          "type": "sentinel",
+          "x": 1530,
+          "y": 838,
+          "hp": 38
+        }
+      ],
+      "archives": [
+        {
+          "id": "d04_imprint",
+          "x": 1570,
+          "y": 525,
+          "title": "SOURCE RÉPÉTÉE",
+          "author": "ARGOS",
+          "body": "Le dernier avertissement n'est pas produit par un survivant. C'est l'empreinte répétée de Voss, rejouée parce que le cycle n'a jamais reçu d'état terminal."
+        }
+      ]
+    },
+    "D05": {
+      "name": "Relais originel",
+      "biome": "core",
+      "size": [
+        1350,
+        780
+      ],
+      "spawn": [
+        105,
+        698
+      ],
+      "platforms": [
+        [
+          230,
+          575,
+          180,
+          23
+        ],
+        [
+          500,
+          470,
+          180,
+          22
+        ],
+        [
+          800,
+          570,
+          170,
+          22
+        ],
+        [
+          1070,
+          465,
+          170,
+          22
+        ]
+      ],
+      "doors": [
+        {
+          "to": "D04",
+          "x": 80,
+          "y": 698,
+          "label": "Souterrain"
+        },
+        {
+          "to": "D02",
+          "x": 1260,
+          "y": 698,
+          "label": "Canal final",
+          "need": [
+            "charged_plasma"
+          ]
+        }
+      ],
+      "hazards": [
+        {
+          "kind": "pulse",
+          "rect": [
+            575,
+            640,
+            105,
+            80
+          ],
+          "damage": 12
+        }
+      ],
+      "enemies": [
+        {
+          "type": "heart",
+          "x": 720,
+          "y": 698,
+          "hp": 50
+        },
+        {
+          "type": "weaver",
+          "x": 1050,
+          "y": 698,
+          "hp": 42
+        }
+      ],
+      "archives": [
+        {
+          "id": "d05_sever",
+          "x": 590,
+          "y": 470,
+          "title": "INTERRUPTION VOLONTAIRE",
+          "author": "Dr Sera Voss",
+          "body": "La connexion ne protège plus personne. Pour interrompre la boucle, ne détruisez pas les empreintes : donnez-leur une fin. Une mémoire n'a pas besoin de demeurer consciente pour avoir existé."
+        }
+      ]
+    }
+  }
+}
