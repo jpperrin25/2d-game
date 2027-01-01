@@ -49,6 +49,271 @@ var attack_duration := 1.0
 var attack_hit := false
 var second_volley := false
 
+# Seven distinct regular opponents, each with a finite range and an announced
+# attack. Melee enemies cannot attack through solid obstacles or off ledges.
+const ORDINARY_PATTERNS: Dictionary = {
+	"mite": ["needle_rush", 245.0, .56, .48, .72, 76.0],
+	"glasswing": ["swoop", 300.0, .62, .62, .84, 85.0],
+	"trench": ["split_spit", 290.0, .66, .40, .80, 46.0],
+	"sentinel": ["pulse_burst", 310.0, .64, .48, .82, 45.0],
+	"weaver": ["web_leap", 265.0, .70, .62, .92, 63.0],
+	"warden": ["frost_fan_small", 330.0, .76, .42, .94, 38.0],
+	"heart": ["resonance_pulse", 215.0, .82, .50, 1.10, 0.0]
+}
+var ordinary_lane := Vector2.ZERO
+var ordinary_support_y := 0.0
+var ordinary_patrol_target := 0.0
+var ordinary_home := Vector2.ZERO
+
+func _ordinary_flying() -> bool:
+	return kind in ["flying", "glasswing"]
+
+func _ordinary_parameters() -> Array:
+	return ORDINARY_PATTERNS.get(kind, ORDINARY_PATTERNS["mite"])
+
+func _ordinary_rect_at(feet: Vector2) -> Rect2:
+	var rect := hit_rect()
+	rect.position += feet-position
+	return rect
+
+func _ordinary_free(feet: Vector2) -> bool:
+	var rect := _ordinary_rect_at(feet)
+	if rect.position.x < 1.0 or rect.end.x > game.world_size.x-1.0 or rect.position.y < 1.0 or rect.end.y > game.world_size.y:
+		return false
+	for obstacle: Rect2 in game.solids:
+		if rect.intersects(obstacle):
+			return false
+	return true
+
+func _ordinary_line_open(a: Vector2,b: Vector2) -> bool:
+	# Check the actual rectangles, including tunnel roofs, so off-screen floors
+	# and partitions suppress ranged aggro instead of wasting unseen attacks.
+	for wall: Rect2 in game.solids:
+		if wall.has_point(a) or wall.has_point(b):
+			return false
+		var points: Array[Vector2] = [wall.position, Vector2(wall.end.x,wall.position.y),wall.end,Vector2(wall.position.x,wall.end.y)]
+		for i in range(4):
+			if Geometry2D.segment_intersects_segment(a,b,points[i],points[(i+1)%4]) != null:
+				return false
+	return true
+
+func _ordinary_initialize() -> void:
+	ordinary_lane = Vector2(maxf(24.0,origin_x-140.0),minf(game.world_size.x-24.0,origin_x+140.0))
+	if _ordinary_flying():
+		# Some authored flying poses overlap a shelf; move only enough to clear
+		# the visible physical obstacle, not into another part of the map.
+		for i in range(24):
+			if _ordinary_free(position):
+				break
+			position.y -= 4.0
+		position.y=maxf(26.0,position.y)
+	else:
+		var support:=Rect2()
+		var best:=INF
+		for surface:Rect2 in game.solids:
+			if origin_x < surface.position.x+22.0 or origin_x > surface.end.x-22.0:
+				continue
+			var gap:=surface.position.y-origin_y
+			if gap < -8.0 or gap > 100.0 or absf(gap)>=best:
+				continue
+			best=absf(gap)
+			support=surface
+		if best<INF:
+			position.y=support.position.y-1.0
+			ordinary_lane.x=maxf(ordinary_lane.x,support.position.x+23.0)
+			ordinary_lane.y=minf(ordinary_lane.y,support.end.x-23.0)
+		# A roof or raised obstruction may cross the support surface; keep
+		# every movement in the connected portion of the lane at this height.
+		for obstacle:Rect2 in game.solids:
+			if obstacle.position.y>=position.y or obstacle.end.y<=position.y-48.0:
+				continue
+			if obstacle.position.x>=position.x:
+				ordinary_lane.y=minf(ordinary_lane.y,obstacle.position.x-23.0)
+			elif obstacle.end.x<=position.x:
+				ordinary_lane.x=maxf(ordinary_lane.x,obstacle.end.x+23.0)
+		if ordinary_lane.y<ordinary_lane.x:
+			ordinary_lane=Vector2(position.x,position.x)
+		position.x=clampf(position.x,ordinary_lane.x,ordinary_lane.y)
+	ordinary_home=position
+	ordinary_support_y=position.y
+	ordinary_patrol_target=ordinary_lane.y
+	phase_time=.22
+
+func _ordinary_move(desired: Vector2) -> void:
+	# Use small fixed-step proposed displacements with the same hit rectangle
+	# used by projectiles. Never cross an actual solid, even in a dive/leap.
+	if not _ordinary_flying():
+		desired.x=clampf(desired.x,ordinary_lane.x,ordinary_lane.y)
+	if _ordinary_free(desired):
+		position=desired
+		return
+	var vertical:=Vector2(position.x,desired.y)
+	if _ordinary_free(vertical):
+		position=vertical
+	var horizontal:=Vector2(desired.x,position.y)
+	if _ordinary_free(horizontal):
+		position=horizontal
+
+func _ordinary_acquires(p: ExpeditionPlayer) -> bool:
+	var center:=hit_rect().get_center()
+	var p_center:=p.hit_rect().get_center()
+	var range_limit:float=_ordinary_parameters()[1]
+	if center.distance_to(p_center)>range_limit:
+		return false
+	if kind in ["mite","weaver"] and absf(p.position.y-ordinary_support_y)>100.0:
+		return false
+	# The Morph Ball corridor is physically large enough for a low shot,
+	# but should not act as an unseen attack window for a ground creature.
+	for roof:Rect2 in WorldData.tunnel_roofs(game.room):
+		if (center.x<roof.position.x and p_center.x>=roof.position.x) or (center.x>roof.end.x and p_center.x<=roof.end.x):
+			return false
+	return _ordinary_line_open(center,p_center)
+
+func _ordinary_begin(p: ExpeditionPlayer) -> void:
+	var spec:=_ordinary_parameters()
+	pattern=String(spec[0])
+	target=p.position
+	direction=1.0 if target.x>=position.x else -1.0
+	attack_from=position
+	attack_to=position
+	attack_elapsed=0.0
+	attack_duration=float(spec[3])
+	warning_total=float(spec[2])
+	attack_hit=false
+	second_volley=false
+	warning_zones.clear()
+	match pattern:
+		"needle_rush", "web_leap":
+			var extent:=210.0 if pattern=="needle_rush" else 180.0
+			var x:=clampf(target.x+direction*28.0,position.x-extent,position.x+extent)
+			attack_to=Vector2(clampf(x,ordinary_lane.x,ordinary_lane.y),ordinary_support_y)
+		"swoop":
+			var toward:=target-Vector2(0,24)-position
+			attack_to=position+toward.limit_length(245.0)
+			attack_to.x=clampf(attack_to.x,24.0,game.world_size.x-24.0)
+			attack_to.y=clampf(attack_to.y,28.0,game.floor_y-26.0)
+		"resonance_pulse":
+			var center:=hit_rect().get_center()
+			warning_zones.append(Rect2(center-Vector2(105,62),Vector2(210,124)))
+	_start("telegraph",warning_total)
+
+func _ordinary_shoot(angle: float,damage: int,radius: float) -> void:
+	var muzzle:=hit_rect().get_center()+Vector2(direction*12,-3)
+	var aim:=(target-Vector2(0,24)-muzzle).normalized()
+	if aim.length_squared()<.001:
+		aim=Vector2(direction,0)
+	game.fire_enemy(muzzle,aim.rotated(angle),damage,tint,radius)
+
+func _ordinary_attack() -> void:
+	attack_count+=1
+	_start("attack",attack_duration)
+	match pattern:
+		"pulse_burst":
+			_ordinary_shoot(0.0,7,4.0)
+		"split_spit":
+			for angle:float in [-.15,.15]:
+				_ordinary_shoot(angle,7,5.0)
+		"frost_fan_small":
+			for angle:float in [-.26,0.0,.26]:
+				_ordinary_shoot(angle,8,4.5)
+
+func _ordinary_step(dt: float,p: ExpeditionPlayer) -> void:
+	var spec:=_ordinary_parameters()
+	match phase:
+		"patrol":
+			if _ordinary_flying():
+				var desired:=ordinary_home+Vector2(sin(clock*1.25)*50,sin(clock*2.0)*27)
+				var next:=position.move_toward(desired,float(spec[5])*dt)
+				direction=1.0 if next.x>=position.x else -1.0
+				_ordinary_move(next)
+			else:
+				var next_x:=move_toward(position.x,ordinary_patrol_target,float(spec[5])*dt)
+				direction=1.0 if next_x>=position.x else -1.0
+				_ordinary_move(Vector2(next_x,ordinary_support_y))
+				if absf(position.x-ordinary_patrol_target)<1.0:
+					ordinary_patrol_target=ordinary_lane.x if ordinary_patrol_target==ordinary_lane.y else ordinary_lane.y
+			if phase_time<=0 and _ordinary_acquires(p):
+				_ordinary_begin(p)
+		"telegraph":
+			if phase_time<=0:
+				_ordinary_attack()
+		"attack":
+			attack_elapsed+=dt
+			var progress:=clampf(attack_elapsed/attack_duration,0,1)
+			if pattern in ["needle_rush","web_leap","swoop"]:
+				var desired:=attack_from.lerp(attack_to,progress)
+				if pattern=="web_leap":
+					desired.y-=sin(progress*PI)*74.0
+				elif pattern=="swoop":
+					desired.y-=sin(progress*PI)*18.0
+				# Limit motion even when a collision prevented the previous step.
+				_ordinary_move(position.move_toward(desired,560*dt))
+				if not attack_hit and hit_rect().intersects(p.hit_rect()):
+					p.damage(12 if pattern=="web_leap" else 10,position.x)
+					attack_hit=true
+			elif pattern=="pulse_burst" and not second_volley and progress>=.46:
+				_ordinary_shoot(0.0,7,4.0)
+				second_volley=true
+			elif pattern=="resonance_pulse" and not attack_hit:
+				for zone:Rect2 in warning_zones:
+					if zone.intersects(p.hit_rect()):
+						p.damage(12,position.x)
+						attack_hit=true
+						break
+			if phase_time<=0:
+				warning_zones.clear()
+				_start("recovery",float(spec[4]))
+		"recovery":
+			if _ordinary_flying():
+				_ordinary_move(position.move_toward(ordinary_home,150*dt))
+			else:
+				_ordinary_move(Vector2(position.x,move_toward(position.y,ordinary_support_y,200*dt)))
+			if phase_time<=0:
+				_start("patrol",.24)
+	queue_redraw()
+
+func _draw_ordinary_signals(rect:Rect2) -> void:
+	var center:=rect.get_center()
+	if phase=="recovery":
+		draw_arc(center,rect.size.x*.62,0,TAU,32,Color("#98E6C7"),1.6,true)
+		return
+	if phase not in ["telegraph","attack"]:
+		return
+	var warning:=phase=="telegraph"
+	var signal_color:=Color("#FFD28B") if warning else tint
+	var pulse:=.65+.35*sin(clock*20.0)
+	if warning:
+		draw_circle(center,rect.size.x*.82,Color(signal_color,.10+.08*pulse))
+		var ratio:=clampf(phase_time/maxf(.01,warning_total),0,1)
+		draw_arc(center,rect.size.x*.76,-PI/2,-PI/2+TAU*(1-ratio),32,signal_color,2,true)
+	if pattern=="resonance_pulse":
+		for zone:Rect2 in warning_zones:
+			var local:=Rect2(zone.position-position,zone.size)
+			draw_rect(local,Color(signal_color,.07+.08*pulse if warning else .27))
+			draw_rect(local,Color(signal_color,.70 if warning else .92),false,2.0)
+			if not warning:
+				draw_arc(center,18+attack_elapsed*160.0,0,TAU,32,Color(signal_color,.55),2.5,true)
+	elif warning and pattern in ["needle_rush","web_leap","swoop"]:
+		var points:=PackedVector2Array()
+		for i in range(13):
+			var t:=float(i)/12
+			var point:=attack_from.lerp(attack_to,t)-position+center
+			if pattern=="web_leap":
+				point.y-=sin(t*PI)*74.0
+			elif pattern=="swoop":
+				point.y-=sin(t*PI)*18.0
+			points.append(point)
+		draw_polyline(points,Color(signal_color,.20),rect.size.x*.62,true)
+		draw_polyline(points,Color(signal_color,.85),2,true)
+	elif warning:
+		var muzzle:=center+Vector2(direction*12,-3)
+		var aim:=(target-Vector2(0,24)-position-muzzle).normalized()
+		if aim.length_squared()<.001:
+			aim=Vector2(direction,0)
+		var angles:Array=[0.0] if pattern=="pulse_burst" else [-.15,.15] if pattern=="split_spit" else [-.26,0.0,.26]
+		for angle:float in angles:
+			draw_line(muzzle,muzzle+aim.rotated(angle)*float(_ordinary_parameters()[1]),Color(signal_color,.46),1.8,true)
+
 func boss_tier() -> int:
 	if hp*3 > max_hp*2:
 		return 1
@@ -337,6 +602,8 @@ func configure(spec: Dictionary, world_game: Node2D, boss_id: String = "") -> vo
 		var path:="res://assets/sprites/"+String(canonical_ids.get(kind,kind))+".webp"
 		if ResourceLoader.exists(path):
 			sprite=load(path) as Texture2D
+	if not boss:
+		_ordinary_initialize()
 	z_index = 4
 
 func hit_rect() -> Rect2:
@@ -379,53 +646,7 @@ func step(dt: float, p: ExpeditionPlayer) -> void:
 	if boss:
 		_step_boss(dt,p)
 		return
-	var flying := kind in ["flying","glasswing"]
-	var distance := absf(position.x-p.position.x)
-	match phase:
-		"patrol":
-			if flying:
-				position.y = origin_y+sin(clock*1.6)*55
-			position.x = move_toward(position.x,origin_x+sin(clock*1.1)*55,90.0*dt)
-			if distance < 330 and phase_time <= 0:
-				target = p.position
-				direction = 1.0 if target.x > position.x else -1.0
-				_start("telegraph",.46)
-		"telegraph":
-			if phase_time <= 0:
-				attack_count += 1
-				_start("attack",.30)
-				var dy := -8.0 if flying else -35.0
-				var muzzle := position+Vector2(0,dy)
-				if kind in ["sentinel","warden","cryo","heart","final"]:
-					var count := 1
-					var aim := (target+Vector2(0,-24)-muzzle).normalized()
-					for i in range(count):
-						var angle := (float(i)-float(count-1)/2.0)*.20
-						game.fire_enemy(muzzle,aim.rotated(angle),9,tint,4.0)
-				elif kind == "slam":
-					for dir: float in [-1.0,1.0]:
-						game.fire_enemy(position+Vector2(0,-14),Vector2(dir,-.08),16,tint,9.0)
-		"attack":
-			if kind in ["mite","pounce","flying","glasswing","weaver","trench"]:
-				position.x += direction*245.0*dt
-				if flying:
-					position.y = move_toward(position.y,target.y-35,260*dt)
-			elif kind == "slam":
-				position.x += direction*160*dt
-			position.x = clampf(position.x,100,game.world_size.x-100)
-			if hit_rect().intersects(p.hit_rect()):
-				p.damage(10,position.x)
-			if phase_time <= 0:
-				_start("recovery",.78)
-		"recovery":
-			if flying:
-				position.y = move_toward(position.y,origin_y,190*dt)
-			if phase_time <= 0:
-				_start("patrol",.8)
-	# Body contact remains readable; off-attack contact is milder.
-	if phase != "telegraph" and hit_rect().intersects(p.hit_rect()):
-		p.damage(6,position.x)
-	queue_redraw()
+	_ordinary_step(dt,p)
 
 func _draw() -> void:
 	var rect := hit_rect()
@@ -434,24 +655,30 @@ func _draw() -> void:
 	var center := rect.get_center()
 	if boss:
 		_draw_boss_signals(rect)
-	elif phase == "telegraph":
-		draw_circle(center,rect.size.x*.85,Color(tint,.16))
-		draw_arc(center,rect.size.x*.8,0,TAU,32,tint,2.0,true)
-		var aim:Vector2=(target-position-Vector2(0,24)-center).normalized()
-		var aim_end:=target-position-Vector2(0,24)
-		draw_line(center,aim_end,Color(tint,.48),1.6,true)
-		if kind in ["cryo","final"]:
-			for angle:float in [-.20,.20]:
-				draw_line(center,center+aim.rotated(angle)*255,Color(tint,.25),1.4,true)
-		elif kind=="slam":
-			draw_arc(center+Vector2(0,rect.size.y*.32),rect.size.x,0,TAU,32,tint,2.4,true)
+	else:
+		_draw_ordinary_signals(rect)
 	if sprite != null:
 		var side := (188.0 if id=="echo" else 156.0) if boss else 65.0
 		var drift:=sin(clock*5.0)*2.0 if kind in ["flying","glasswing"] else sin(clock*3.0)*1.5
 		var stretch:=1.04 if phase=="telegraph" else .97 if phase=="recovery" else 1.0
+		if not boss:
+			if phase=="telegraph" and pattern in ["needle_rush","web_leap"]:
+				stretch=.78
+			elif phase=="attack" and pattern in ["needle_rush","swoop"]:
+				stretch=.84
+			elif phase=="recovery":
+				stretch=.91
+			elif phase=="patrol" and ordinary_patrol_target!=position.x:
+				stretch=1.0+sin(clock*13.0)*.05
+			if flash>0:
+				stretch*=.88
 		var sz:=Vector2(side/stretch,side*stretch)
 		var sprite_center:=center if kind in ["flying","glasswing"] else Vector2(0,-sz.y*.46)
+		if not boss and direction<0:
+			draw_set_transform(Vector2.ZERO,0,Vector2(-1,1))
 		draw_texture_rect(sprite,Rect2(sprite_center-sz/2+Vector2(0,drift),sz),false,Color.WHITE if flash>0 else Color(1,1,1))
+		if not boss and direction<0:
+			draw_set_transform(Vector2.ZERO)
 		if boss and phase=="recovery":
 			draw_arc(center,rect.size.x*.43,0,TAU,30,Color(tint,.74),2.0,true)
 	else:
@@ -477,5 +704,9 @@ func _draw() -> void:
 		draw_circle(center,r*.18,Color("#EAFBF5"))
 		draw_arc(center,r*.89,0,TAU,24,c.darkened(.15),2,true)
 	if not boss:
+		if flash>0.0:
+			var hit_color:=Color("#FAFFF0")
+			hit_color.a=clampf(flash/.10,0,1)
+			draw_arc(center,rect.size.x*.62+(.10-flash)*70,0,TAU,32,hit_color,2.5,true)
 		draw_rect(Rect2(center+Vector2(-20,-rect.size.y*.65),Vector2(40,4)),Color("#15252F"))
 		draw_rect(Rect2(center+Vector2(-20,-rect.size.y*.65),Vector2(40.0*hp/max_hp,4)),tint)
