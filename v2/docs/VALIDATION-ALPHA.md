@@ -19,3 +19,11 @@ Le jeu est une alpha jouable, pas une production commerciale achevée. Les anima
 - 13 captures du moteur 1280 × 720, dont le menu, la pause, Game Over et une comparaison de la même vue du Nacre. États de progression préparés pour la recette, pas de playthrough humain continu.
 - Export Web Godot officiel 4.8 non-threaded : archive modèles SHA256 b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78 vérifiée. Le paquet inclut `world.json`, la version compilée et les assets (environ 38 MiB). L’export s’exécute réellement localement dans Chromium WebGL2; essai du menu, déplacement, saut, pause et intégration dans le portfolio. Les sauvegardes sont locales au navigateur. Pas de serveur de simulation, multijoueur, compte ni télémétrie de jeu.
 - Le jeu reste une alpha jouable. Aucun benchmark sur différentes machines, aucun test iOS de gameplay ni manette physique, et pas de playthrough humain intégral.
+
+## Mise à jour V2.2 — campagne, phases de combat et ergonomie
+
+- 450 vérifications automatisées réussies : 121 moteur, 44 exploration/interface, 29 profondeur, 19 objectifs/route, 9 tactile, 44 tunnels Morphose, 160 scénarios de boss et ennemis, 13 sorties d'échelle, 6 monde et 5 assets.
+- Six tunnels réellement traversés debout (refus), compacté (passage aller/retour) ; la remise debout sous plafond est bloquée. Test d’intégration de Kérak avant obtention du pouvoir. Cinq boss, trois tiers et quinze patterns avec anticipation, attaque, récupération et mutation. Les ennemis morts deviennent invisibles immédiatement et ne peuvent plus infliger de dégâts de contact.
+- Sorties latérales d’échelles contrôlées par les collisions, sans téléportation ni saut obligatoire ; tests des obstacles et absence de plateforme.
+- Guidage de treize objectifs, quatre actes, journal de transmissions et itinéraire des accès réellement ouverts. Tableau des commandes et interface tactile multi-touch.
+- Recette native avec entrées simulées et états de progression préparés, sauvegardes isolées. Les captures sont des vues du moteur ; aucun playthrough humain intégral ou mesure de performances, et aucun appareil iOS physique testé.
