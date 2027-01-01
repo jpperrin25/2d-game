@@ -62,6 +62,8 @@ func _capture() -> void:
 		for i in range(10):
 			await physics_frame
 		await _shot(room_id)
+	game._enter_room("B01","",Vector2(550,818))
+	game._update_hud()
 	game._show_map()
 	await _shot("map")
 	game._set_play()
@@ -92,6 +94,26 @@ func _capture() -> void:
 	game._show_pause()
 	game._update_hud()
 	await _shot("pause")
+	game._show_controls()
+	await _shot("controls")
+	game._return_from_controls()
+	game._show_journal()
+	await _shot("journal")
+	game._set_play()
+	game._enter_room("A03","",Vector2(330,game.floor_y-2))
+	game.player.reset_for_room(Vector2(335,game.floor_y-2))
+	game.player.morphed=true
+	game.player._set_shape(true)
+	game.player.position.x=420
+	game._update_camera(0.0,true)
+	for i in range(10):await physics_frame
+	await _shot("morph-tunnel")
+	game._enter_room("B01","",Vector2(550,818))
+	game.touch_mode=1
+	game._update_hud()
+	await _shot("touch")
+	game.touch_mode=2
+	game._update_hud()
 	game._set_play()
 	game.player.health=0
 	game._show_death()

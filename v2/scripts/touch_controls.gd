@@ -4,7 +4,7 @@ extends Control
 signal menu_request(action:String)
 const KEYS: Array = [
 	["move_left",Vector2(52,625),"G"],["move_right",Vector2(184,625),"D"],
-	["aim_up",Vector2(118,557),"HAUT"],["aim_down",Vector2(118,690),"BAS"],
+	["aim_up",Vector2(118,557),"HAUT"],["aim_down",Vector2(118,675),"BAS"],
 	["interact",Vector2(1010,470),"ACT."],["morph",Vector2(1100,470),"MORPH"],
 	["grapple",Vector2(1190,470),"FILIN"],["missile",Vector2(1010,560),"LOURD"],
 	["charge",Vector2(1100,560),"CHARGE"],["dash",Vector2(1190,560),"DASH"],

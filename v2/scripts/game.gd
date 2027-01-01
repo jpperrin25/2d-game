@@ -254,6 +254,8 @@ func _enter_room(next: String, from: String, exact: Vector2) -> void:
 		_add_platform(Rect2(float(part[0]),floor_y,float(part[1]),world_size.y-floor_y))
 	for raw: Array in room.get("platforms",[]):
 		_add_platform(Rect2(float(raw[0]),float(raw[1]),float(raw[2]),float(raw[3])))
+	for roof: Rect2 in WorldData.tunnel_roofs(room):
+		_add_platform(roof)
 	# World boundaries do not have decorative hitboxes.
 	_add_boundary(Rect2(-24,0,24,world_size.y))
 	_add_boundary(Rect2(world_size.x,0,24,world_size.y))
@@ -521,7 +523,7 @@ func _interaction() -> void:
 			line="Intégrer module de santé"
 		"checkpoint":
 			line="Synchroniser / soigner / sauvegarder"
-	prompt_label.text="[E] / [Y]   "+line
+	prompt_label.text=("[ACT.]   " if touch_controls!=null and touch_controls.visible else "[E] / [Y]   ")+line
 	if Input.is_action_just_pressed("interact"):
 		_do_interaction(kind,item)
 
@@ -634,7 +636,7 @@ func _build_hud() -> void:
 	vb.add_child(info_label)
 	var right:=PanelContainer.new()
 	right.position=Vector2(906,16)
-	right.size=Vector2(352,88)
+	right.size=Vector2(352,106)
 	right.add_theme_stylebox_override("panel",_style(Color("#102531BA")))
 	hud.add_child(right)
 	gameplay_hud_nodes.append(right)
@@ -743,9 +745,11 @@ func _update_hud() -> void:
 	if mode=="play" and objective_index!=int(objective["index"]):
 		var previous:=objective_index
 		objective_index=int(objective["index"])
-		if previous<0 or int(objective["act"])!=int(Guide.GOALS[mini(previous,Guide.GOALS.size()-1)][4]):
+		if previous<0:
 			signal_label.text=Guide.TRANSMISSIONS[objective["act"]]
-			signal_time=13.0
+		else:
+			signal_label.text=Guide.BEATS[objective_index]
+		signal_time=13.0
 	var boss:NereideEnemy=null
 	for e: NereideEnemy in enemies:
 		if e.boss and e.hp>0:
@@ -866,21 +870,33 @@ func _toggle_details() -> void:
 	if mode=="menu": _show_menu()
 	elif mode=="pause": _show_pause()
 
-func _command_row(keys:String, action:String) -> void:
-	var row:=HBoxContainer.new()
-	var col:=_label(keys,18,Color("#91EBDC"))
-	col.custom_minimum_size.x=204
+func _command_row(parent:VBoxContainer,keys:String, action:String) -> void:
+	var row:=VBoxContainer.new()
+	row.add_theme_constant_override("separation",1)
+	var col:=_label(keys,15,Color("#91EBDC"))
 	row.add_child(col)
-	var desc:=_label(action,18)
-	desc.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	var desc:=_label(action,16)
 	desc.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	row.add_child(desc)
-	overlay_box.add_child(row)
+	parent.add_child(row)
 
 func _show_controls() -> void:
 	controls_return="pause" if mode=="pause" else "menu"
 	_clear_overlay("controls","Commandes clavier","MANUEL DE L'ARMURE / AZERTY + QWERTY")
-	for pair:Array in [
+	overlay_panel.position=Vector2(112,62)
+	overlay_panel.size=Vector2(1056,594)
+	overlay_box.custom_minimum_size.x=980
+	_button("Retour au menu précédent",_return_from_controls)
+	var grid:=HBoxContainer.new()
+	grid.add_theme_constant_override("separation",40)
+	overlay_box.add_child(grid)
+	var left:=VBoxContainer.new()
+	var right:=VBoxContainer.new()
+	for column:VBoxContainer in [left,right]:
+		column.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		column.add_theme_constant_override("separation",7)
+		grid.add_child(column)
+	var entries:Array=[
 		["Q / D · A / D · flèches","Se déplacer"],
 		["ESPACE","Saut / double saut après déblocage"],
 		["MAJ","Courir"],
@@ -894,11 +910,11 @@ func _show_controls() -> void:
 		["G (maintenir)","Filin magnétique (débloqué)"],
 		["TAB","Atlas et itinéraire"],
 		["I","Archives"],
-		["V / ÉCHAP","Audio / pause"]]:
-		_command_row(pair[0],pair[1])
+		["V / ÉCHAP","Audio / pause"]]
+	for n in range(entries.size()):
+		_command_row(left if n<7 else right,entries[n][0],entries[n][1])
 	_paragraph("TACTILE : choisissez le mode dans le menu. Tournez le téléphone en paysage. Deux pouces : croix à gauche, actions à droite. Les pouvoirs non acquis restent grisés.",15)
 	_paragraph("MANETTE : stick gauche / croix, A saut, X tir, Y interaction, B dash, LB morphose, RB projectile lourd, clic stick droit charge, clic stick gauche grappin, Start pause, Back carte.",15)
-	_button("Retour",_return_from_controls)
 
 func _return_from_controls() -> void:
 	if controls_return=="pause":_show_pause()
@@ -906,10 +922,14 @@ func _return_from_controls() -> void:
 
 func _show_journal() -> void:
 	_clear_overlay("journal","Journal de mission","DOSSIER ORPHEUS / TRANSMISSIONS")
+	_button("Retour mission",_set_play)
 	var current:=Guide.current(world,run,room_id)
 	for n in range(int(current["act"])+1):
 		_paragraph(Guide.ACTS[n],20)
 		_paragraph(Guide.TRANSMISSIONS[n],17)
+	_paragraph("TRANSMISSIONS REÇUES",18)
+	for n in range(int(current["index"])+1):
+		_paragraph(Guide.BEATS[n],16)
 	_paragraph("OBJECTIF ACTUEL",18)
 	_paragraph(Guide.description(current,world),18)
 	_paragraph("Les archives consultées contiennent les preuves de cette expédition. Les voies secondaires et les réserves sont libres à explorer.",16)
@@ -922,11 +942,12 @@ func _toggle_guide() -> void:
 func _show_pause() -> void:
 	_clear_overlay("pause","Mission suspendue","RELAIS ARGOS  /  LIAISON MAINTENUE")
 	_paragraph(room_id+"  •  "+room["name"]+"   /   "+str(player.health)+" PV",18)
+	_paragraph(Guide.description(Guide.current(world,run,room_id),world),17)
 	_button("Reprendre l'exploration",_set_play)
+	_button("Commandes clavier et manette",_show_controls)
 	_button("Carte des secteurs",_show_map)
 	_button("Archives collectées",_show_codex)
 	_button("Journal de mission",_show_journal)
-	_button("Commandes clavier et manette",_show_controls)
 	_button("Guidage : actif" if guide_enabled else "Guidage : désactivé",_toggle_guide)
 	_button("Décors : enrichis" if scene_details else "Décors : essentiels",_toggle_details)
 	_button(_touch_label(),_toggle_touch)
@@ -945,6 +966,7 @@ func _show_archive(item: Dictionary) -> void:
 
 func _show_codex() -> void:
 	_clear_overlay("codex","Archives du Réseau","%d FRAGMENTS COLLECTÉS"%run.archives.size())
+	_button("Retour mission",_set_play)
 	if run.archives.is_empty():
 		_paragraph("Aucune archive collectée. Les bornes lumineuses se consultent avec E.")
 	for rid: String in world["rooms"]:
@@ -956,6 +978,7 @@ func _show_codex() -> void:
 
 func _show_map() -> void:
 	_clear_overlay("map","Atlas de Néréide-7","%d / %d SALLES DÉCOUVERTES"%[run.visited.size(),world["rooms"].size()])
+	_button("Retour mission",_set_play)
 	var map_view:=WorldMapView.new()
 	map_view.setup(world,run,room_id)
 	map_view.highlighted_route=Guide.current(world,run,room_id)["route"] if guide_enabled else []
@@ -1022,7 +1045,8 @@ func _draw() -> void:
 	if scene_details: scene_depth.draw_mid(self,view_origin,world_clock)
 	# Controlled bottom shadow rail and ground. Geometry is separate from background.
 	for rect: Rect2 in solids:
-		_draw_terrain(rect)
+		if not WorldData.tunnel_roofs(room).has(rect): _draw_terrain(rect)
+	_draw_tunnels()
 	_draw_architecture()
 	if scene_details: _draw_environmental_mark()
 	_draw_hazards()
@@ -1061,6 +1085,23 @@ func _draw() -> void:
 				draw_arc(marker,13+sin(world_clock*4)*2,0,TAU,32,Color("#F9D58A"),2,true)
 	if screen_flash>0:
 		draw_rect(Rect2(0,0,world_size.x,world_size.y),Color(accent,screen_flash*.5))
+
+func _draw_tunnels() -> void:
+	for path:Rect2 in WorldData.tunnel_rects(room):
+		var roof:=Rect2(path.position.x,0,path.size.x,path.position.y)
+		draw_rect(roof,terrain.darkened(.56))
+		if terrain_texture!=null:draw_texture_rect(terrain_texture,roof,true,Color(1,1,1,.46))
+		draw_rect(roof,accent.darkened(.48),false,3)
+		for y in range(24,int(path.position.y)-36,64):
+			draw_line(Vector2(path.position.x+7,y),Vector2(path.end.x-7,y+16),Color(accent,.24),2,true)
+		draw_rect(path,Color("#07161EE0"))
+		draw_line(path.position,Vector2(path.end.x,path.position.y),accent,3,true)
+		draw_line(Vector2(path.position.x,path.end.y-1),Vector2(path.end.x,path.end.y-1),accent.darkened(.2),2,true)
+		for x in range(int(path.position.x)+10,int(path.end.x)-5,26):
+			draw_line(Vector2(x,path.position.y+7),Vector2(x,path.end.y-3),Color(accent,.18),2,true)
+		for x:float in [path.position.x,path.end.x]:
+			draw_circle(Vector2(x,path.position.y+14),6,Color(accent,.60))
+			draw_string(font,Vector2(x-30,path.position.y-10),"M · CONDUIT",HORIZONTAL_ALIGNMENT_LEFT,110,12,Color("#F9D58A"))
 
 func _draw_environmental_mark() -> void:
 	var mark:=EnvironmentalStory.mark(room_id)
@@ -1228,7 +1269,7 @@ func _draw_object(obj: Dictionary) -> void:
 		var locked:=not run.meets(item.get("need",[]))
 		var secret:=bool(item.get("secret",false))
 		var c:=Color("#EAA16D") if locked else accent
-		var h:=48.0 if secret else 94.0
+		var h:=94.0
 		var t:=p.y-h+18
 		var door_shape:=PackedVector2Array([Vector2(p.x-30,p.y+22),Vector2(p.x-30,t+18),Vector2(p.x-18,t),Vector2(p.x+18,t),Vector2(p.x+30,t+18),Vector2(p.x+30,p.y+22)])
 		draw_colored_polygon(door_shape,Color("#101C28"))

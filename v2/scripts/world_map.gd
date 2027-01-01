@@ -71,7 +71,7 @@ func _draw() -> void:
 	for rid: String in positions:
 		for door: Dictionary in campaign["rooms"][rid].get("doors",[]):
 			var other:=String(door.get("to",""))
-			if not positions.has(other) or not (progress.visited.has(rid) or progress.visited.has(other)):
+			if not positions.has(other) or not (progress.visited.has(rid) or progress.visited.has(other) or (highlighted_route.has(rid) and highlighted_route.has(other))):
 				continue
 			var edge:=rid+"|"+other if rid<other else other+"|"+rid
 			if done.has(edge):

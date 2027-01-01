@@ -64,6 +64,8 @@ func _draw() -> void:
 		_rect(Rect2(float(part[0]),floor_y,float(part[1]),dimensions.y-floor_y),Color(hue,.45))
 	for raw:Array in room.get("platforms",[]):
 		_rect(Rect2(float(raw[0]),float(raw[1]),float(raw[2]),float(raw[3])),Color(hue,.65))
+	for roof:Rect2 in WorldData.tunnel_roofs(room):
+		_rect(roof,Color(hue,.65))
 	for ladder:Array in room.get("ladders",[]):
 		var a:=project(Vector2(float(ladder[0]),float(ladder[1])))
 		var b:=project(Vector2(float(ladder[0]),float(ladder[2])))

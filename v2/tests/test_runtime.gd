@@ -187,9 +187,7 @@ func _run() -> void:
 	game.player.reset_for_room(Vector2(120,638))
 	game.player.morphed=false
 	take_door("A03")
-	expect(game.room_id=="A01","secret requires actual morph mode")
-	game.player.morphed=true
-	take_door("A03")
+	expect(game.room_id=="A03","unlocked secret opens without morph-door gimmick")
 	expect(game.room_id=="A03","backtrack opens secret room")
 	var up:Dictionary=game.room["upgrades"][0]
 	game._do_interaction("upgrades",up)

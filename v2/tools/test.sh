@@ -32,4 +32,5 @@ check exploration "$godot" --headless --path "$here" --script res://tests/test_e
 check depth "$godot" --headless --path "$here" --script res://tests/test_depth.gd --fixed-fps 60
 check campaign_v22 "$godot" --headless --path "$here" --script res://tests/test_campaign_v22.gd --fixed-fps 60
 check touch_v22 "$godot" --headless --path "$here" --script res://tests/test_touch_v22.gd --fixed-fps 60
+check morph_tunnels "$godot" --headless --path "$here" --script res://tests/test_morph_tunnels.gd --fixed-fps 60
 echo 'Recette automatisée OK (ne remplace pas un playtest graphique).'

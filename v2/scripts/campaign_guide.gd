@@ -10,6 +10,22 @@ const TRANSMISSIONS: Array[String] = [
 	"ARCHIVE VENN — Nous n'avons jamais semé ces racines. Elles imitent les souvenirs des sujets. Le laboratoire doit rester connecté.",
 	"ARCHIVE VOSS — Ce que nous entendons ne vient pas d'une gorge humaine. J'ai ordonné de couper la liaison. Quelqu'un a verrouillé ma commande.",
 	"ARGOS — Deux protocoles incompatibles. Les signatures du réseau sont encore actives. Une dernière décision est nécessaire."]
+# The transmission appears when the previous task completes, not before.
+const BEATS: Array[String] = [
+	"ARGOS · Le centre de confinement est encore alimenté. Une forme a brisé la cuve ; elle bloque le dernier ascenseur.",
+	"ARGOS · Le gardien est neutralisé. Votre armure a appris son impulsion. Reprenez la clé laissée par l'équipe de sûreté.",
+	"VOSS // ENREGISTREMENT · Si tu trouves cette clé, ne cherche pas à évacuer les cuves. Ferme la liaison.",
+	"ARGOS · Des organismes imitent les circuits de contrôle. Ils ont déplacé une clé près de la forêt nacrée.",
+	"VENN // ENREGISTREMENT · La matière retient les sensations de ceux qui la touchent. Je peux encore entendre leur voix.",
+	"ARGOS · Le nid de Kérak émet une empreinte de mouvement. Approchez avec prudence ; l'armure peut en apprendre.",
+	"ARGOS · Compression acquise. Les conduits étroits ne sont plus un obstacle. Une clé de service est restée dans le nid.",
+	"VOSS // ENREGISTREMENT · Le passage cryogénique s'est fermé seul. Rétablissez l'armurerie avant de poursuivre.",
+	"ARGOS · Cryostase. Le froid provient du réseau, pas des réfrigérateurs. Iskra protège le passage vers la faille.",
+	"VOSS // ENREGISTREMENT · Basalte a scellé l'accès profond. Ne laissez pas la station décider pour vous.",
+	"ARGOS · Les structures sous la station ne sont pas d'origine humaine. Une clé de puissance subsiste dans les archives.",
+	"VENN // ENREGISTREMENT · Ce n'est pas une résurrection. Ce sont des traces. Je refuse pourtant de les laisser s'éteindre.",
+	"ARGOS · Le protocole est réactivé. La transmission converge vers le cœur. Le signal attend votre réponse.",
+	"ARGOS · Liaison interrompue. Les traces demeurent. Fin de transmission."]
 # Each record: room, kind, id, player objective, act index.
 const GOALS: Array = [
 	["A02","boss","aeralith","Neutraliser le gardien du confinement",0],
