@@ -1,6 +1,6 @@
 # ORPHEUS — Néréide-7 / Lost Signal V2 alpha
 
-Reconstruction personnelle **Godot 4.8 / GDScript**, distincte de la V1 Epitech Java/LibGDX conservée sur la branche archive/v1-epitech. Moteur de rendu Compatibility compatible avec un GPU Intel intégré. Campagne courte originale : la station de surface, le Nacre, Cryostase et le Réseau profond. 20 salles (dont 4 secrètes), 5 rencontres de boss dont les 3 canons historiques; retour en arrière, 4 modules, quatre clés/terminaux séparés, arsenal fictif, archives, trois extensions PV et sauvegarde locale. La V2 alpha n'est pas une production commerciale achevée.
+Reconstruction personnelle **Godot 4.8 / GDScript**, distincte de la V1 Epitech Java/LibGDX conservée sur la branche archive/v1-epitech. Moteur de rendu Compatibility compatible avec un GPU Intel intégré. Campagne courte originale : la station de surface, le Nacre, Cryostase et le Réseau profond. 20 salles (dont 4 secrètes), 5 rencontres de boss dont les 3 canons historiques; retour en arrière, 5 modules (dont filin magnétique), quatre clés/terminaux séparés, arsenal fictif, archives, trois extensions PV et sauvegarde locale. La V2 alpha n'est pas une production commerciale achevée.
 
 ## Exécuter
 
@@ -9,15 +9,15 @@ Depuis la racine : `./v2/tools/install-godot-linux.sh` (si moteur absent), puis 
 - Ouvrir ce dossier `v2/` dans l'éditeur Godot 4.8 (projet `project.godot`), puis F6/F5 depuis la scène principale.
 - CLI : `godot --path v2` depuis la racine du dépôt. Sur le HP, utiliser le binaire portable Godot préparé dans `~/.local/opt/orpheus-godot-4.8/`.
 - Aucun plugin, aucune dépendance système additionnelle ni accès Internet en jeu. Le moteur local importe les ressources présents dans `assets/`. Les éléments visuels indisponibles ont un rendu de secours original.
-- Commandes détaillées (clavier AZERTY/QWERTY et manette) dans le menu.
+- Commandes détaillées (clavier AZERTY/QWERTY et manette) dans le menu. ↑/↓ ou Z/S : grimper/descendre près d’une échelle, Espace : sauter et lâcher ; G maintenu (clic stick gauche à la manette), puis relâché : tirer le filin magnétique et conserver l’élan après déblocage.
 
 ## Architecture extensible
 
-`data/world.json` est le registre des biomes, salles, portes, boss et terminaux. Pour ajouter une zone : ajouter une entrée de biome (nom, accent, dark, terrain) et un fond WEBP optionnel de même identifiant dans `assets/backgrounds/`; ajouter des salles à `rooms` et leurs rectangles de plateformes au format [x,y,w,h], leurs sorties réciproques, archives, objets et éventuels checkpoints. Les pièces peuvent aussi définir `floor_segments` ([x,largeur]) pour des fosses réellement ouvertes, `hazards` (kind, rect, damage) pour eau ralentissante, vapeur/pulsations intermittentes et froid protégé par le module. Chaque sortie déclare `to,x,y,label` et éventuellement `need` (liste de flags), `mode` et `secret`. La vue de conception est 1280×720 ; chaque salle déclare sa propre taille [largeur,hauteur] et son sol y=hauteur−60. La caméra suit le joueur, avec anticipation et limites propres à chaque salle ; décalages de fond et salles verticales séparent le fond illustré de la géométrie. Une porte à hauteur peut nécessiter un double saut et une plateforme cohérente. Toute extension doit avoir une route d'entrée et de retour, et une chaîne de capacités atteignable sans softlock.
+`data/world.json` est le registre des biomes, salles, portes, boss et terminaux. Pour ajouter une zone : ajouter une entrée de biome (nom, accent, dark, terrain) et un fond WEBP optionnel de même identifiant dans `assets/backgrounds/`; ajouter des salles à `rooms` et leurs rectangles de plateformes au format [x,y,w,h], leurs sorties réciproques, archives, objets et éventuels checkpoints. Les pièces peuvent aussi définir `floor_segments` ([x,largeur]) pour des fosses réellement ouvertes, `hazards` (kind, rect, damage) pour eau ralentissante, vapeur/pulsations intermittentes et froid protégé par le module. Une échelle facultative est décrite par `ladders: [[x, y_haut, y_bas]]` (position des pieds, espace libre le long des rails) ; un anneau magnétique par `grapple_anchors: [[x,y]]`. Le filin débloqué par Basalte sélectionne le point aérien visible le plus proche dans un rayon de 490 pixels. Les échelles et anneaux sont répartis dans les quatre biomes. Chaque sortie déclare `to,x,y,label` et éventuellement `need` (liste de flags), `mode` et `secret`. La vue de conception est 1280×720 ; chaque salle déclare sa propre taille [largeur,hauteur] et son sol y=hauteur−60. La caméra suit le joueur, avec anticipation et limites propres à chaque salle ; décalages de fond et salles verticales séparent le fond illustré de la géométrie. Une porte à hauteur peut nécessiter un double saut et une plateforme cohérente. Toute extension doit avoir une route d'entrée et de retour, et une chaîne de capacités atteignable sans softlock.
 
 - `world_data.gd` : lecture du contrat de données.
 - `run_state.gd` : pouvoirs, clés, terminaux, boss, archives, santé max, checkpoint et sérialisation.
-- `player.gd` : déplacement, coyote time / jump buffer, saut variable / double, dash, transformation, tir & effets.
+- `player.gd` : déplacement, coyote time / jump buffer, saut variable / double, montée/descente d’échelles, filin magnétique, dash, transformation, tir & effets.
 - `enemy.gd` : automates lisibles anticipation / attaque / récupération, familles et boss.
 - `game.gd` : transitions, géométrie, collisions, projectiles, UI et états de campagne.
 - `tests/test_world.py` : cohérence du graphe, prérequis, atteignabilité, réciprocité et identifiants.
@@ -30,7 +30,7 @@ Le système d'écriture du monde utilise des filtres génériques : un nouveau b
 
 `godot --headless --path v2 --editor --import --quit`
 
-`godot --headless --path v2 --script tests/test_runtime.gd --fixed-fps 60` — recette intégrée (clavier simulé, collisions, portes, boss par projectiles, modules, archives, sauvegarde isolée, réapparition et extension de biome).
+`godot --headless --path v2 --script tests/test_runtime.gd --fixed-fps 60` — recette intégrée (clavier simulé, collisions, portes, boss par projectiles, modules, archives, sauvegarde isolée et migration, échelles et franchissement réel d’une fosse au grappin, réapparition et extension de biome).
 
 La sauvegarde locale est gérée dans `user://orpheus-v2-campaign.json`. Les données nécessaires à la progression persistent indépendamment de l'état temporaire des ennemis, projectiles et positions.
 

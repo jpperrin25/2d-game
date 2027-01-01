@@ -41,6 +41,8 @@ static func validate(data: Dictionary) -> PackedStringArray:
 		var power:String=spec.get("power","")
 		if power!="":
 			valid_flags[power]=true
+		for bonus: String in spec.get("bonus_powers",[]):
+			valid_flags[bonus]=true
 	for spec: Dictionary in data["terminals"].values():
 		valid_flags[spec.get("unlock","")]=true
 	for rid: String in rooms:
@@ -54,6 +56,20 @@ static func validate(data: Dictionary) -> PackedStringArray:
 		for rect: Array in r.get("platforms",[]):
 			if rect.size()!=4 or float(rect[0])<0 or float(rect[1])<0 or float(rect[0])+float(rect[2])>float(dims[0]) or float(rect[1])+float(rect[3])>float(dims[1])-60:
 				issues.append(rid+": platform outside room")
+		for ladder: Array in r.get("ladders",[]):
+			if ladder.size()!=3 or float(ladder[0])<24 or float(ladder[0])>float(dims[0])-24 or float(ladder[1])<50 or float(ladder[1])>=float(ladder[2]) or float(ladder[2])>float(dims[1])-60:
+				issues.append(rid+": invalid ladder")
+				continue
+			for platform: Array in r.get("platforms",[]):
+				if platform.size()==4 and float(ladder[0])>float(platform[0])-16 and float(ladder[0])<float(platform[0])+float(platform[2])+16 and float(ladder[1])<float(platform[1])+float(platform[3]) and float(ladder[2])-48>float(platform[1]):
+					issues.append(rid+": ladder intersects platform")
+		for anchor: Array in r.get("grapple_anchors",[]):
+			if anchor.size()!=2 or float(anchor[0])<24 or float(anchor[0])>float(dims[0])-24 or float(anchor[1])<30 or float(anchor[1])>=float(dims[1])-150:
+				issues.append(rid+": invalid grapple anchor")
+				continue
+			for platform: Array in r.get("platforms",[]):
+				if platform.size()==4 and Rect2(float(platform[0]),float(platform[1]),float(platform[2]),float(platform[3])).has_point(to_vec(anchor)):
+					issues.append(rid+": grapple anchor inside platform")
 		for segment: Array in r.get("floor_segments",[]):
 			if segment.size()!=2 or float(segment[0])<0 or float(segment[0])+float(segment[1])>float(dims[0]):
 				issues.append(rid+": invalid floor segment")

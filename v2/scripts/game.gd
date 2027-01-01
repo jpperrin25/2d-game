@@ -149,7 +149,7 @@ func _setup_inputs() -> void:
 		"run":[KEY_SHIFT], "morph":[KEY_M], "charge":[KEY_C],
 		"missile":[KEY_R], "aim_up":[KEY_UP,KEY_W,KEY_Z],
 		"aim_down":[KEY_DOWN,KEY_S], "pause":[KEY_ESCAPE],
-		"map":[KEY_TAB], "codex":[KEY_I], "mute":[KEY_V]
+		"grapple":[KEY_G], "map":[KEY_TAB], "codex":[KEY_I], "mute":[KEY_V]
 	}
 	for action: String in binds:
 		if not InputMap.has_action(action):
@@ -160,7 +160,7 @@ func _setup_inputs() -> void:
 			InputMap.action_add_event(action,event)
 	var joy: Dictionary = {"jump":JOY_BUTTON_A,"fire":JOY_BUTTON_X,"interact":JOY_BUTTON_Y,
 		"dash":JOY_BUTTON_B,"morph":JOY_BUTTON_LEFT_SHOULDER,"missile":JOY_BUTTON_RIGHT_SHOULDER,
-		"charge":JOY_BUTTON_RIGHT_STICK,"map":JOY_BUTTON_BACK,"pause":JOY_BUTTON_START,
+		"charge":JOY_BUTTON_RIGHT_STICK,"grapple":JOY_BUTTON_LEFT_STICK,"map":JOY_BUTTON_BACK,"pause":JOY_BUTTON_START,
 		"move_left":JOY_BUTTON_DPAD_LEFT,"move_right":JOY_BUTTON_DPAD_RIGHT,
 		"aim_up":JOY_BUTTON_DPAD_UP,"aim_down":JOY_BUTTON_DPAD_DOWN}
 	for action: String in joy:
@@ -391,6 +391,33 @@ func _step_projectiles(dt: float) -> void:
 			spawn_effect(new_pos,p["color"],4)
 			projectiles.remove_at(i)
 
+# Authored non-solid traversal aids. Feet coordinate permits a ladder entry at
+# either end or from a mid-air crossing without modifying physical platforms.
+func find_ladder(feet: Vector2) -> Array:
+	var best:Array=[]
+	var score:=34.0
+	for ladder:Array in room.get("ladders",[]):
+		var dx:=absf(feet.x-float(ladder[0]))
+		if dx<score and feet.y>=float(ladder[1])-18 and feet.y<=float(ladder[2])+12:
+			best=ladder.duplicate()
+			score=dx
+	return best
+
+func grapple_line_clear(origin: Vector2,target: Vector2) -> bool:
+	var ray:=PhysicsRayQueryParameters2D.create(origin,target,1)
+	return get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
+
+func find_grapple_anchor(origin: Vector2,max_range: float) -> Vector2:
+	var best:=Vector2(INF,INF)
+	var range_left:=max_range
+	for raw:Array in room.get("grapple_anchors",[]):
+		var point:=WorldData.to_vec(raw)
+		var distance:=origin.distance_to(point)
+		if point.y<origin.y-25 and distance<range_left and grapple_line_clear(origin,point):
+			best=point
+			range_left=distance
+	return best
+
 func movement_multiplier(rect: Rect2) -> float:
 	for hazard: Dictionary in room.get("hazards",[]):
 		var raw:Array=hazard["rect"]
@@ -521,7 +548,7 @@ func _do_interaction(kind: String,item: Dictionary) -> void:
 			_show_toast("SYNCHRONISATION OK  /  SAUVEGARDE",3)
 
 func _requirements(needs: Array) -> String:
-	var names: Dictionary={"morph":"Morphose","double_jump":"Double saut","elevators":"Ascenseurs","portals":"Portails","missiles":"Armurerie","ice_armor":"Armure cryostable","wall_break":"Brise-paroi","charged_plasma":"Plasma chargé"}
+	var names: Dictionary={"morph":"Morphose","double_jump":"Double saut","elevators":"Ascenseurs","portals":"Portails","missiles":"Armurerie","ice_armor":"Armure cryostable","wall_break":"Brise-paroi","grapple":"Filin magnétique","charged_plasma":"Plasma chargé"}
 	var missing:=PackedStringArray()
 	for flag: String in needs:
 		if not run.has(flag):
@@ -613,7 +640,7 @@ func _build_hud() -> void:
 	toast_label.add_theme_color_override("font_outline_color",Color("#101D2B"))
 	toast_label.add_theme_constant_override("outline_size",6)
 	hud.add_child(toast_label)
-	var controls:=_label("← → / Q D  DÉPLACER    ESPACE  SAUT    F  PLASMA    E  INTERAGIR    TAB  CARTE    I  ARCHIVES    ESC  PAUSE",13,Color("#B0C7CA"))
+	var controls:=_label("← → / Q D  DÉPLACER    ESPACE  SAUT    F  PLASMA    E  INTERAGIR    ↑↓ ÉCHELLE    G  GRAPPIN    TAB  CARTE    I  ARCHIVES    ESC  PAUSE",13,Color("#B0C7CA"))
 	controls.position=Vector2(165,684)
 	controls.size=Vector2(970,22)
 	controls.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
@@ -650,7 +677,7 @@ func _update_hud() -> void:
 	hpbar.max_value=run.max_health
 	hpbar.value=player.health
 	enbar.value=player.energy
-	info_label.text="%d/%d PV  •  %d ÉNERGIE   •  %d MISSILES   •  %d/4 MODULES" % [player.health,run.max_health,int(player.energy),player.missile_charge if run.has("missiles") else 0,run.powers.size()]
+	info_label.text="%d/%d PV  •  %d ÉNERGIE   •  %d MISSILES   •  %d/5 MODULES" % [player.health,run.max_health,int(player.energy),player.missile_charge if run.has("missiles") else 0,run.powers.size()]
 	mission_label.text=biome["name"]+"\n"+_mission()
 	var boss:NereideEnemy=null
 	for e: NereideEnemy in enemies:
@@ -748,8 +775,8 @@ func _show_menu() -> void:
 
 func _show_controls() -> void:
 	_clear_overlay("controls","Commandes","DOSSIER D'EXPÉDITION")
-	_paragraph("Clavier : flèches ou Q/D (A/D) pour avancer, Espace pour sauter, Maj pour courir. F : plasma, Z / ↑ : viser haut, S / ↓ : viser bas en l'air. Ctrl/K : dash. E : interaction. M : morphose débloquée, R : missile débloqué, C maintenu puis relâché : plasma chargé. TAB : carte, I : archives, V : audio, Échap : pause.",18)
-	_paragraph("Manette : stick gauche / croix, A : saut, X : tir, Y : interaction, B : dash, LB : morphose, RB : missile, clic stick droit : charge. Start : pause, Back : carte.",18)
+	_paragraph("Clavier : flèches ou Q/D (A/D) pour avancer, Espace pour sauter, Maj pour courir. F : plasma, Z / ↑ : viser haut, S / ↓ : viser bas en l'air. Près d’une échelle, ↑/↓ pour grimper ; Espace : lâcher et sauter. G maintenu : grappin magnétique débloqué, relâcher pour conserver l’élan. Ctrl/K : dash. E : interaction. M : morphose débloquée, R : missile débloqué, C maintenu puis relâché : plasma chargé. TAB : carte, I : archives, V : audio, Échap : pause.",18)
+	_paragraph("Manette : stick gauche / croix, A : saut, X : tir, Y : interaction, B : dash, LB : morphose, RB : missile, clic stick droit : charge, clic stick gauche : grappin ; axe vertical : échelle. Start : pause, Back : carte.",18)
 	_paragraph("Les checkpoints soignent et sauvegardent. Les modules et clés sont persistés immédiatement. Les créatures ordinaires réapparaissent au retour dans une salle.",18)
 	_button("Menu principal",_show_menu)
 
@@ -787,7 +814,7 @@ func _show_map() -> void:
 	var map_view:=WorldMapView.new()
 	map_view.setup(world,run,room_id)
 	overlay_box.add_child(map_view)
-	var module_names: Dictionary = {"double_jump":"Double saut","morph":"Morphose","ice_armor":"Armure cryo","wall_break":"Brise-paroi"}
+	var module_names: Dictionary = {"double_jump":"Double saut","morph":"Morphose","ice_armor":"Armure cryo","wall_break":"Brise-paroi","grapple":"Filin magnétique"}
 	var labels:=PackedStringArray()
 	for flag: String in run.powers:
 		labels.append(module_names.get(flag,flag))
@@ -848,6 +875,7 @@ func _draw() -> void:
 		_draw_terrain(rect)
 	_draw_architecture()
 	_draw_hazards()
+	_draw_traversal()
 	for obj: Dictionary in _objects():
 		_draw_object(obj)
 	for p: Dictionary in projectiles:
@@ -868,6 +896,27 @@ func _draw() -> void:
 		draw_circle(Vector2(x,y),1.0+float(i%3)*.65,Color(accent,.13))
 	if screen_flash>0:
 		draw_rect(Rect2(0,0,world_size.x,world_size.y),Color(accent,screen_flash*.5))
+
+func _draw_traversal() -> void:
+	for ladder:Array in room.get("ladders",[]):
+		var x:=float(ladder[0]); var top:=float(ladder[1])-24; var bottom:=float(ladder[2])
+		draw_rect(Rect2(x-18,top,36,bottom-top),Color(darkness,.75))
+		for rail:float in [-15.0,15.0]:
+			draw_line(Vector2(x+rail,top),Vector2(x+rail,bottom),terrain.lightened(.5),5,true)
+			draw_line(Vector2(x+rail,top),Vector2(x+rail,bottom),Color(accent,.68),1.5,true)
+		for y in range(int(top)+14,int(bottom),18):
+			draw_line(Vector2(x-12,y),Vector2(x+12,y),terrain.lightened(.48),4,true)
+			draw_line(Vector2(x-12,y-2),Vector2(x+12,y-2),Color(accent,.46),1,true)
+		draw_string(font,Vector2(x-18,top-5),"↑ ↓",HORIZONTAL_ALIGNMENT_LEFT,44,13,Color(accent,.93))
+	for raw:Array in room.get("grapple_anchors",[]):
+		var p:=WorldData.to_vec(raw)
+		var c:=Color("#F6CB82") if run.has("grapple") else Color("#728C91")
+		var selected:bool=player.grapple_active and player.grapple_anchor==p
+		draw_circle(p,21+sin(world_clock*3)*3,Color(c,.13 if not selected else .5))
+		draw_circle(p,11,Color("#10242F"))
+		draw_arc(p,10,0,TAU,24,c,3,true)
+		draw_line(p+Vector2(-5,0),p+Vector2(5,0),c,2,true)
+		draw_string(font,p+Vector2(-6,-18),"G" if run.has("grapple") else "×",HORIZONTAL_ALIGNMENT_LEFT,22,12,c)
 
 func _draw_fallback() -> void:
 	var bio: String=room["biome"]

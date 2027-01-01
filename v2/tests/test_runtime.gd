@@ -86,6 +86,36 @@ func _run() -> void:
 		expect(not graph.room_visible("A03"),"visual graph hides undiscovered secret")
 	game._set_play()
 
+	# Actual ladder ascent, stationary hold and sideways jump to the adjacent ledge.
+	game.player.reset_for_room(Vector2(190,658))
+	await wait_frames(8)
+	Input.action_press("aim_up")
+	await wait_frames(55)
+	Input.action_release("aim_up")
+	var ladder_height:float=game.player.position.y
+	expect(ladder_height<535,"ladder ascends to maintenance ledge without double jump")
+	await wait_frames(15)
+	expect(absf(game.player.position.y-ladder_height)<2,"ladder holds position on release")
+	Input.action_press("jump")
+	Input.action_press("move_right")
+	await wait_frames(24)
+	Input.action_release("jump")
+	Input.action_release("move_right")
+	await wait_frames(35)
+	expect(game.player.is_on_floor() and game.player.position.y<530 and game.player.position.x>210,"ladder jump reaches adjacent ledge")
+	game.player.reset_for_room(Vector2(165,638))
+	await wait_frames(15)
+
+	# Visible early anchors remain unusable until the later boss reward.
+	game.player.reset_for_room(Vector2(1070,658))
+	await wait_frames(8)
+	Input.action_press("grapple")
+	await wait_frames(10)
+	Input.action_release("grapple")
+	expect(not game.player.grapple_active and game.player.position.y>650,"grapple locked before Basalte")
+	game.player.reset_for_room(Vector2(165,638))
+	await wait_frames(12)
+
 	var start_x:float=game.player.position.x
 	Input.action_press("move_right")
 	await wait_frames(25)
@@ -181,9 +211,41 @@ func _run() -> void:
 	take_door("C03")
 	kill_boss("basalte")
 	expect(game.run.has("wall_break"),"wall-break module granted")
+	expect(game.run.has("grapple"),"Basalte grants magnetic tether as a distinct power")
+	var older_save:Dictionary=game.run.encode().duplicate(true)
+	older_save["powers"].erase("grapple")
+	var migrated:=RunState.new()
+	expect(migrated.decode(older_save,game.world) and migrated.has("grapple"),"schema-1 save with Basalte already defeated receives new tool")
+
 	take_door("D01")
 	game._do_interaction("checkpoint",{})
 	collect_terminal("plasmaChargeKeyD","charged_plasma")
+	# A genuinely open 530 px pit in the core. Physical movement via authored grapple rings.
+	game._enter_room("D04","",Vector2(925,858))
+	game.player.invincible=10
+	await wait_frames(10)
+	Input.action_press("grapple")
+	await wait_frames(6)
+	expect(game.player.grapple_active and game.player.grapple_anchor==Vector2(1150,560),"unlocked grapple chooses a visible in-range overhead ring")
+	await wait_frames(42)
+	print("GRAPPLE_PULL ",game.player.position," active=",game.player.grapple_active," vel=",game.player.velocity)
+	expect(game.player.position.y<750 and game.player.position.x>990,"grapple pulls upward and across the actual pit")
+	Input.action_release("grapple")
+	await wait_frames(100)
+	print("GRAPPLE_LANDING ",game.player.position," floor=",game.player.is_on_floor())
+	expect(not game.player.grapple_active and game.player.is_on_floor() and game.player.position.x>1110 and game.player.position.x<1320 and game.player.position.y<640,"release lands on the elevated pit island")
+	Input.action_press("grapple")
+	await wait_frames(50)
+	Input.action_release("grapple")
+	Input.action_press("move_right")
+	await wait_frames(75)
+	Input.action_release("move_right")
+	await wait_frames(15)
+	print("GRAPPLE_CROSSING ",game.player.position," floor=",game.player.is_on_floor()," hp=",game.player.health)
+	expect(game.player.position.x>1470 and game.player.is_on_floor() and game.player.health>0,"second grapple crosses to far side of the open pit")
+	game._enter_room("D01","",Vector2.ZERO)
+	await wait_frames(10)
+
 	var missiles_before:int=game.player.missile_charge
 	Input.action_press("missile")
 	await wait_frames(2)
@@ -231,6 +293,24 @@ func _run() -> void:
 	expect(game.player.health<hp_before,"unprotected player takes real cold damage")
 	game.run.powers["ice_armor"]=true
 
+	# Actual climb controls in the other three biome routes, including descent.
+	for spec:Array in [["B01",215,705,840],["C01",225,760,900],["D01",215,640,780]]:
+		game._enter_room(spec[0],"",Vector2(float(spec[1]),float(spec[3])-2))
+		game.player.invincible=10
+		await wait_frames(8)
+		Input.action_press("aim_up")
+		await wait_frames(55)
+		Input.action_release("aim_up")
+		expect(absf(game.player.position.y-float(spec[2]))<3 and not game.player.climb_ladder.is_empty(),"physical ascent in "+str(spec[0]))
+		Input.action_press("aim_down")
+		await wait_frames(15)
+		Input.action_release("aim_down")
+		expect(game.player.position.y>float(spec[2])+30,"controlled descent in "+str(spec[0]))
+	game._enter_room("A01","",Vector2.ZERO)
+	await wait_frames(4)
+	expect(not game.grapple_line_clear(Vector2(280,640),Vector2(280,400)),"grapple line cannot traverse a solid platform")
+	expect(not game.find_grapple_anchor(Vector2(1070,640),100).is_finite(),"grapple excludes rings beyond maximum range")
+
 	# Additional fifth biome data is accepted without changing the engine.
 	var extended:Dictionary=game.world.duplicate(true)
 	extended["biomes"]["test_biome"]={"name":"Test sector","accent":"AABBC3","dark":"152B38","terrain":"344A55"}
@@ -240,6 +320,11 @@ func _run() -> void:
 	var wrong:Dictionary=extended.duplicate(true)
 	wrong["rooms"]["T01"]["doors"][0]["to"]="NOT_A_ROOM"
 	expect(not WorldData.validate(wrong).is_empty(),"unknown exit rejected")
+	var invalid_traversal:Dictionary=extended.duplicate(true)
+	invalid_traversal["rooms"]["T01"]["ladders"]=[[800,700,940]]
+	invalid_traversal["rooms"]["T01"]["grapple_anchors"]=[[800,840]]
+	expect(WorldData.validate(invalid_traversal).size()>=2,"new biome rejects ladder and anchor intersecting collision geometry")
+
 	game.world=extended
 	game._enter_room("T01","",Vector2.ZERO)
 	game.player.position=Vector2(2050,918)

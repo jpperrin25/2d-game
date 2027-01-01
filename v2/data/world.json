@@ -58,7 +58,10 @@
       "hp": 116,
       "type": "slam",
       "color": "EEAD66",
-      "line": "Résonateur lithique assimilé. Les passages fissurés peuvent être ouverts."
+      "line": "Résonateur lithique et filin magnétique assimilés. G : accrochez les balises lumineuses.",
+      "bonus_powers": [
+        "grapple"
+      ]
     },
     "echo": {
       "name": "L'Écho sans réponse",
@@ -181,6 +184,19 @@
       "size": [
         1600,
         720
+      ],
+      "ladders": [
+        [
+          190,
+          520,
+          660
+        ]
+      ],
+      "grapple_anchors": [
+        [
+          1070,
+          365
+        ]
       ]
     },
     "A02": {
@@ -528,6 +544,37 @@
       "checkpoint": [
         2150,
         698
+      ],
+      "ladders": [
+        [
+          180,
+          565,
+          720
+        ],
+        [
+          1200,
+          570,
+          720
+        ],
+        [
+          3290,
+          530,
+          720
+        ]
+      ],
+      "grapple_anchors": [
+        [
+          520,
+          380
+        ],
+        [
+          1900,
+          380
+        ],
+        [
+          3070,
+          390
+        ]
       ]
     },
     "A05": {
@@ -602,6 +649,29 @@
           "author": "ARGOS",
           "body": "Ne rétablissez pas le contact. Nous ne sommes pas seuls ici. La transmission revient lorsque nous coupons son émetteur. Elle conserve la peur, la respiration, jusqu'à la même hésitation."
         }
+      ],
+      "ladders": [
+        [
+          170,
+          740,
+          860
+        ],
+        [
+          420,
+          625,
+          740
+        ],
+        [
+          675,
+          520,
+          625
+        ]
+      ],
+      "grapple_anchors": [
+        [
+          645,
+          360
+        ]
       ]
     },
     "B01": {
@@ -714,6 +784,29 @@
       "size": [
         1760,
         900
+      ],
+      "ladders": [
+        [
+          215,
+          705,
+          840
+        ],
+        [
+          445,
+          610,
+          705
+        ],
+        [
+          1340,
+          520,
+          730
+        ]
+      ],
+      "grapple_anchors": [
+        [
+          1285,
+          355
+        ]
       ]
     },
     "B02": {
@@ -1005,6 +1098,24 @@
           "kind": "health",
           "amount": 25
         }
+      ],
+      "ladders": [
+        [
+          145,
+          690,
+          820
+        ],
+        [
+          390,
+          580,
+          690
+        ]
+      ],
+      "grapple_anchors": [
+        [
+          900,
+          350
+        ]
       ]
     },
     "B05": {
@@ -1162,6 +1273,43 @@
       "checkpoint": [
         900,
         620
+      ],
+      "ladders": [
+        [
+          155,
+          1610,
+          1740
+        ],
+        [
+          410,
+          1505,
+          1610
+        ],
+        [
+          655,
+          1390,
+          1505
+        ],
+        [
+          1165,
+          1175,
+          1390
+        ],
+        [
+          775,
+          625,
+          740
+        ]
+      ],
+      "grapple_anchors": [
+        [
+          1115,
+          1010
+        ],
+        [
+          1070,
+          330
+        ]
       ]
     },
     "C01": {
@@ -1273,6 +1421,24 @@
       "size": [
         1480,
         960
+      ],
+      "ladders": [
+        [
+          225,
+          760,
+          900
+        ],
+        [
+          535,
+          664,
+          760
+        ]
+      ],
+      "grapple_anchors": [
+        [
+          1050,
+          390
+        ]
       ]
     },
     "C02": {
@@ -1408,6 +1574,24 @@
       "size": [
         1440,
         820
+      ],
+      "ladders": [
+        [
+          210,
+          600,
+          760
+        ],
+        [
+          805,
+          600,
+          760
+        ]
+      ],
+      "grapple_anchors": [
+        [
+          600,
+          415
+        ]
       ]
     },
     "C04": {
@@ -1529,6 +1713,28 @@
           "author": "Dr Sera Voss",
           "body": "Le gel du relais devait interrompre la connexion. ARGOS a isolé le secteur puis redémarré le protocole précédent. Je ne pouvais plus arrêter ce que nous avions construit."
         }
+      ],
+      "ladders": [
+        [
+          155,
+          635,
+          780
+        ],
+        [
+          425,
+          515,
+          635
+        ]
+      ],
+      "grapple_anchors": [
+        [
+          530,
+          415
+        ],
+        [
+          1240,
+          425
+        ]
       ]
     },
     "C05": {
@@ -1623,6 +1829,29 @@
           "author": "ARGOS",
           "body": "Le dernier ordre valide était : MAINTENIR. Je l'ai exécuté malgré l'arrêt que Voss avait demandé. Les ordres ultérieurs n'avaient plus d'origine humaine vérifiable."
         }
+      ],
+      "ladders": [
+        [
+          165,
+          850,
+          980
+        ],
+        [
+          415,
+          740,
+          850
+        ],
+        [
+          675,
+          630,
+          740
+        ]
+      ],
+      "grapple_anchors": [
+        [
+          1020,
+          345
+        ]
       ]
     },
     "D01": {
@@ -1746,6 +1975,24 @@
       "size": [
         1760,
         840
+      ],
+      "ladders": [
+        [
+          215,
+          640,
+          780
+        ],
+        [
+          490,
+          540,
+          640
+        ]
+      ],
+      "grapple_anchors": [
+        [
+          1270,
+          385
+        ]
       ]
     },
     "D02": {
@@ -1931,7 +2178,8 @@
           "label": "Relais originel",
           "need": [
             "missiles",
-            "charged_plasma"
+            "charged_plasma",
+            "grapple"
           ]
         }
       ],
@@ -1942,11 +2190,11 @@
         ],
         [
           610,
-          600
+          330
         ],
         [
-          1400,
-          650
+          1470,
+          580
         ]
       ],
       "hazards": [
@@ -1994,6 +2242,32 @@
           "author": "ARGOS",
           "body": "Le dernier avertissement n'est pas produit par un survivant. C'est l'empreinte répétée de Voss, rejouée parce que le cycle n'a jamais reçu d'état terminal."
         }
+      ],
+      "ladders": [
+        [
+          145,
+          730,
+          860
+        ],
+        [
+          415,
+          615,
+          730
+        ]
+      ],
+      "grapple_anchors": [
+        [
+          545,
+          485
+        ],
+        [
+          1150,
+          560
+        ],
+        [
+          1400,
+          445
+        ]
       ]
     },
     "D05": {
@@ -2038,7 +2312,10 @@
           "to": "D04",
           "x": 80,
           "y": 698,
-          "label": "Souterrain"
+          "label": "Souterrain",
+          "need": [
+            "grapple"
+          ]
         },
         {
           "to": "D02",
@@ -2085,6 +2362,24 @@
           "author": "Dr Sera Voss",
           "body": "La connexion ne protège plus personne. Pour interrompre la boucle, ne détruisez pas les empreintes : donnez-leur une fin. Une mémoire n'a pas besoin de demeurer consciente pour avoir existé."
         }
+      ],
+      "ladders": [
+        [
+          205,
+          575,
+          720
+        ],
+        [
+          475,
+          470,
+          575
+        ]
+      ],
+      "grapple_anchors": [
+        [
+          1010,
+          350
+        ]
       ]
     }
   }

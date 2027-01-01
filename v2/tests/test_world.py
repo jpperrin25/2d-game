@@ -34,6 +34,7 @@ class WorldContract(unittest.TestCase):
                 boss=room.get("boss")
                 if boss:
                     defeated.add(boss)
+                    powers.update(WORLD["bosses"][boss].get("bonus_powers", []))
                     if WORLD["bosses"][boss]["power"]:
                         powers.add(WORLD["bosses"][boss]["power"])
                 for key in room.get("keys", []):
@@ -51,7 +52,7 @@ class WorldContract(unittest.TestCase):
         self.assertEqual(reached,set(ROOMS))
         self.assertEqual(defeated,set(WORLD["bosses"]))
         self.assertEqual(unlocked, {t["unlock"] for t in WORLD["terminals"].values()})
-        self.assertEqual(powers,{"double_jump","morph","ice_armor","wall_break"})
+        self.assertEqual(powers,{"double_jump","morph","ice_armor","wall_break","grapple"})
         self.assertFalse(powers & unlocked)
     def test_large_room_platforming_contract(self):
         horizontal=ROOMS["A04"]; vertical=ROOMS["B05"]
@@ -64,6 +65,20 @@ class WorldContract(unittest.TestCase):
             self.assertLessEqual(low[1]-high[1],125)
             gap=max(high[0]-(low[0]+low[2]),low[0]-(high[0]+high[2]),0)
             self.assertLessEqual(gap,100)
+    def test_traversal_contract(self):
+        self.assertIn("grapple", WORLD["bosses"]["basalte"].get("bonus_powers",[]))
+        self.assertTrue(all(any(r.get("ladders") for r in ROOMS.values() if r["biome"]==b) for b in WORLD["biomes"]))
+        self.assertTrue(all(any(r.get("grapple_anchors") for r in ROOMS.values() if r["biome"]==b) for b in WORLD["biomes"]))
+        for rid,room in ROOMS.items():
+            width,height=room["size"]
+            for x,top,bottom in room.get("ladders",[]):
+                self.assertTrue(24<x<width-24 and 50<=top<bottom<=height-60, rid)
+                self.assertTrue(all(not(px-16<x<px+pw+16 and top<py+ph and bottom-48>py) for px,py,pw,ph in room["platforms"]),rid)
+            for x,y in room.get("grapple_anchors",[]):
+                self.assertTrue(24<x<width-24 and 30<=y<height-150,rid)
+                self.assertTrue(all(not(px<=x<=px+pw and py<=y<=py+ph) for px,py,pw,ph in room["platforms"]),rid)
+        self.assertTrue(any("grapple" in d.get("need",[]) for d in ROOMS["D04"]["doors"]))
+
     def test_unique_ids(self):
         for kind in ("archives","keys","upgrades"):
             ids=[item["id"] for r in ROOMS.values() for item in r.get(kind,[])]

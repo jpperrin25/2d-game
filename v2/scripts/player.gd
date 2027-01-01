@@ -25,6 +25,13 @@ var run_sprites: Array[Texture2D] = []
 var jump_sprite: Texture2D
 var land_sprite: Texture2D
 var land_timer := 0.0
+var climb_ladder: Array = []
+var grapple_active := false
+var grapple_anchor := Vector2.ZERO
+var grapple_cooldown := 0.0
+const GRAPPLE_RANGE := 490.0
+const CLIMB_SPEED := 195.0
+const GRAPPLE_SPEED := 620.0
 
 func _ready() -> void:
 	collision_layer = 2
@@ -58,6 +65,9 @@ func reset_for_room(pos: Vector2) -> void:
 	grace = 0.0
 	dash_timer = 0.0
 	land_timer = 0.0
+	climb_ladder.clear()
+	grapple_active = false
+	grapple_cooldown = 0.0
 	invincible = maxf(invincible, .25)
 
 func _set_shape(rolling: bool) -> void:
@@ -75,6 +85,9 @@ func damage(amount: int, from_x: float) -> void:
 	health = maxi(0, health-amount)
 	invincible = 0.85
 	hurt_flash = 0.16
+	climb_ladder = []
+	grapple_active = false
+	grapple_cooldown = .30
 	velocity.x = 280.0 if position.x > from_x else -280.0
 	velocity.y = -220.0
 	if game != null:
@@ -95,6 +108,7 @@ func step(dt: float) -> void:
 	fire_timer = maxf(fire_timer-dt,0)
 	dash_cooldown = maxf(dash_cooldown-dt,0)
 	dash_timer = maxf(dash_timer-dt,0)
+	grapple_cooldown = maxf(0,grapple_cooldown-dt)
 	energy = minf(100.0, energy+18.0*dt)
 	if is_on_floor():
 		grace = .11
@@ -109,6 +123,8 @@ func step(dt: float) -> void:
 	if absf(horizontal) > .05:
 		face = signf(horizontal)
 	if Input.is_action_just_pressed("morph") and state.has("morph"):
+		climb_ladder = []
+		grapple_active = false
 		# Map transitions reset morph; no stand-up collision trap in authored rooms.
 		if morphed:
 			if not test_move(transform, Vector2(0,-29)):
@@ -117,12 +133,16 @@ func step(dt: float) -> void:
 			morphed = true
 		_set_shape(morphed)
 	if Input.is_action_just_pressed("dash") and dash_cooldown <= 0.0 and energy >= 18.0:
+		climb_ladder = []
+		grapple_active = false
 		dash_timer = .14
 		dash_cooldown = .65
 		energy -= 18.0
 		game.spawn_effect(position-Vector2(0,18),Color("#55F2DD"),16)
 	if dash_timer > 0:
 		velocity = Vector2(face*630.0,0)
+	elif _traversal_step(dt,horizontal):
+		pass # Ladder/grapple takes precedence over ordinary gravity this frame.
 	else:
 		var speed := 300.0
 		if Input.is_action_pressed("run") or morphed:
@@ -169,8 +189,69 @@ func step(dt: float) -> void:
 		missile_charge -= 1
 		game.fire_player(position+Vector2(0,-24)+aim*24,aim,30,Color("#FF9A5F"),8.0,780.0)
 	if position.y > game.world_size.y+50:
+		invincible = 0.0 # Falling out of the map is fatal, even during damage immunity.
 		damage(999,position.x)
 	queue_redraw()
+
+# Climb on demand; grab only a visible overhead authored anchor. No teleportation:
+# the player continues through move_and_slide, so solid walls block the movement.
+func _traversal_step(dt: float, horizontal: float) -> bool:
+	if morphed:
+		return false
+	if state.has("grapple") and Input.is_action_just_pressed("grapple") and grapple_cooldown<=0.0 and energy>=12.0:
+		var target:Vector2=game.find_grapple_anchor(position+Vector2(0,-25),GRAPPLE_RANGE)
+		if target.is_finite():
+			grapple_anchor=target
+			grapple_active=true
+			climb_ladder=[]
+			energy-=12.0
+			game.spawn_effect(target,Color("#F6CB82"),14)
+			game.play_sfx("unlock")
+	if grapple_active:
+		var delta:Vector2=grapple_anchor-(position+Vector2(0,-25))
+		if Input.is_action_just_pressed("jump") or not Input.is_action_pressed("grapple") or delta.length()<46.0 or not game.grapple_line_clear(position+Vector2(0,-25),grapple_anchor):
+			grapple_active=false
+			grapple_cooldown=.24
+			# Retain current momentum; near the ring, vault away toward horizontal input.
+			if delta.length()<46.0 or Input.is_action_just_pressed("jump"):
+				velocity.x=face*370.0
+				velocity.y=-360.0
+			buffer=0.0
+			grace=0.0
+			return true
+		velocity=velocity.move_toward(delta.normalized()*GRAPPLE_SPEED,2600.0*dt)
+		if absf(delta.x)>22:
+			face=signf(delta.x)
+		grace=0.0
+		buffer=0.0
+		return true
+	var vertical:=Input.get_axis("aim_up","aim_down")
+	if climb_ladder.is_empty() and absf(vertical)>.15 and not Input.is_action_just_pressed("jump"):
+		climb_ladder=game.find_ladder(position)
+	if climb_ladder.is_empty():
+		return false
+	if Input.is_action_just_pressed("jump"):
+		climb_ladder=[]
+		velocity=Vector2(horizontal*280,-570)
+		buffer=0.0
+		grace=0.0
+		game.play_sfx("jump")
+		return true
+	var top:=float(climb_ladder[1])
+	var bottom:=float(climb_ladder[2])
+	if absf(horizontal)>.15 and absf(vertical)<.15:
+		climb_ladder=[]
+		velocity.x=horizontal*260.0
+		return false
+	if vertical>.15 and position.y>=bottom-.5:
+		climb_ladder=[]
+		return false
+	var next_y:=clampf(position.y+vertical*CLIMB_SPEED*dt,top,bottom)
+	velocity=Vector2(clampf((float(climb_ladder[0])-position.x)/dt,-CLIMB_SPEED,CLIMB_SPEED),(next_y-position.y)/dt)
+	air_jump_used=false
+	grace=0.0
+	buffer=0.0
+	return true
 
 func _draw() -> void:
 	var glow := Color("#6FF3DE")
@@ -178,6 +259,11 @@ func _draw() -> void:
 	if hurt_flash > 0:
 		col = Color.WHITE
 	var alpha := .42 if invincible > 0 and int(invincible*18)%2 == 0 else 1.0
+	if grapple_active:
+		var tether:Vector2=grapple_anchor-position
+		draw_line(Vector2(0,-27),tether,Color("#111E2C"),6,true)
+		draw_line(Vector2(0,-27),tether,Color("#F9D995"),2,true)
+		draw_circle(tether,5,Color("#FFF1C6"))
 	if morphed:
 		draw_circle(Vector2(0,-12),14,Color("#10212B"))
 		draw_arc(Vector2(0,-12),11,animation_time*12,animation_time*12+4.4,16,glow,4,true)

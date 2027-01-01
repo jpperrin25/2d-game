@@ -30,6 +30,8 @@ func grant_boss(id: String, data: Dictionary) -> bool:
 	var power: String = data.get("power", "")
 	if power != "":
 		powers[power] = true
+	for bonus: String in data.get("bonus_powers", []):
+		powers[bonus] = true
 	if id == "echo":
 		won = true
 	return true
@@ -76,6 +78,10 @@ func decode(raw: Dictionary, world: Dictionary) -> bool:
 	keys = raw.get("keys", {}).duplicate()
 	terminals = raw.get("terminals", {}).duplicate()
 	bosses = raw.get("bosses", {}).duplicate()
+	# Schema 1 older alpha saves remain valid: unlock bonus tools from already defeated bosses.
+	for id: String in bosses:
+		for bonus: String in world.get("bosses", {}).get(id, {}).get("bonus_powers", []):
+			powers[bonus] = true
 	archives = raw.get("archives", {}).duplicate()
 	upgrades = raw.get("upgrades", {}).duplicate()
 	visited = raw.get("visited", {}).duplicate()
