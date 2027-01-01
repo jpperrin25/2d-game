@@ -30,11 +30,11 @@ const BOSS_CYCLES: Dictionary = {
 	"echo":[["echo_fan","echo_columns"],["echo_columns","echo_fan","resonance_lane"],["resonance_lane","echo_fan","echo_columns"]]
 }
 const PATTERN_NAMES: Dictionary = {
-	"dive":"Piqué verrouillé","wind_fan":"Vent divergent","crosswind":"Double rafale",
-	"pounce":"Bond prédateur","web_fan":"Venin dispersé","lunge":"Ruée du Nacre",
-	"frost_fan":"Aiguilles de gel","ice_columns":"Colonnes cryogènes","frost_lane":"Vague polaire",
-	"shockwave":"Ondes de choc","fault_line":"Rupture du sol","crush_run":"Charge tectonique",
-	"echo_fan":"Salve résonante","echo_columns":"Piliers du Réseau","resonance_lane":"Faisceau résonant"
+	"dive":"Double impulsion aérienne","wind_fan":"Vent divergent","crosswind":"Rebond / double rafale",
+	"pounce":"Bond prédateur","web_fan":"Venin dispersé","lunge":"Morphose / ruée blindée",
+	"frost_fan":"Carapace / aiguilles de gel","ice_columns":"Carapace / colonnes cryo","frost_lane":"Carapace / vague polaire",
+	"shockwave":"Impact et ondes de choc","fault_line":"Rupture du sol","crush_run":"Filin magnétique / impact",
+	"echo_fan":"Salve chargée","echo_columns":"Piliers du Réseau","resonance_lane":"Faisceau chargé"
 }
 const MOTION_PATTERNS: Array[String] = ["dive","pounce","lunge","crush_run"]
 const ZONE_PATTERNS: Array[String] = ["ice_columns","frost_lane","fault_line","echo_columns","resonance_lane"]
@@ -48,6 +48,11 @@ var attack_elapsed := 0.0
 var attack_duration := 1.0
 var attack_hit := false
 var second_volley := false
+var boss_air_rebound_done:=false
+var boss_magnetic_anchor:=Vector2.ZERO
+var boss_impact_pos:=Vector2.ZERO
+var boss_impact_time:=0.0
+var boss_landed:=false
 
 # Seven distinct regular opponents, each with a finite range and an announced
 # attack. Melee enemies cannot attack through solid obstacles or off ledges.
@@ -337,6 +342,46 @@ func _boss_x(x: float) -> float:
 		elif origin_x>roof.end.x:minimum=maxf(minimum,roof.end.x+70.0)
 	return clampf(x,minimum,maximum)
 
+func boss_ball_active()->bool:
+	return id=="kerak" and pattern=="lunge" and phase in ["telegraph","attack"]
+
+func boss_shell_active()->bool:
+	return id=="iskra" and phase in ["telegraph","attack"]
+
+func boss_grapple_point()->Vector2:
+	return boss_magnetic_anchor
+
+func boss_impact_visible()->bool:
+	return boss_impact_time>0.0
+
+func boss_charge_ratio()->float:
+	if id!="echo" or phase!="telegraph":
+		return 0.0
+	return clampf(1.0-phase_time/maxf(.05,warning_total),0.0,1.0)
+
+func _boss_path_point(t:float)->Vector2:
+	# The very same curve is drawn before the attack and used for collision.
+	# Aeralith visibly receives a second impulse in midair, rather than one arc.
+	var point:=attack_from.lerp(attack_to,t)
+	if pattern=="pounce":
+		point.y-=sin(t*PI)*112.0
+	elif id=="aeralith" and pattern in ["dive","crosswind"]:
+		var strength:=1.0 if pattern=="dive" else .72
+		if t<.46:
+			point.y-=sin(t/.46*PI)*60.0*strength
+		elif t>.48:
+			point.y-=sin((t-.48)/.52*PI)*78.0*strength
+		point.y=maxf(80.0,point.y)
+	elif pattern=="crush_run":
+		# Magnetic pull toward a temporary overhead anchor followed by a slam.
+		point.y-=sin(t*PI)*130.0
+	return point
+
+func _boss_fracture(where:Vector2)->void:
+	boss_impact_pos=Vector2(where.x,game.floor_y-2.0)
+	boss_impact_time=.90
+	game.spawn_effect(boss_impact_pos-Vector2(0,8),tint,25)
+
 func _begin_boss_pattern(p: ExpeditionPlayer) -> void:
 	var tiers:Array=BOSS_CYCLES.get(id,[["echo_fan"],["echo_columns"],["resonance_lane"]])
 	var attacks:Array=tiers[boss_tier()-1]
@@ -351,6 +396,9 @@ func _begin_boss_pattern(p: ExpeditionPlayer) -> void:
 	attack_hit=false
 	second_volley=false
 	attack_elapsed=0
+	boss_air_rebound_done=false
+	boss_landed=false
+	boss_magnetic_anchor=Vector2.ZERO
 	match pattern:
 		"dive":
 			attack_duration=.72
@@ -364,6 +412,7 @@ func _begin_boss_pattern(p: ExpeditionPlayer) -> void:
 		"crush_run":
 			attack_duration=.88
 			attack_to=Vector2(_boss_x(target.x+direction*165),origin_y)
+			boss_magnetic_anchor=Vector2(attack_to.x,maxf(100.0,origin_y-222.0))
 		"ice_columns","echo_columns":
 			attack_duration=.52
 			var width:=92.0 if pattern=="ice_columns" else 110.0
@@ -403,14 +452,14 @@ func _begin_boss_pattern(p: ExpeditionPlayer) -> void:
 	_start("telegraph",warning_total)
 	game.play_sfx("boss_warn")
 
-func _boss_fan(count:int,spread:float,damage:int,angle_shift:=0.0) -> void:
+func _boss_fan(count:int,spread:float,damage:int,angle_shift:=0.0,radius:=6.0) -> void:
 	var muzzle:=position if _boss_flying() else position+Vector2(0,-38)
 	var aim:Vector2=(target-Vector2(0,24)-muzzle).normalized()
 	if aim.length_squared()<.001:
 		aim=Vector2(direction,0)
 	for i in range(count):
 		var angle:float=(float(i)-float(count-1)*.5)*spread+angle_shift
-		game.fire_enemy(muzzle,aim.rotated(angle),damage,tint,6.0)
+		game.fire_enemy(muzzle,aim.rotated(angle),damage,tint,radius)
 
 func _activate_boss_attack() -> void:
 	attack_count+=1
@@ -429,12 +478,16 @@ func _activate_boss_attack() -> void:
 		"frost_fan":
 			_boss_fan(3 if tier==1 else 5,.20,12)
 		"echo_fan":
-			_boss_fan(5 if tier<=2 else 7,.21,13)
+			_boss_fan(5 if tier<=2 else 7,.21,13,0.0,9.0)
+			game.spawn_effect(hit_rect().get_center(),tint,18)
 		"shockwave":
+			_boss_fracture(position)
 			# Low horizontal waves: a standard jump is sufficient at this point.
 			for dir:float in [-1.0,1.0]:
 				game.fire_enemy(Vector2(position.x,game.floor_y-21),Vector2(dir,0),15,tint,10.0)
 		"fault_line","ice_columns","echo_columns","frost_lane","resonance_lane":
+			if pattern=="fault_line" and not warning_zones.is_empty():
+				_boss_fracture(warning_zones[0].get_center())
 			for zone:Rect2 in warning_zones:
 				var fx:=Vector2(zone.get_center().x,minf(zone.get_center().y,game.floor_y-15))
 				game.spawn_effect(fx,tint,9)
@@ -442,6 +495,7 @@ func _activate_boss_attack() -> void:
 			game.spawn_effect(position-Vector2(0,26),tint,12)
 
 func _step_boss(dt:float,p:ExpeditionPlayer) -> void:
+	boss_impact_time=maxf(0.0,boss_impact_time-dt)
 	match phase:
 		"patrol":
 			if _boss_flying():
@@ -465,17 +519,21 @@ func _step_boss(dt:float,p:ExpeditionPlayer) -> void:
 			attack_elapsed+=dt
 			var t:=clampf(attack_elapsed/maxf(.05,attack_duration),0,1)
 			if pattern in MOTION_PATTERNS:
-				# Ground pounces use a true arc; sweeps and dives use locked endpoints.
-				position=attack_from.lerp(attack_to,t)
-				if pattern=="pounce":
-					position.y-=sin(t*PI)*112
-				elif pattern=="dive":
-					position.y-=sin(t*PI)*28
+				position=_boss_path_point(t)
+				if pattern=="dive" and not boss_air_rebound_done and t>=.48:
+					boss_air_rebound_done=true
+					game.spawn_effect(position+Vector2(0,24),tint,20)
+				if pattern=="crush_run" and not boss_landed and t>=.96:
+					boss_landed=true
+					_boss_fracture(attack_to)
 				if not attack_hit and hit_rect().intersects(p.hit_rect()):
 					p.damage(17 if pattern in ["dive","crush_run"] else 14,position.x)
 					attack_hit=true
 			elif pattern=="crosswind":
-				position=attack_from.lerp(attack_to,t)
+				position=_boss_path_point(t)
+				if not boss_air_rebound_done and t>=.48:
+					boss_air_rebound_done=true
+					game.spawn_effect(position+Vector2(0,24),tint,20)
 				if not second_volley and t>=.5:
 					second_volley=true
 					_boss_fan(3,.25,11,.12)
@@ -529,17 +587,15 @@ func _draw_boss_signals(rect:Rect2) -> void:
 		else:
 			draw_line(Vector2(local.position.x+5,local.get_center().y),Vector2(local.end.x-5,local.get_center().y),Color(signal_color,.55),2.5,true)
 	if warning and pattern in MOTION_PATTERNS:
-		var start:=attack_from-position
 		var ending:=attack_to-position
 		var points:=PackedVector2Array()
-		for i in range(17):
-			var t:=float(i)/16
-			var point:=start.lerp(ending,t)+center
-			if pattern=="pounce":
-				point.y-=sin(t*PI)*112
-			elif pattern=="dive":
-				point.y-=sin(t*PI)*28
-			points.append(point)
+		for i in range(33):
+			var t:=float(i)/32
+			points.append(_boss_path_point(t)-position+center)
+		if pattern=="dive":
+			for t:float in [.23,.74]:
+				var impulse:=_boss_path_point(t)-position+center
+				draw_arc(impulse,16,0,TAU,24,Color("#B3FFF4"),2,true)
 		draw_polyline(points,Color(signal_color,.22),rect.size.x*.66,true)
 		draw_polyline(points,Color(signal_color,.85),2.5,true)
 		draw_circle(ending+center,25,Color(signal_color,.12))
@@ -560,9 +616,96 @@ func _draw_boss_signals(rect:Rect2) -> void:
 			var angle:float=(float(i)-float(count-1)*.5)*spread
 			draw_line(center,center+aim.rotated(angle)*430,Color(signal_color,.48),1.8,true)
 			if pattern=="crosswind":
-				var second:=attack_from.lerp(attack_to,.5)-position
+				var second:=_boss_path_point(.5)-position
 				var second_aim:=(target-position-Vector2(0,24)-second).normalized()
 				draw_line(second,second+second_aim.rotated(angle+.12)*430,Color(signal_color,.27),1.4,true)
+
+
+# Readable silhouettes and overlays for the abilities the player will obtain.
+# These are original vector effects attached to the existing boss art.
+func _draw_kerak_ball(rect:Rect2)->void:
+	var center:=rect.get_center()
+	var radius:=27.0
+	var rotation:=attack_elapsed*TAU*2.7*direction
+	if phase=="telegraph":
+		rotation=clock*.65
+	draw_circle(center,radius+4,Color("#1D3327"))
+	draw_circle(center,radius+1,Color("#BADC77"))
+	draw_circle(center,radius-3,Color("#36573B"))
+	for n in range(7):
+		var a:=rotation+TAU*float(n)/7.0
+		var plate:=center+Vector2.from_angle(a)*17.0
+		var normal:=Vector2.from_angle(a)
+		var tangent:=normal.orthogonal()
+		draw_colored_polygon(PackedVector2Array([plate-tangent*6-normal*5,plate+tangent*6-normal*5,plate+tangent*8+normal*5,plate-tangent*8+normal*5]),tint.darkened(.24))
+		draw_line(plate-tangent*7+normal*5,plate+tangent*7+normal*5,tint.lightened(.20),2,true)
+	draw_circle(center,9.0,Color("#15251C"))
+	draw_arc(center,8,rotation,rotation+PI*1.25,24,tint,3,true)
+	if phase=="attack":
+		for i in range(1,5):
+			var tail:=center-Vector2(direction*float(i)*12,0)
+			draw_arc(tail,radius-float(i)*3,PI*.55,PI*1.45,22,Color(tint,.30-float(i)*.055),2,true)
+
+func _draw_boss_power_overlay(rect:Rect2)->void:
+	var center:=rect.get_center()
+	if id=="aeralith" and phase=="attack" and pattern in ["dive","crosswind"]:
+		var t:=clampf(attack_elapsed/maxf(.05,attack_duration),0.0,1.0)
+		var pulse_phase:=t/.46 if t<.46 else clampf((t-.48)/.52,0,1)
+		var alpha:=maxf(.08,1.0-pulse_phase)
+		for n in range(3):
+			var r:=19.0+float(n)*14+pulse_phase*43.0
+			draw_arc(center+Vector2(0,28),r,PI*.06,PI*.94,30,Color(tint,alpha*.65),2.6,true)
+	if boss_shell_active():
+		# A closed crystal shell is mechanically stronger; opening it during
+		# recovery restores full damage. Overlay stays visible above the sprite.
+		var shell:=PackedVector2Array()
+		for n in range(8):
+			var a:=TAU*float(n)/8.0-PI/2
+			shell.append(center+Vector2(cos(a)*78,sin(a)*81))
+		draw_colored_polygon(shell,Color("#5ABEF233"))
+		shell.append(shell[0])
+		draw_polyline(shell,Color("#C0F2FFE8"),3.3,true)
+		for n in range(8):
+			var a:=TAU*float(n)/8.0-PI/2
+			var edge:=center+Vector2(cos(a)*76,sin(a)*79)
+			draw_line(edge,edge+Vector2.from_angle(a)*12,Color("#E3FDFF"),3,true)
+			draw_line(edge,center+(edge-center)*.73,Color("#B4E9FF66"),1.6,true)
+	if id=="basalte":
+		if pattern=="crush_run" and phase in ["telegraph","attack"]:
+			var anchor:=boss_magnetic_anchor-position
+			var line_color:=Color("#FFD28B") if phase=="telegraph" else Color("#FAE3A4")
+			draw_line(center,anchor,Color(line_color,.23),8,true)
+			draw_line(center,anchor,line_color,2.4,true)
+			draw_circle(anchor,12,Color("#2A2428"))
+			draw_arc(anchor,17,0,TAU,28,line_color,3,true)
+			draw_arc(anchor,23,clock,clock+PI*1.45,28,Color(line_color,.7),2,true)
+			for k in range(4):
+				var q:=fposmod(clock*2.0+float(k)*.25,1.0)
+				draw_circle(center.lerp(anchor,q),3,line_color)
+		if boss_impact_visible():
+			# A temporary fracture and scattering stone chips are a combat effect,
+			# not a permanent mutation of authored traversal geometry.
+			var local:=boss_impact_pos-position
+			var life:=clampf(boss_impact_time/.90,0,1)
+			var travel:=1-life
+			for side:float in [-1.0,1.0]:
+				var points:=PackedVector2Array([local,local+Vector2(side*22,-7),local+Vector2(side*45,2),local+Vector2(side*72,-12),local+Vector2(side*105,1)])
+				draw_polyline(points,Color("#32242B"),5,true)
+				draw_polyline(points,Color(tint,life*.85),2,true)
+				for j in range(5):
+					var chip:=local+Vector2(side*(float(j)*16+travel*95),-15-sin(travel*PI)*(28+float(j)*9))
+					draw_colored_polygon(PackedVector2Array([chip,chip+Vector2(7,-3),chip+Vector2(5,6)]),Color(tint,life))
+	if id=="echo" and phase in ["telegraph","attack"]:
+		var charge:=boss_charge_ratio() if phase=="telegraph" else maxf(0.0,1.0-attack_elapsed/maxf(.05,attack_duration))
+		var core:=center+Vector2(direction*24,-8)
+		var r:=9.0+charge*26.0
+		draw_circle(core,r,Color(tint,.15+charge*.25))
+		draw_arc(core,r,0,TAU,36,Color("#FFE3FF"),2.5,true)
+		draw_circle(core,maxf(5.0,r*.32),Color("#FFF1E9"))
+		for n in range(4):
+			var a:=TAU*float(n)/4+clock*2.0
+			var mote:=core+Vector2.from_angle(a)*(r+14.0-charge*10.0)
+			draw_line(mote,core+Vector2.from_angle(a)*(r*.64),Color(tint,.55+charge*.35),2,true)
 
 
 func configure(spec: Dictionary, world_game: Node2D, boss_id: String = "") -> void:
@@ -607,6 +750,8 @@ func configure(spec: Dictionary, world_game: Node2D, boss_id: String = "") -> vo
 	z_index = 4
 
 func hit_rect() -> Rect2:
+	if boss_ball_active():
+		return Rect2(position-Vector2(27,46),Vector2(54,46))
 	var r := Vector2(36,38) if boss else Vector2(21,24)
 	if kind == "flying" or kind == "glasswing":
 		return Rect2(position-r,r*2)
@@ -618,7 +763,8 @@ func take_hit(damage: int) -> void:
 	var actual := damage
 	var tier_before:=boss_tier()
 	if boss:
-		actual = damage if phase == "recovery" else maxi(3,int(float(damage)*.55))
+		var armor:=.35 if boss_shell_active() else .55
+		actual = damage if phase == "recovery" else maxi(3,int(float(damage)*armor))
 	hp = maxi(0,hp-actual)
 	flash = .1
 	game.spawn_effect(hit_rect().get_center(),tint,7)
@@ -657,7 +803,9 @@ func _draw() -> void:
 		_draw_boss_signals(rect)
 	else:
 		_draw_ordinary_signals(rect)
-	if sprite != null:
+	if boss_ball_active():
+		_draw_kerak_ball(rect)
+	elif sprite != null:
 		var side := (188.0 if id=="echo" else 156.0) if boss else 65.0
 		var drift:=sin(clock*5.0)*2.0 if kind in ["flying","glasswing"] else sin(clock*3.0)*1.5
 		var stretch:=1.04 if phase=="telegraph" else .97 if phase=="recovery" else 1.0
@@ -703,6 +851,8 @@ func _draw() -> void:
 		draw_circle(center,r*.43,c)
 		draw_circle(center,r*.18,Color("#EAFBF5"))
 		draw_arc(center,r*.89,0,TAU,24,c.darkened(.15),2,true)
+	if boss:
+		_draw_boss_power_overlay(rect)
 	if not boss:
 		if flash>0.0:
 			var hit_color:=Color("#FAFFF0")
