@@ -12,6 +12,21 @@ var grace := 0.0
 var buffer := 0.0
 var invincible := 0.0
 var fire_timer := 0.0
+# Pose and projectile share this transform. Artist-space barrel coordinates are
+# taken from the existing 128x128 original armoured hero sprite (not the feet).
+const FIRE_SCALE := Vector2(0.625,0.5625)
+const FIRE_TOP_LEFT := Vector2(-40,-67)
+const CANNON_ROOT := Vector2(85,42)
+const CANNON_TIP := Vector2(110,42)
+const CANNON_REGION := Rect2(85,33,28,18)
+var fire_pose_time := 0.0
+var muzzle_flash_time := 0.0
+var fire_aim := Vector2.RIGHT
+var fire_face := 1.0
+var shot_color := Color("#62F5D6")
+var morph_texture: Texture2D
+var morph_spin := 0.0
+var morph_transition := 0.0
 var dash_timer := 0.0
 var dash_cooldown := 0.0
 var charge_time := 0.0
@@ -55,12 +70,18 @@ func _ready() -> void:
 		jump_sprite = load("res://assets/sprites/player_jump.webp") as Texture2D
 	if ResourceLoader.exists("res://assets/sprites/player_land.webp"):
 		land_sprite = load("res://assets/sprites/player_land.webp") as Texture2D
+	if ResourceLoader.exists("res://assets/sprites/player_morph.svg"):
+		morph_texture = load("res://assets/sprites/player_morph.svg") as Texture2D
 	z_index = 5
 
 func reset_for_room(pos: Vector2) -> void:
 	position = pos
 	velocity = Vector2.ZERO
 	morphed = false
+	fire_pose_time = 0.0
+	muzzle_flash_time = 0.0
+	morph_transition = 0.0
+	morph_spin = 0.0
 	if shape != null:
 		_set_shape(false)
 	air_jump_used = false
@@ -124,6 +145,9 @@ func step(dt: float) -> void:
 	invincible = maxf(invincible-dt,0)
 	hurt_flash = maxf(hurt_flash-dt,0)
 	fire_timer = maxf(fire_timer-dt,0)
+	fire_pose_time = maxf(fire_pose_time-dt,0)
+	muzzle_flash_time = maxf(muzzle_flash_time-dt,0)
+	morph_transition = maxf(morph_transition-dt,0)
 	dash_cooldown = maxf(dash_cooldown-dt,0)
 	dash_timer = maxf(dash_timer-dt,0)
 	grapple_cooldown = maxf(0,grapple_cooldown-dt)
@@ -140,6 +164,8 @@ func step(dt: float) -> void:
 	var horizontal := Input.get_axis("move_left","move_right")
 	if absf(horizontal) > .05:
 		face = signf(horizontal)
+	if Input.is_action_just_pressed("morph") and not state.has("morph"):
+		game._show_toast("Morphose verrouillée : vaincre Kérak.",2.2)
 	if Input.is_action_just_pressed("morph") and state.has("morph"):
 		mantle_active = false
 		climb_ladder = []
@@ -147,10 +173,17 @@ func step(dt: float) -> void:
 		if morphed:
 			if can_stand():
 				morphed = false
+				morph_transition = .16
 			else:
 				game.spawn_effect(position-Vector2(0,14),Color("#F4D18F"),3)
+				game._show_toast("Plafond trop bas : sortez du conduit.",2.2)
 		else:
 			morphed = true
+			morph_spin = 0.0
+			morph_transition = .16
+			fire_pose_time = 0.0
+			muzzle_flash_time = 0.0
+			charge_time = 0.0
 			game.spawn_effect(position-Vector2(0,15),Color("#A1F4C8"),8)
 		_set_shape(morphed)
 	if Input.is_action_just_pressed("dash") and dash_cooldown <= 0.0 and energy >= 18.0:
@@ -188,7 +221,11 @@ func step(dt: float) -> void:
 			velocity.y *= .55
 	var was_airborne := not is_on_floor()
 	var landing_speed := velocity.y
+	var old_x := position.x
 	move_and_slide()
+	if morphed:
+		# Rotate by actual distance, not time or input; stationary ball stays put.
+		morph_spin = fposmod(morph_spin + (position.x-old_x)/13.0,TAU)
 	if was_airborne and is_on_floor() and landing_speed > 140.0:
 		land_timer = 0.10
 	position.x = clampf(position.x,23,game.world_size.x-23)
@@ -197,23 +234,77 @@ func step(dt: float) -> void:
 		aim = Vector2(0,-1)
 	elif Input.is_action_pressed("aim_down") and not is_on_floor():
 		aim = Vector2(0,1)
-	if state.has("charged_plasma") and Input.is_action_pressed("charge"):
+	if state.has("charged_plasma") and Input.is_action_pressed("charge") and not morphed:
 		charge_time = minf(1.0,charge_time+dt)
+		_aim_cannon(aim)
+		fire_pose_time = .24
 	if Input.is_action_just_released("charge"):
 		if charge_time >= .65 and state.has("charged_plasma") and not morphed and energy >= 22:
 			energy -= 22
-			game.fire_player(position+Vector2(0,-24)+aim*20,aim,24,Color("#F6B36F"),11.0,650.0)
+			_shoot_cannon(aim,24,Color("#F6B36F"),11.0,650.0)
 		charge_time = 0
 	if Input.is_action_pressed("fire") and fire_timer <= 0.0 and not morphed:
 		fire_timer = .17
-		game.fire_player(position+Vector2(0,-25)+aim*21,aim,8,Color("#62F5D6"),4.5,900.0)
+		_shoot_cannon(aim,8,Color("#62F5D6"),4.5,900.0)
 	if Input.is_action_just_pressed("missile") and state.has("missiles") and missile_charge > 0 and not morphed:
 		missile_charge -= 1
-		game.fire_player(position+Vector2(0,-24)+aim*24,aim,30,Color("#FF9A5F"),8.0,780.0)
+		_shoot_cannon(aim,30,Color("#FF9A5F"),8.0,780.0)
 	if position.y > game.world_size.y+50:
 		invincible = 0.0 # Falling out of the map is fatal, even during damage immunity.
 		damage(999,position.x)
 	queue_redraw()
+
+# Common artist-space muzzle for projectile, light and the visible barrel.
+func _aim_cannon(aim: Vector2) -> void:
+	fire_aim = aim.normalized()
+	fire_face = face
+
+func cannon_pivot_offset() -> Vector2:
+	var attachment := FIRE_TOP_LEFT+CANNON_ROOT*FIRE_SCALE
+	attachment.x *= fire_face
+	return attachment
+
+func _cannon_recoil() -> float:
+	return 2.0*clampf(muzzle_flash_time/.09,0,1)
+
+func cannon_muzzle_offset() -> Vector2:
+	return cannon_pivot_offset()+fire_aim*((CANNON_TIP.x-CANNON_ROOT.x)*FIRE_SCALE.x-_cannon_recoil())
+
+func _shoot_cannon(aim: Vector2, damage: int, color: Color, radius: float, speed: float) -> void:
+	_aim_cannon(aim)
+	fire_pose_time = .24
+	muzzle_flash_time = .09
+	shot_color = color
+	game.fire_player(position+cannon_muzzle_offset(),fire_aim,damage,color,radius,speed)
+
+func _draw_cannon_pose(alpha: float) -> void:
+	var mod := Color(1,1,1,alpha)
+	# Body and articulated arm use source regions of the same original armour
+	# sprite so the metal, highlights and silhouette remain consistent.
+	if sprite != null:
+		draw_set_transform(Vector2.ZERO,0,Vector2(fire_face,1))
+		for src: Rect2 in [Rect2(0,0,128,33),Rect2(0,33,85,18),Rect2(0,51,128,77)]:
+			draw_texture_rect_region(sprite,Rect2(FIRE_TOP_LEFT+src.position*FIRE_SCALE,src.size*FIRE_SCALE),src,mod)
+		draw_set_transform(Vector2.ZERO)
+		var pivot:=cannon_pivot_offset()
+		draw_circle(pivot,4.0,Color("#253741",alpha))
+		draw_arc(pivot,3.8,0,TAU,16,Color("#9B8565",alpha),1.0,true)
+		draw_set_transform(pivot-fire_aim*_cannon_recoil(),fire_aim.angle(),Vector2(1,fire_face))
+		draw_texture_rect_region(sprite,Rect2((CANNON_REGION.position-CANNON_ROOT)*FIRE_SCALE,CANNON_REGION.size*FIRE_SCALE),CANNON_REGION,mod)
+		draw_set_transform(Vector2.ZERO)
+	else:
+		draw_line(Vector2(0,-32),cannon_pivot_offset(),Color("#8297A0",alpha),12,true)
+		draw_line(cannon_pivot_offset(),cannon_muzzle_offset(),Color("#8297A0",alpha),9,true)
+	var muzzle := cannon_muzzle_offset()
+	if charge_time>0.0:
+		draw_arc(muzzle,4+charge_time*9,0,TAU,24,Color("#FFD493"),2,true)
+	if muzzle_flash_time>0.0:
+		var strength:=clampf(muzzle_flash_time/.09,0,1)
+		var side:=fire_aim.orthogonal()
+		var flash_col:=Color(shot_color,strength*.8)
+		draw_circle(muzzle,8*strength,Color(shot_color,.22*strength))
+		draw_colored_polygon(PackedVector2Array([muzzle-side*4*strength,muzzle+fire_aim*14*strength,muzzle+side*4*strength]),flash_col)
+		draw_circle(muzzle,3.2*strength,Color(1,1,1,strength))
 
 # Climb on demand; grab only a visible overhead authored anchor. No teleportation:
 # the player continues through move_and_slide, so solid walls block the movement.
@@ -347,11 +438,23 @@ func _draw() -> void:
 		draw_line(Vector2(0,-27),tether,Color("#F9D995"),2,true)
 		draw_circle(tether,5,Color("#FFF1C6"))
 	if morphed:
-		draw_circle(Vector2(0,-12),14,Color("#10212B"))
-		draw_arc(Vector2(0,-12),11,animation_time*12,animation_time*12+4.4,16,glow,4,true)
-		draw_circle(Vector2(0,-12),5,Color("#D7D1B2"))
+		var center:=Vector2(0,-13)
+		var blend:=1.0-clampf(morph_transition/.16,0,1)
+		# Never exceed the 30px physical clearance, including during transition.
+		var size:=Vector2(26.0,26.0)
+		if morph_texture!=null:
+			draw_set_transform(center,morph_spin,Vector2.ONE)
+			draw_texture_rect(morph_texture,Rect2(-size*.5,size),false,Color(1,1,1,alpha))
+			draw_set_transform(Vector2.ZERO)
+		else:
+			draw_circle(center,12.5,Color("#10212B"))
+			draw_arc(center,10,morph_spin,morph_spin+4.4,16,glow,3,true)
+		if morph_transition>0:
+			draw_arc(center,13.8,-PI*.5,-PI*.5+TAU*blend,24,Color(glow,.85*(1-blend)),1.6,true)
 		return
-	if sprite != null:
+	if fire_pose_time>0 or charge_time>0:
+		_draw_cannon_pose(alpha)
+	elif sprite != null:
 		var draw_sprite: Texture2D = sprite
 		if not is_on_floor() and jump_sprite != null:
 			draw_sprite = jump_sprite
@@ -384,5 +487,5 @@ func _draw() -> void:
 		draw_rect(Rect2(-3,-31,6,9),glow.darkened(.2))
 	if state!=null and state.has("ice_armor"):
 		draw_arc(Vector2(0,-29),24,PI*.24,PI*1.72,22,Color("#8CCEFF55"),1.5,true)
-	if charge_time > 0.0:
-		draw_arc(Vector2(face*22,-25),6+charge_time*10,0,TAU,24,Color("#FFD493"),2,true)
+	if morph_transition>0.0:
+		draw_arc(Vector2(0,-27),18,0,TAU,24,Color(glow,morph_transition/.16*.5),2,true)
