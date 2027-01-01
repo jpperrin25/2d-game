@@ -167,11 +167,10 @@
           "to": "A03",
           "x": 590,
           "y": 430,
-          "label": "Conduit étroit",
+          "label": "Réserve de secours",
           "need": [
             "morph"
           ],
-          "mode": "morph",
           "secret": true
         },
         {
@@ -287,15 +286,15 @@
       ],
       "platforms": [
         [
-          240,
+          140,
           520,
-          240,
+          170,
           22
         ],
         [
-          540,
-          420,
-          210,
+          750,
+          500,
+          190,
           22
         ]
       ],
@@ -303,7 +302,7 @@
       "upgrades": [
         {
           "id": "a03_health",
-          "x": 820,
+          "x": 875,
           "y": 638,
           "kind": "health",
           "amount": 25
@@ -312,7 +311,7 @@
       "archives": [
         {
           "id": "a03_voss",
-          "x": 550,
+          "x": 735,
           "y": 638,
           "title": "ENVELOPPE SCELLÉE",
           "author": "Dr Sera Voss",
@@ -330,6 +329,13 @@
       "size": [
         1040,
         720
+      ],
+      "morph_tunnels": [
+        [
+          360,
+          290,
+          32
+        ]
       ]
     },
     "A04": {
@@ -877,6 +883,13 @@
       "size": [
         1360,
         720
+      ],
+      "morph_tunnels": [
+        [
+          1125,
+          75,
+          32
+        ]
       ]
     },
     "B03": {
@@ -927,11 +940,10 @@
           "to": "B04",
           "x": 1810,
           "y": 678,
-          "label": "Galerie étroite",
+          "label": "Galerie de la mémoire",
           "need": [
             "morph"
           ],
-          "mode": "morph",
           "secret": true
         }
       ],
@@ -994,7 +1006,7 @@
         },
         {
           "type": "trench",
-          "x": 1640,
+          "x": 1600,
           "y": 678,
           "hp": 30
         }
@@ -1008,6 +1020,13 @@
           "author": "Dr Sera Voss",
           "body": "Des échos d'expériences survivent à la destruction du tissu. Cela ne démontre ni reproduction ni résurrection : seulement que les états vécus laissent une empreinte persistante dans le Réseau."
         }
+      ],
+      "morph_tunnels": [
+        [
+          1655,
+          85,
+          32
+        ]
       ]
     },
     "B04": {
@@ -1045,6 +1064,18 @@
           355,
           190,
           22
+        ],
+        [
+          735,
+          700,
+          160,
+          20
+        ],
+        [
+          900,
+          580,
+          160,
+          20
         ]
       ],
       "doors": [
@@ -1069,7 +1100,7 @@
       "enemies": [
         {
           "type": "weaver",
-          "x": 635,
+          "x": 910,
           "y": 798,
           "hp": 35
         },
@@ -1115,6 +1146,13 @@
         [
           900,
           350
+        ]
+      ],
+      "morph_tunnels": [
+        [
+          595,
+          60,
+          32
         ]
       ]
     },
@@ -1756,9 +1794,15 @@
           22
         ],
         [
-          440,
+          565,
+          850,
+          150,
+          22
+        ],
+        [
+          735,
           740,
-          175,
+          150,
           22
         ],
         [
@@ -1837,11 +1881,6 @@
           980
         ],
         [
-          415,
-          740,
-          850
-        ],
-        [
           675,
           630,
           740
@@ -1851,6 +1890,13 @@
         [
           1020,
           345
+        ]
+      ],
+      "morph_tunnels": [
+        [
+          380,
+          150,
+          30
         ]
       ]
     },
@@ -2066,19 +2112,13 @@
         [
           240,
           560,
-          200,
+          175,
           24
         ],
         [
-          565,
-          460,
-          180,
-          24
-        ],
-        [
-          850,
+          820,
           550,
-          170,
+          180,
           24
         ]
       ],
@@ -2086,7 +2126,7 @@
       "upgrades": [
         {
           "id": "d03_health",
-          "x": 840,
+          "x": 945,
           "y": 678,
           "kind": "health",
           "amount": 25
@@ -2095,7 +2135,7 @@
       "archives": [
         {
           "id": "d03_secret",
-          "x": 500,
+          "x": 760,
           "y": 678,
           "title": "LE JARDIN",
           "author": "Anonyme",
@@ -2113,6 +2153,13 @@
       "size": [
         1120,
         760
+      ],
+      "morph_tunnels": [
+        [
+          460,
+          230,
+          30
+        ]
       ]
     },
     "D04": {

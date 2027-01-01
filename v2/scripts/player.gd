@@ -75,6 +75,19 @@ func _set_shape(rolling: bool) -> void:
 	shape.size = Vector2(28.0 if rolling else 30.0, h)
 	shape_node.position = Vector2(0, -h/2.0)
 
+# Query the actual size of the prospective standing collider, not a movement
+# probe with the smaller ball collider. A tiny floor contact tolerance avoids
+# reporting the supporting floor as an obstruction.
+func can_stand() -> bool:
+	var standing:=RectangleShape2D.new()
+	standing.size=Vector2(29.8,47.6)
+	var query:=PhysicsShapeQueryParameters2D.new()
+	query.shape=standing
+	query.transform=Transform2D(0.0,global_position+Vector2(0,-24.3))
+	query.collision_mask=collision_mask
+	query.exclude=[get_rid()]
+	return get_world_2d().direct_space_state.intersect_shape(query,1).is_empty()
+
 func hit_rect() -> Rect2:
 	var h := 22.0 if morphed else 48.0
 	return Rect2(position + Vector2(-14, -h), Vector2(28, h))
@@ -125,12 +138,14 @@ func step(dt: float) -> void:
 	if Input.is_action_just_pressed("morph") and state.has("morph"):
 		climb_ladder = []
 		grapple_active = false
-		# Map transitions reset morph; no stand-up collision trap in authored rooms.
 		if morphed:
-			if not test_move(transform, Vector2(0,-29)):
+			if can_stand():
 				morphed = false
+			else:
+				game.spawn_effect(position-Vector2(0,14),Color("#F4D18F"),3)
 		else:
 			morphed = true
+			game.spawn_effect(position-Vector2(0,15),Color("#A1F4C8"),8)
 		_set_shape(morphed)
 	if Input.is_action_just_pressed("dash") and dash_cooldown <= 0.0 and energy >= 18.0:
 		climb_ladder = []

@@ -23,6 +23,22 @@ static func to_vec(raw: Array) -> Vector2:
 static func color_hex(raw: String) -> Color:
 	return Color("#" + raw)
 
+# Morph tunnel data is [x, width, clearance] measured from the real room floor.
+# The tunnel is the open-space profile, roof is a solid floor-to-ceiling partition.
+static func tunnel_rects(room: Dictionary) -> Array[Rect2]:
+	var result: Array[Rect2]=[]
+	var floor_y:=float(room.get("size",[1280,720])[1])-60.0
+	for raw: Array in room.get("morph_tunnels",[]):
+		if raw.size()==3:
+			result.append(Rect2(float(raw[0]),floor_y-float(raw[2]),float(raw[1]),float(raw[2])))
+	return result
+
+static func tunnel_roofs(room: Dictionary) -> Array[Rect2]:
+	var result: Array[Rect2]=[]
+	for passage: Rect2 in tunnel_rects(room):
+		result.append(Rect2(passage.position.x,0,passage.size.x,passage.position.y))
+	return result
+
 # Data contract, used before any scene or asset loading. Additional valid biomes
 # and rooms are allowed without editing the runtime.
 static func validate(data: Dictionary) -> PackedStringArray:
@@ -56,6 +72,29 @@ static func validate(data: Dictionary) -> PackedStringArray:
 		for rect: Array in r.get("platforms",[]):
 			if rect.size()!=4 or float(rect[0])<0 or float(rect[1])<0 or float(rect[0])+float(rect[2])>float(dims[0]) or float(rect[1])+float(rect[3])>float(dims[1])-60:
 				issues.append(rid+": platform outside room")
+		for tunnel: Array in r.get("morph_tunnels",[]):
+			if tunnel.size()!=3 or float(tunnel[0])<45 or float(tunnel[1])<40 or float(tunnel[0])+float(tunnel[1])>float(dims[0])-45 or float(tunnel[2])<27 or float(tunnel[2])>39:
+				issues.append(rid+": invalid morph tunnel (standing must not fit)")
+				continue
+			var tunnel_floor:=float(dims[1])-60.0
+			var roof:=Rect2(float(tunnel[0]),0,float(tunnel[1]),tunnel_floor-float(tunnel[2]))
+			var supported:=false
+			for floor: Array in r.get("floor_segments",[[0,dims[0]]]):
+				if floor.size()==2 and float(floor[0])<=roof.position.x-18 and float(floor[0])+float(floor[1])>=roof.end.x+18:
+					supported=true
+			if not supported:
+				issues.append(rid+": morph tunnel lacks floor at mouths")
+			for platform: Array in r.get("platforms",[]):
+				if platform.size()==4 and roof.intersects(Rect2(float(platform[0]),float(platform[1]),float(platform[2]),float(platform[3]))):
+					issues.append(rid+": morph partition intersects normal platform")
+			for other: Array in r.get("morph_tunnels",[]):
+				if other!=tunnel and other.size()==3 and roof.intersects(Rect2(float(other[0]),0,float(other[1]),tunnel_floor-float(other[2]))):
+					issues.append(rid+": overlapping morph partitions")
+			for key: String in ["spawn","checkpoint"]:
+				var pos: Array=r.get(key,[])
+				if pos.size()==2 and float(pos[0])>roof.position.x-16 and float(pos[0])<roof.end.x+16:
+					issues.append(rid+": spawn/checkpoint intersects morph partition")
+
 		for ladder: Array in r.get("ladders",[]):
 			if ladder.size()!=3 or float(ladder[0])<24 or float(ladder[0])>float(dims[0])-24 or float(ladder[1])<50 or float(ladder[1])>=float(ladder[2]) or float(ladder[2])>float(dims[1])-60:
 				issues.append(rid+": invalid ladder")
