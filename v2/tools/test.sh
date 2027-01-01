@@ -40,4 +40,5 @@ check cannon_v23 "$godot" --headless --path "$here" --script res://tests/test_ca
 check ordinary_v23 "$godot" --headless --path "$here" --script res://tests/test_ordinary_enemies_v23.gd --fixed-fps 60
 check zone_discovery_v23 "$godot" --headless --path "$here" --script res://tests/test_zone_discovery_v23.gd --fixed-fps 60
 check zone_routes_v23 "$godot" --headless --path "$here" --script res://tests/test_zone_routes_v23.gd --fixed-fps 60
+check boss_powers_v23 "$godot" --headless --path "$here" --script res://tests/test_boss_powers_v23.gd --fixed-fps 60
 echo 'Recette automatisée OK (ne remplace pas un playtest graphique).'
