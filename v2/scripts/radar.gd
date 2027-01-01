@@ -27,6 +27,9 @@ func setup(data:Dictionary,state:RunState,id:String) -> void:
 func set_player_position(world_pos:Vector2) -> void:
 	player_pos=world_pos.clamp(Vector2.ZERO,dimensions)
 	queue_redraw()
+func opacity_for(screen_pos:Vector2) -> float:
+	# Do not hide the hero when the camera is clamped near the lower-left.
+	return .16 if Rect2(position-Vector2(28,85),size+Vector2(56,112)).has_point(screen_pos) else 1.0
 func project(p:Vector2) -> Vector2:
 	return DIAL_CENTER+(p-dimensions*.5)*scale_factor
 func exit_visible(id:String) -> bool:
@@ -60,6 +63,12 @@ func _draw() -> void:
 		_rect(Rect2(float(part[0]),floor_y,float(part[1]),dimensions.y-floor_y),Color(hue,.45))
 	for raw:Array in room.get("platforms",[]):
 		_rect(Rect2(float(raw[0]),float(raw[1]),float(raw[2]),float(raw[3])),Color(hue,.65))
+	for ladder:Array in room.get("ladders",[]):
+		var a:=project(Vector2(float(ladder[0]),float(ladder[1])))
+		var b:=project(Vector2(float(ladder[0]),float(ladder[2])))
+		draw_line(a,b,Color("#B2D2DE90"),1.2,true)
+	for anchor:Array in room.get("grapple_anchors",[]):
+		draw_arc(project(WorldData.to_vec(anchor)),2.0,0,TAU,10,Color("#E3A25E" if progress.has("grapple") else "#728C91"),.8,true)
 	for hazard:Dictionary in room.get("hazards",[]):
 		var raw:Array=hazard.get("rect",[])
 		if raw.size()==4:_rect(Rect2(float(raw[0]),float(raw[1]),float(raw[2]),float(raw[3])),Color("#F0946640"))

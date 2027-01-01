@@ -1,6 +1,6 @@
-# ORPHEUS — Néréide-7 / Lost Signal V2 alpha
+# ORPHEUS — Néréide-7 / Lost Signal V2.1 alpha
 
-Reconstruction personnelle **Godot 4.8 / GDScript**, distincte de la V1 Epitech Java/LibGDX conservée sur la branche archive/v1-epitech. Moteur de rendu Compatibility compatible avec un GPU Intel intégré. Campagne courte originale : la station de surface, le Nacre, Cryostase et le Réseau profond. 20 salles (dont 4 secrètes), 5 rencontres de boss dont les 3 canons historiques; retour en arrière, 5 modules (dont filin magnétique), quatre clés/terminaux séparés, arsenal fictif, archives, trois extensions PV et sauvegarde locale. La V2 alpha n'est pas une production commerciale achevée.
+Reconstruction personnelle **Godot 4.8 / GDScript**, distincte de la V1 Epitech Java/LibGDX conservée sur la branche archive/v1-epitech. Moteur de rendu Compatibility, cible matériel modeste ; le HP a rendu via llvmpipe logiciel, pas de benchmark annoncé. Campagne courte originale : la station de surface, le Nacre, Cryostase et le Réseau profond. 20 salles (dont 4 secrètes), 5 rencontres de boss dont les 3 canons historiques; retour en arrière, 5 modules (dont filin magnétique), quatre clés/terminaux séparés, arsenal fictif, archives, trois extensions PV et sauvegarde locale. La V2 alpha n'est pas une production commerciale achevée.
 
 ## Exécuter
 
@@ -22,6 +22,8 @@ Depuis la racine : `./v2/tools/install-godot-linux.sh` (si moteur absent), puis 
 - `game.gd` : transitions, géométrie, collisions, projectiles, UI et états de campagne.
 - `tests/test_world.py` : cohérence du graphe, prérequis, atteignabilité, réciprocité et identifiants.
 
+`radar.gd` : carte circulaire de la salle, projection proportionnelle, adaptation de l’opacité près du héros. `scene_depth.gd` : trois plans de décor plus brume/rayons selon les biomes ; indépendants des collisions, activables dans les menus. `environmental_story.gd` : vingt signaux et inscriptions uniques, distincts des archives. `screen_decor.gd` : menu, pause et écran Game Over.
+
 Le système d'écriture du monde utilise des filtres génériques : un nouveau biome est enregistré uniquement dans les données sans modifier le code des transitions, de la carte ni du chargement des ressources. Nouveaux patterns de boss avancés : extension explicite de la machine d'état ennemie.
 
 ## Tests statiques / moteur
@@ -41,3 +43,16 @@ Quatre ambiances environnementales originales et six effets synthétiques facult
 Limites alpha : campagne compacte, géométrie à enrichir et retours joueurs à réaliser, animations image-par-image avancées et mixage audio à approfondir; la branche historique demeure intacte. Aucune reprise d'assets ou d'identité appartenant à un autre jeu.
 
 Atlas de conception : `python3 -B v2/tools/world_report.py --output v2/docs/atlas-maps.html`. Voir [validation](docs/VALIDATION-ALPHA.md).
+
+## Export Web
+
+Installer les modèles officiels d’export Godot 4.8 (web_nothreads_debug.zip et web_nothreads_release.zip). Depuis le dépôt :
+
+```bash
+mkdir -p v2/build/web
+godot --headless --path v2 --editor --import --quit
+godot --headless --path v2 --export-release Web "$PWD/v2/build/web/index.html"
+python3 -m http.server 8000 --directory v2/build/web
+```
+
+Ouvrir http://localhost:8000/ ; le preset ne requiert pas de threads/Cross-Origin-Isolation. En production servir en HTTPS avec MIME application/wasm. Le dossier build est ignoré du dépôt source ; le portfolio héberge le paquet compilé, en chargement volontaire. Sauvegardes propres à l’origine et au navigateur ; aucune synchronisation serveur ni multijoueur. La version clavier/manette est testée sous Chromium, pas encore jouée sur iOS ou manette physique.

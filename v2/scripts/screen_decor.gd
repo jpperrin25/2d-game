@@ -5,6 +5,7 @@ var theme_mode:="menu"
 var hue:=Color("#7DEDE1")
 var clock:=0.0
 var f:=ThemeDB.fallback_font
+var hero_texture:Texture2D=preload("res://assets/sprites/player.webp")
 func _ready() -> void:
 	mouse_filter=Control.MOUSE_FILTER_IGNORE
 	size=Vector2(1280,720)
@@ -38,6 +39,14 @@ func _draw() -> void:
 		draw_line(c+d*301,c+d*(319 if i%4==0 else 310),Color(signal_color,.30),2,true)
 	draw_arc(c,280,clock*.13,clock*.13+PI*.72,64,Color(signal_color,.52),2.2,true)
 	draw_arc(c,294,-clock*.17,-clock*.17+PI*.38,32,Color(signal_color,.30),4,true)
+	if theme_mode=="menu":
+		# Original in-game sprite, expanded as an armor telemetry study.
+		var hero_center:=Vector2(w*.815,h*.47)
+		for n in range(5):
+			draw_circle(hero_center,92+float(n)*14,Color(hue,.024))
+		draw_texture_rect(hero_texture,Rect2(hero_center-Vector2(154,154),Vector2(308,308)),false,Color.WHITE)
+		draw_string(f,Vector2(w*.62,h*.76),"EXO-07  //  UNITÉ D'EXPLORATION",HORIZONTAL_ALIGNMENT_CENTER,w*.34,14,Color(hue,.94))
+		draw_string(f,Vector2(w*.62,h*.805),"ÉTAT : OPÉRATIONNEL",HORIZONTAL_ALIGNMENT_CENTER,w*.34,12,Color("#C7D5D4"))
 	for x in [30.0,w-30.0]:
 		var d:=1.0 if x<w*.5 else -1.0
 		for y in [95.0,h-74.0]:

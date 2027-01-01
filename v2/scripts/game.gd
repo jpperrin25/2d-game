@@ -655,7 +655,7 @@ func _build_hud() -> void:
 	toast_label.add_theme_color_override("font_outline_color",Color("#101D2B"))
 	toast_label.add_theme_constant_override("outline_size",6)
 	hud.add_child(toast_label)
-	var controls:=_label("← → / Q D  DÉPLACER    ESPACE  SAUT    F  PLASMA    E  INTERAGIR    ↑↓ ÉCHELLE    G  GRAPPIN    TAB  CARTE    I  ARCHIVES    ESC  PAUSE",13,Color("#B0C7CA"))
+	var controls:=_label("Q/D OU FLÈCHES    ESPACE  SAUT    F  PLASMA    E  INTERAGIR    Z/S  ÉCHELLE    G  GRAPPIN    TAB  CARTE    I  ARCHIVES    ESC  PAUSE",13,Color("#B0C7CA"))
 	controls.position=Vector2(165,684)
 	controls.size=Vector2(970,22)
 	controls.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
@@ -702,7 +702,9 @@ func _update_hud() -> void:
 		return
 	for control:Control in gameplay_hud_nodes:
 		control.visible=mode=="play"
-	if radar!=null: radar.set_player_position(player.position)
+	if radar!=null:
+		radar.set_player_position(player.position)
+		radar.modulate.a=radar.opacity_for(player.position-camera.position+Vector2(W,H)*.5)
 	if signal_label!=null:
 		signal_label.visible=mode=="play" and signal_time>0 and not signal_label.text.is_empty()
 		signal_label.modulate.a=minf(1,signal_time)
@@ -761,9 +763,10 @@ func _clear_overlay(next: String,title: String,kicker: String) -> void:
 	screen_decor.configure(next,accent)
 	var cinema:=next=="menu"
 	overlay_shade.color=Color("#08131E7A" if cinema else "#08131ED8")
-	overlay_panel.position=Vector2(72,100) if cinema else Vector2(260,105)
-	overlay_panel.size=Vector2(655,548) if cinema else Vector2(760,510)
+	overlay_panel.position=Vector2(72,100) if cinema else (Vector2(260,168) if next=="dead" else Vector2(260,105))
+	overlay_panel.size=Vector2(655,548) if cinema else (Vector2(760,365) if next=="dead" else Vector2(760,510))
 	overlay_box.custom_minimum_size=Vector2(598 if cinema else 710,0)
+	overlay_box.add_theme_constant_override("separation",7 if cinema else 10)
 	var dead:=next=="dead"
 	var panel_style:=_style(Color("#211B24F2" if dead else ("#102632EE" if cinema else "#132935F2")),Color("#E5A06F" if dead else "#69B7B4"))
 	panel_style.set_border_width(SIDE_LEFT,3)
@@ -791,7 +794,7 @@ func _button(text: String,fn: Callable,disabled: bool=false) -> void:
 	var b:=Button.new()
 	b.text=text
 	b.disabled=disabled
-	b.custom_minimum_size=Vector2(0,46)
+	b.custom_minimum_size=Vector2(0,40 if mode=="menu" else 46)
 	b.alignment=HORIZONTAL_ALIGNMENT_LEFT
 	b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	b.add_theme_font_size_override("font_size",19)
@@ -830,7 +833,7 @@ func _toggle_details() -> void:
 
 func _show_controls() -> void:
 	_clear_overlay("controls","Commandes","DOSSIER D'EXPÉDITION")
-	_paragraph("Clavier : flèches ou Q/D (A/D) pour avancer, Espace pour sauter, Maj pour courir. F : plasma, Z / ↑ : viser haut, S / ↓ : viser bas en l'air. Près d’une échelle, ↑/↓ pour grimper ; Espace : lâcher et sauter. G maintenu : grappin magnétique débloqué, relâcher pour conserver l’élan. Ctrl/K : dash. E : interaction. M : morphose débloquée, R : missile débloqué, C maintenu puis relâché : plasma chargé. TAB : carte, I : archives, V : audio, Échap : pause.",18)
+	_paragraph("Clavier : flèches ou Q/D (A/D) pour avancer, Espace pour sauter, Maj pour courir. F : plasma, Z / Haut : viser haut, S / Bas : viser bas en l'air. Près d’une échelle, Haut/Bas ou Z/S pour grimper ; Espace : lâcher et sauter. G maintenu : grappin magnétique débloqué, relâcher pour conserver l’élan. Ctrl/K : dash. E : interaction. M : morphose débloquée, R : missile débloqué, C maintenu puis relâché : plasma chargé. TAB : carte, I : archives, V : audio, Échap : pause.",18)
 	_paragraph("Manette : stick gauche / croix, A : saut, X : tir, Y : interaction, B : dash, LB : morphose, RB : missile, clic stick droit : charge, clic stick gauche : grappin ; axe vertical : échelle. Start : pause, Back : carte.",18)
 	_paragraph("Les checkpoints soignent et sauvegardent. Les modules et clés sont persistés immédiatement. Les créatures ordinaires réapparaissent au retour dans une salle.",18)
 	_button("Menu principal",_show_menu)
@@ -977,7 +980,7 @@ func _draw_traversal() -> void:
 		for y in range(int(top)+14,int(bottom),18):
 			draw_line(Vector2(x-12,y),Vector2(x+12,y),terrain.lightened(.48),4,true)
 			draw_line(Vector2(x-12,y-2),Vector2(x+12,y-2),Color(accent,.46),1,true)
-		draw_string(font,Vector2(x-18,top-5),"↑ ↓",HORIZONTAL_ALIGNMENT_LEFT,44,13,Color(accent,.93))
+		draw_string(font,Vector2(x-18,top-5),"Z/S",HORIZONTAL_ALIGNMENT_LEFT,44,13,Color(accent,.93))
 	for raw:Array in room.get("grapple_anchors",[]):
 		var p:=WorldData.to_vec(raw)
 		var c:=Color("#F6CB82") if run.has("grapple") else Color("#728C91")

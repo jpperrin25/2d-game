@@ -44,11 +44,11 @@ func configure(room_id: String, biome_id: String, world_size: Vector2, floor_y: 
 			var x := float(col)*360.0-150.0+_rng.randf_range(-105.0,80.0)
 			var bottom := minf(_floor+30,float(row+1)*570.0+_rng.randf_range(-45.0,110.0))
 			var h := _rng.randf_range(350.0,570.0)
-			_mid.append({"rect":Rect2(x,bottom-h,h*.615,h),"alpha":_rng.randf_range(.32,.68),"flip":col%2==1})
+			_mid.append({"rect":Rect2(x,bottom-h,h*.615,h),"alpha":_rng.randf_range(.28,.55),"flip":col%2==1})
 			if row<rows-1 or col%2==0:
 				var hang_w := _rng.randf_range(230.0,370.0)
 				var top := maxf(-15.0,float(row)*570.0-25.0)
-				_hang.append({"rect":Rect2(x+35,top,hang_w,hang_w*.619),"alpha":_rng.randf_range(.60,.90),"flip":col%2==1})
+				_hang.append({"rect":Rect2(x+35,top,hang_w,hang_w*.619),"alpha":_rng.randf_range(.42,.70),"flip":col%2==1})
 	for col in range(ceili(world_size.x/260.0)+2):
 		var x := col*260.0-90+_rng.randf_range(-50,70)
 		var w := _rng.randf_range(210.0,335.0)

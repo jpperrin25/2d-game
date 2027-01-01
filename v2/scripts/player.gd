@@ -280,7 +280,7 @@ func _draw() -> void:
 			draw_sprite = run_sprites[int(animation_time*rate)%run_sprites.size()]
 		var bob:=sin(animation_time*18)*2.0 if absf(velocity.x)>35 and is_on_floor() and draw_sprite==sprite else 0.0
 		var stretch:=clampf(velocity.y/1600,-.08,.08) if not is_on_floor() and draw_sprite==sprite else 0.0
-		var size := Vector2(72.0*(1.0-stretch),72.0*(1.0+stretch))
+		var size := Vector2(80.0*(1.0-stretch),80.0*(1.0+stretch))
 		var top_left:=Vector2(-size.x*.5,-size.y+5+bob)
 		if face > 0:
 			draw_texture_rect(draw_sprite,Rect2(top_left,size),false,Color(1,1,1,alpha))

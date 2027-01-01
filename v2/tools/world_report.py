@@ -25,6 +25,12 @@ def room_svg(room,dark,terrain,accent):
         svg.append(f'<rect x="{x:g}" y="{y:g}" width="{a:g}" height="{b:g}" rx="3" fill="{terrain}" stroke="{accent}" stroke-width="3"/>')
     for hazard in room.get("hazards",[]):
         x,y,a,b=hazard["rect"]; svg.append(f'<rect x="{x:g}" y="{y:g}" width="{a:g}" height="{b:g}" fill="#f35a60" fill-opacity=".4" stroke="#fd8692" stroke-width="2"/>')
+    for x,top,bottom in room.get("ladders",[]):
+        svg.append(f'<path d="M{x-10:g} {top-20:g}V{bottom:g} M{x+10:g} {top-20:g}V{bottom:g}" stroke="#afcbd9" stroke-width="4"/>')
+        for yy in range(int(top),int(bottom),22):
+            svg.append(f'<path d="M{x-10:g} {yy:g}h20" stroke="#afcbd9" stroke-width="3"/>')
+    for x,y in room.get("grapple_anchors",[]):
+        svg.append(f'<circle cx="{x:g}" cy="{y:g}" r="12" fill="none" stroke="#f6cb82" stroke-width="5"/><text x="{x:g}" y="{y-18:g}" text-anchor="middle" fill="#f6cb82" font-size="20">G</text>')
     for door in room.get("doors",[]):
         x,y=door["x"],door["y"]
         c="#ffc776" if door.get("need") else "#a5e8db"
@@ -42,7 +48,7 @@ def render(world):
     rooms=world["rooms"]; biomes=world["biomes"]
     out=['<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ORPHEUS V2 | Atlas de conception</title><style>body{margin:0;background:#081720;color:#e5f3f5;font:16px system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:28px}h1{font-size:clamp(34px,6vw,66px);margin:0;letter-spacing:.11em}h2{border-bottom:1px solid #335968;padding-bottom:8px}p,small{color:#abc6cf}a{color:#87efe3}nav{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0}nav a{border:1px solid #38707b;padding:9px 14px;border-radius:20px;text-decoration:none}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:18px}article{border:1px solid #31515e;border-radius:12px;background:#102632;overflow:hidden;padding:15px}article h3{margin:0 0 7px}article svg{width:100%;height:auto;background:#0b1c25;border:1px solid #294651;border-radius:8px}ul{padding-left:22px;line-height:1.55}.tag{display:inline-block;padding:3px 8px;border-radius:5px;background:#213e49;color:#e5f3f5;margin:2px}.lock{color:#ffc776}.legend{line-height:1.7}.muted{color:#91a9b5}</style></head><body><main><small>NÉRÉIDE-7 / LOST SIGNAL / ATLAS DE LEVEL DESIGN</small><h1>ORPHEUS</h1>',
          f'<p>{len(biomes)} biomes · {len(rooms)} salles configurées · {sum(bool(r.get("boss")) for r in rooms.values())} salles de boss. Généré depuis le vrai registre, pas une capture du jeu. Rappel : ce plan contient des spoilers.</p>',
-         '<div class="legend"><span style="color:#a5e8db">□ sortie libre</span> · <span class="lock">□ passage conditionnel</span> · <span style="color:#c6a9ff">● archive</span> · <span style="color:#ed8595">● ennemi</span> · <span style="color:#fff">+ spawn</span> · <span style="color:#f35a60">▧ danger</span></div><nav>']
+         '<div class="legend"><span style="color:#a5e8db">□ sortie libre</span> · <span class="lock">□ passage conditionnel</span> · <span style="color:#c6a9ff">● archive</span> · <span style="color:#ed8595">● ennemi</span> · <span style="color:#fff">+ spawn</span> · <span style="color:#f35a60">▧ danger</span> · <span style="color:#afcbd9">échelle</span> · <span style="color:#f6cb82">○ anneau magnétique</span></div><nav>']
     counts=Counter(r["biome"] for r in rooms.values())
     for name,b in biomes.items():out.append(f'<a href="#{esc(name)}">{esc(b["name"])} ({counts[name]})</a>')
     out.append('</nav>')
@@ -51,7 +57,7 @@ def render(world):
         for rid,r in rooms.items():
             if r["biome"]!=zone:continue
             w,h=r["size"]
-            out.append(f'<article id="room-{esc(rid)}"><h3>{esc(rid)} · {esc(r["name"])}</h3><small>{w} × {h} unités · {len(r.get("platforms",[]))} plateformes</small>')
+            out.append(f'<article id="room-{esc(rid)}"><h3>{esc(rid)} · {esc(r["name"])}</h3><small>{w} × {h} unités · {len(r.get("platforms",[]))} plateformes · {len(r.get("ladders",[]))} échelles · {len(r.get("grapple_anchors",[]))} anneaux</small>')
             if r.get("secret"):out.append('<span class="tag">Secret</span>')
             if r.get("boss"):out.append(f'<span class="tag">Boss : {esc(r["boss"])}</span>')
             out.append(room_svg(r,color(b["dark"],"#122632"),color(b["terrain"],"#45616e"),color(b["accent"],"#82f6e1")))

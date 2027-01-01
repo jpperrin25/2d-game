@@ -53,6 +53,10 @@ func _capture() -> void:
 		elif room_id=="D02":
 			_grant_prerequisites([],["charged_plasma"])
 		game._enter_room(room_id,"",Vector2.ZERO)
+		# Place the explorer away from the dial to show the actual new art.
+		game.player.reset_for_room(Vector2(350,game.floor_y-2))
+		game.player.invincible=0.0
+		game._update_camera(0.0,true)
 		game.toast_time=0.0
 		# allow floor settling and camera update
 		for i in range(10):
@@ -72,6 +76,19 @@ func _capture() -> void:
 	for i in range(10): await physics_frame
 	await _shot("B05-tall")
 
+	# Same camera for the incremental visual-technique comparison.
+	game._enter_room("B01","",Vector2.ZERO)
+	game.player.reset_for_room(Vector2(550,game.floor_y-2))
+	game._update_camera(0.0,true)
+	game.set_physics_process(false)
+	game.player.invincible=0.0
+	game.scene_details=false
+	game.queue_redraw()
+	await _shot("B01-essential")
+	game.scene_details=true
+	game.queue_redraw()
+	await _shot("B01-enriched")
+	game.set_physics_process(true)
 	game._show_pause()
 	game._update_hud()
 	await _shot("pause")

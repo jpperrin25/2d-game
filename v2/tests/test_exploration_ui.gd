@@ -21,6 +21,9 @@ func _run() -> void:
 	var state=RunState.new()
 	var radar=radar_script.new()
 	root.add_child(radar)
+	radar.position=Vector2(23,495)
+	radar.size=Vector2(166,180)
+	expect(radar.opacity_for(Vector2(100,660))<.2 and radar.opacity_for(Vector2(500,500))==1.0,"radar fades instead of hiding player")
 	state.visited["A01"]=true
 	radar.setup(world,state,"A01")
 	expect(not radar.exit_visible("A03"),"radar hides undiscovered secret")
