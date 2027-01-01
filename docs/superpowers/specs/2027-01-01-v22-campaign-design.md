@@ -8,4 +8,4 @@ Feedback playtest : l'orientation, les combats et la morphose doivent être des 
 - Boss : trois phases lisibles, attaques distinctes et télégraphiées, récupération et fenêtres d'attaque ; équilibrage à valider humainement.
 - Morphose : collision réelle et conduits traversables physiquement ; pas uniquement une condition de porte.
 - Commandes : tableau clavier/manette depuis menu ET pause ; tactile dédié, multi-touch et libération en pause/perte de focus. Supplément paysage sur Web ; ne pas prétendre avoir testé Safari physique sans appareil.
-- Maintenir Godot Compatibility, export Web autonome, mise à jour des preuves et du portfolio. 
+- Maintenir Godot Compatibility, export Web autonome, mise à jour des preuves et du portfolio.

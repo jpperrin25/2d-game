@@ -985,7 +985,7 @@ func _show_map() -> void:
 	var route_info:=Guide.current(world,run,room_id)
 	_paragraph(Guide.description(route_info,world),17)
 	if guide_enabled and route_info["route"].size()>1:
-		_paragraph("ITINÉRAIRE : "+"  →  ".join(PackedStringArray(route_info["route"])),15)
+		_paragraph("ITINÉRAIRE : "+"  >  ".join(PackedStringArray(route_info["route"])),15)
 	overlay_box.add_child(map_view)
 	var module_names: Dictionary = {"double_jump":"Double saut","morph":"Morphose","ice_armor":"Armure cryo","wall_break":"Brise-paroi","grapple":"Filin magnétique"}
 	var labels:=PackedStringArray()
