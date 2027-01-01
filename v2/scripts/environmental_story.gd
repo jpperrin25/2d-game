@@ -26,3 +26,24 @@ static func hint(id:String) -> String:
 	return String(NOTES[id][0]) if NOTES.has(id) else ""
 static func mark(id:String) -> String:
 	return String(NOTES[id][1]) if NOTES.has(id) else ""
+
+# Local dossier: mechanically distinct sector instructions, its unanswered
+# mystery, and discovery state. Never name unrevealed locations or loot.
+static func zone_report(world:Dictionary,state:RunState,bid:String) -> String:
+	var zone:Dictionary=world["biomes"].get(bid,{})
+	var discovered:=0
+	var secrets:=0
+	var fragments:=0
+	var total_fragments:=0
+	for rid:String in world["rooms"]:
+		var room:Dictionary=world["rooms"][rid]
+		if room["biome"]!=bid: continue
+		if room.get("secret",false):
+			secrets+=1
+			if state.visited.has(rid): discovered+=1
+		for item:Dictionary in room.get("archives",[]):
+			total_fragments+=1
+			if state.archives.has(item["id"]): fragments+=1
+	var guardian:String=zone.get("guardian","")
+	var gname:String=world["bosses"].get(guardian,{}).get("name","Gardien inconnu")
+	return "%s\n%s\nENQUÊTE : %s\nArchives %d/%d · Secrets %d/%d\nGardien : %s — %s" % [zone.get("name",bid),zone.get("mechanic",""),zone.get("question",""),fragments,total_fragments,discovered,secrets,gname,"NEUTRALISÉ" if state.bosses.has(guardian) else "À découvrir"]

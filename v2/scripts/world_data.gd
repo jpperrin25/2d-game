@@ -39,6 +39,21 @@ static func tunnel_roofs(room: Dictionary) -> Array[Rect2]:
 		result.append(Rect2(passage.position.x,0,passage.size.x,passage.position.y))
 	return result
 
+# An archive decodes an optional concealed entrance. A visited room is proof of
+# discovery as well: old schema-1 saves must not lose a previously found path.
+static func door_clue_known(door: Dictionary, state: RunState) -> bool:
+	var clue:String=door.get("clue","")
+	return clue=="" or state.archives.has(clue) or state.visited.has(door.get("to",""))
+
+static func door_archive_known(door: Dictionary, state: RunState) -> bool:
+	var archive:String=door.get("need_archive","")
+	var legacy_boss:String=door.get("legacy_boss","")
+	return archive=="" or state.archives.has(archive) or state.visited.has(door.get("to","")) or (legacy_boss!="" and state.bosses.has(legacy_boss))
+
+static func door_is_unlocked(door: Dictionary, state: RunState) -> bool:
+	var guardian:String=door.get("boss_need","")
+	return state.meets(door.get("need",[])) and door_clue_known(door,state) and door_archive_known(door,state) and (guardian=="" or state.bosses.has(guardian))
+
 # Data contract, used before any scene or asset loading. Additional valid biomes
 # and rooms are allowed without editing the runtime.
 static func validate(data: Dictionary) -> PackedStringArray:
@@ -53,6 +68,9 @@ static func validate(data: Dictionary) -> PackedStringArray:
 	if not rooms.has(data.get("start","")):
 		issues.append("Start room not found")
 	var valid_flags: Dictionary={}
+	var archive_ids:Dictionary={}
+	for r:Dictionary in rooms.values():
+		for archive:Dictionary in r.get("archives",[]): archive_ids[archive["id"]]=true
 	for spec: Dictionary in data["bosses"].values():
 		var power:String=spec.get("power","")
 		if power!="":
@@ -116,7 +134,13 @@ static func validate(data: Dictionary) -> PackedStringArray:
 			var box:Array=hazard.get("rect",[])
 			if box.size()!=4 or float(box[0])<0 or float(box[1])<0 or float(box[0])+float(box[2])>float(dims[0]) or float(box[1])+float(box[3])>float(dims[1]):
 				issues.append(rid+": hazard outside room")
-		for door: Dictionary in r.get("doors",[]):
+		var exits:Array=r.get("doors",[])
+		for i in range(exits.size()):
+			for j in range(i+1,exits.size()):
+				var a:Dictionary=exits[i]; var b:Dictionary=exits[j]
+				if Vector2(a["x"],a["y"]).distance_to(Vector2(b["x"],b["y"]))<208.0:
+					issues.append(rid+": overlapping exits "+String(a["to"])+" / "+String(b["to"]))
+		for door: Dictionary in exits:
 			var dest:String=door.get("to","")
 			if not rooms.has(dest):
 				issues.append(rid+": unknown exit "+dest)
@@ -127,6 +151,16 @@ static func validate(data: Dictionary) -> PackedStringArray:
 						reciprocal=true
 				if not reciprocal:
 					issues.append(rid+": missing return exit "+dest)
+			var clue:String=door.get("clue","")
+			if clue!="" and (not archive_ids.has(clue) or not door.get("secret",false) or String(door.get("trace","")).is_empty()):
+				issues.append(rid+": invalid secret clue "+clue)
+			var required_archive:String=door.get("need_archive","")
+			if required_archive!="" and not archive_ids.has(required_archive): issues.append(rid+": unknown archive gate "+required_archive)
+			var legacy_boss:String=door.get("legacy_boss","")
+			if legacy_boss!="" and not data["bosses"].has(legacy_boss): issues.append(rid+": unknown legacy gate "+legacy_boss)
+			var guardian:String=door.get("boss_need","")
+			if guardian!="" and not data["bosses"].has(guardian):
+				issues.append(rid+": unknown door guardian "+guardian)
 			for flag:String in door.get("need",[]):
 				if not valid_flags.has(flag):
 					issues.append(rid+": unknown flag "+flag)

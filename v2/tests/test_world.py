@@ -1,5 +1,7 @@
 """Static campaign contract: independent of the installed Godot version."""
 import json
+import itertools
+import math
 import pathlib
 import unittest
 
@@ -13,6 +15,8 @@ class WorldContract(unittest.TestCase):
             for door in room["doors"]:
                 self.assertIn(door["to"], ROOMS)
                 self.assertTrue(any(d["to"] == room_id for d in ROOMS[door["to"]]["doors"]), (room_id, door))
+            for first,second in itertools.combinations(room["doors"],2):
+                self.assertGreaterEqual(math.dist((first["x"],first["y"]),(second["x"],second["y"])),208,(room_id,first["to"],second["to"]))
             width,height=room["size"]
             for x,y,w,h in room["platforms"]:
                 self.assertTrue(0 <= x < x+w <= width and 0 <= y < y+h <= height-60)
@@ -26,9 +30,9 @@ class WorldContract(unittest.TestCase):
         self.assertEqual(len(WORLD["biomes"]), 4)
         self.assertGreaterEqual(len({tuple(room["size"]) for room in ROOMS.values()}), 6)
     def test_no_softlock_progression(self):
-        powers, keys, defeated, unlocked, reached = set(),set(),set(),set(),{WORLD["start"]}
+        powers, keys, defeated, unlocked, reached, archives = set(),set(),set(),set(),{WORLD["start"]},set()
         for _ in range(50):
-            old = (len(powers),len(keys),len(defeated),len(unlocked),len(reached))
+            old = (len(powers),len(keys),len(defeated),len(unlocked),len(reached),len(archives))
             for rid in list(reached):
                 room=ROOMS[rid]
                 boss=room.get("boss")
@@ -44,10 +48,14 @@ class WorldContract(unittest.TestCase):
                     item=WORLD["terminals"][terminal["id"]]
                     if item["key"] in keys:
                         unlocked.add(item["unlock"])
+                archives.update(a["id"] for a in room.get("archives",[]))
                 for door in room["doors"]:
-                    if set(door.get("need",[])) <= powers | unlocked:
+                    if (set(door.get("need",[])) <= powers | unlocked
+                        and (not door.get("clue") or door["clue"] in archives)
+                        and (not door.get("need_archive") or door["need_archive"] in archives)
+                        and (not door.get("boss_need") or door["boss_need"] in defeated)):
                         reached.add(door["to"])
-            if old == (len(powers),len(keys),len(defeated),len(unlocked),len(reached)):
+            if old == (len(powers),len(keys),len(defeated),len(unlocked),len(reached),len(archives)):
                 break
         self.assertEqual(reached,set(ROOMS))
         self.assertEqual(defeated,set(WORLD["bosses"]))

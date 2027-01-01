@@ -77,7 +77,7 @@ func _draw() -> void:
 			if done.has(edge):
 				continue
 			done[edge]=true
-			var locked:=not progress.meets(door.get("need",[]))
+			var locked:=not WorldData.door_is_unlocked(door,progress)
 			var c:=Color("#AE8057") if locked else Color("#517D85")
 			var ai:=highlighted_route.find(rid)
 			var bi:=highlighted_route.find(other)

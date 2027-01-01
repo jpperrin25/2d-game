@@ -36,10 +36,11 @@ func project(p:Vector2) -> Vector2:
 func exit_visible(id:String) -> bool:
 	var target:Dictionary=world.get("rooms",{}).get(id,{})
 	if target.is_empty() or progress==null: return false
-	if bool(target.get("secret",false)) and not progress.visited.has(id): return false
 	for door:Dictionary in room.get("doors",[]):
 		if door.get("to","")==id:
-			return not bool(door.get("secret",false)) or progress.visited.has(id)
+			if bool(door.get("secret",false)) or bool(target.get("secret",false)):
+				return progress.visited.has(id) or (door.has("clue") and WorldData.door_clue_known(door,progress))
+			return true
 	return false
 func _rect(r:Rect2,c:Color) -> void:
 	var start:=project(r.position.clamp(Vector2.ZERO,dimensions))
@@ -78,7 +79,7 @@ func _draw() -> void:
 	for door:Dictionary in room.get("doors",[]):
 		if not exit_visible(door.get("to","")):continue
 		var p:=project(Vector2(float(door["x"]),float(door["y"])-12))
-		var c:=Color("#8CECDC") if progress.meets(door.get("need",[])) else Color("#E3A25E")
+		var c:=Color("#8CECDC") if WorldData.door_is_unlocked(door,progress) else Color("#E3A25E")
 		draw_circle(p,2.4,c)
 	if room.has("checkpoint"):
 		var checkpoint:=project(WorldData.to_vec(room["checkpoint"]))

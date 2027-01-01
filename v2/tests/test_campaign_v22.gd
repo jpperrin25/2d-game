@@ -23,7 +23,9 @@ func _run() -> void:
 	var w:Dictionary=game.world
 	var s:RunState=game.run
 	var first:Dictionary=guide.current(w,s,"A01")
-	expect(first.get("room")=="A02" and first.get("next")=="A02","first mission directs to confinement instead of optional antenna")
+	expect(first.get("room")=="A05" and first.get("next")=="A04","first mission follows maintenance passage to antenna before boss")
+	s.archives["a05_warning"]=true
+	expect(guide.current(w,s,"A05").get("next")=="A02","decoded antenna leads to first guardian")
 	s.grant_boss("aeralith",w["bosses"]["aeralith"])
 	expect(guide.current(w,s,"A02").get("kind")=="keys","boss defeat directs to key")
 	s.keys["securityKeyA"]=true
@@ -40,7 +42,9 @@ func _run() -> void:
 	s.activate_terminal("missiles",w["terminals"]["missiles"])
 	expect(guide.current(w,s,"B02").get("next")=="C01","route to Cryostase opens after morph and portal")
 	s.grant_boss("iskra",w["bosses"]["iskra"])
-	expect(guide.current(w,s,"C02").get("next")=="C03","ice armor leads toward Basalte")
+	expect(guide.current(w,s,"C02").get("next")=="C01" and guide.current(w,s,"C02").get("room")=="C04","Iskra opens thermal gallery before Basalte")
+	s.archives["c04_voss"]=true
+	expect(guide.current(w,s,"C04").get("next")=="C03","thermal proof opens route to Basalte")
 	s.grant_boss("basalte",w["bosses"]["basalte"])
 	expect(guide.current(w,s,"C03").get("next")=="D01","resonator opens ARGOS")
 	s.keys["plasmaChargeKeyD"]=true

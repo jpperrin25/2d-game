@@ -142,6 +142,10 @@ func _run() -> void:
 	await wait_frames(15)
 	print("PIT_POS ",game.player.position," floor=",game.player.is_on_floor()," health=",game.player.health," velocity=",game.player.velocity)
 	expect(game.player.position.x>585 and game.player.position.y<=721 and game.player.is_on_floor(),"single running jump clears actual open floor gap")
+	take_door("A05")
+	game._do_interaction("archives",game.room["archives"][0])
+	game._set_play()
+	take_door("A04")
 	take_door("A01")
 	var locked:Dictionary=door("A03")
 	game._do_interaction("doors",locked)
@@ -206,6 +210,10 @@ func _run() -> void:
 	take_door("C02")
 	kill_boss("iskra")
 	expect(game.run.has("ice_armor"),"ice armor granted")
+	take_door("C01")
+	take_door("C04")
+	game._do_interaction("archives",game.room["archives"][0])
+	game._set_play()
 	take_door("C03")
 	kill_boss("basalte")
 	expect(game.run.has("wall_break"),"wall-break module granted")
@@ -241,6 +249,8 @@ func _run() -> void:
 	await wait_frames(15)
 	print("GRAPPLE_CROSSING ",game.player.position," floor=",game.player.is_on_floor()," hp=",game.player.health)
 	expect(game.player.position.x>1470 and game.player.is_on_floor() and game.player.health>0,"second grapple crosses to far side of the open pit")
+	game._do_interaction("archives",game.room["archives"][0])
+	game._set_play()
 	game._enter_room("D01","",Vector2.ZERO)
 	await wait_frames(10)
 
@@ -313,7 +323,7 @@ func _run() -> void:
 	var extended:Dictionary=game.world.duplicate(true)
 	extended["biomes"]["test_biome"]={"name":"Test sector","accent":"AABBC3","dark":"152B38","terrain":"344A55"}
 	extended["rooms"]["T01"]={"name":"Test expansion","biome":"test_biome","size":[2100,1000],"spawn":[100,918],"platforms":[[750,830,180,22]],"doors":[{"to":"A01","x":80,"y":918,"label":"Back"}]}
-	extended["rooms"]["A01"]["doors"].append({"to":"T01","x":100,"y":638,"label":"New zone"})
+	extended["rooms"]["A01"]["doors"].append({"to":"T01","x":1280,"y":638,"label":"New zone"})
 	expect(WorldData.validate(extended).is_empty(),"new biome/room registration")
 	var wrong:Dictionary=extended.duplicate(true)
 	wrong["rooms"]["T01"]["doors"][0]["to"]="NOT_A_ROOM"

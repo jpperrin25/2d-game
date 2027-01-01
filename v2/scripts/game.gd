@@ -456,6 +456,15 @@ func movement_multiplier(rect: Rect2) -> float:
 			return .64
 	return 1.0
 
+# One timing source for visual warnings and real damage. Consoles can deactivate
+# authored hazards without spawning an unrelated invisible barrier.
+func _hazard_active(hazard:Dictionary) -> bool:
+	var disabled_by:String=hazard.get("disabled_by","")
+	if disabled_by!="" and run.has(disabled_by): return false
+	var kind:String=hazard["kind"]
+	var period:float=float(hazard.get("period",2.4 if kind in ["steam","pulse"] else 0.0))
+	return period<=0.0 or fmod(world_clock,period)<=float(hazard.get("active_time",1.05))
+
 func _hazard_step() -> void:
 	for hazard: Dictionary in room.get("hazards",[]):
 		var raw:Array=hazard["rect"]
@@ -465,8 +474,7 @@ func _hazard_step() -> void:
 		var kind:String=hazard["kind"]
 		if kind=="water" or (kind=="cold" and run.has("ice_armor")):
 			continue
-		# Steam and energy pulses have cyclic safe intervals.
-		if kind in ["steam","pulse"] and fmod(world_clock,2.4)>1.05:
+		if not _hazard_active(hazard):
 			continue
 		player.damage(int(hazard.get("damage",8)),area.get_center().x)
 
@@ -509,11 +517,18 @@ func _interaction() -> void:
 	var line: String=""
 	match kind:
 		"doors":
-			line=item["label"]
-			if not run.meets(item.get("need",[])):
-				line+="  /  VERROUILLÉ : "+_requirements(item.get("need",[]))
-			elif item.get("mode","")=="morph" and not player.morphed:
-				line+="  /  Activez M (morphose)"
+			if not WorldData.door_clue_known(item,run):
+				line="Inspecter une trace anormale"
+			else:
+				line=item["label"]
+				if not WorldData.door_archive_known(item,run):
+					line+="  /  "+String(item.get("archive_requirement","CODE ANTENNE REQUIS"))
+				elif not run.meets(item.get("need",[])):
+					line+="  /  VERROUILLÉ : "+_requirements(item.get("need",[]))
+				elif not WorldData.door_is_unlocked(item,run):
+					line+="  /  GARDIEN ACTIF"
+				elif item.get("mode","")=="morph" and not player.morphed:
+					line+="  /  Activez M (morphose)"
 		"keys":
 			line="Récupérer "+item["id"]
 		"terminals":
@@ -532,8 +547,17 @@ func _interaction() -> void:
 func _do_interaction(kind: String,item: Dictionary) -> void:
 	match kind:
 		"doors":
+			if not WorldData.door_clue_known(item,run):
+				_show_toast(item.get("trace","Une preuve reste à retrouver."),5)
+				return
+			if not WorldData.door_archive_known(item,run):
+				_show_toast(item.get("archive_hint","Code du sas manquant : traversez les passerelles vers l’antenne."),4)
+				return
 			if not run.meets(item.get("need",[])):
 				_show_toast("Accès refusé : "+_requirements(item.get("need",[])),3)
+				return
+			if not WorldData.door_is_unlocked(item,run):
+				_show_toast("Le gardien maintient le relais verrouillé.",4)
 				return
 			if item.get("mode","")=="morph" and not player.morphed:
 				_show_toast("Activez la morphose avec M pour passer.",3)
@@ -735,7 +759,8 @@ func _update_hud() -> void:
 	if signal_label!=null:
 		signal_label.visible=mode=="play" and signal_time>0 and not signal_label.text.is_empty()
 		signal_label.modulate.a=minf(1,signal_time)
-	title_label.text="ORPHEUS   //   "+room_id+"   •   "+room["name"]
+	title_label.text=String(biome.get("short",biome["name"]))+"  /  "+room_id+" · "+room["name"]
+	title_label.add_theme_color_override("font_color",accent.lightened(.23))
 	hpbar.max_value=run.max_health
 	hpbar.value=player.health
 	enbar.value=player.energy
@@ -932,6 +957,8 @@ func _show_journal() -> void:
 	_paragraph("TRANSMISSIONS REÇUES",18)
 	for n in range(int(current["index"])+1):
 		_paragraph(Guide.BEATS[n],16)
+	_paragraph("DOSSIER DU SECTEUR",18)
+	_paragraph(EnvironmentalStory.zone_report(world,run,room["biome"]),16)
 	_paragraph("OBJECTIF ACTUEL",18)
 	_paragraph(Guide.description(current,world),18)
 	_paragraph("Les archives consultées contiennent les preuves de cette expédition. Les voies secondaires et les réserves sont libres à explorer.",16)
@@ -1232,7 +1259,7 @@ func _draw_hazards() -> void:
 		var colors:Dictionary={"steam":Color("#F2B46D"),"cold":Color("#84CAF4"),"spores":Color("#ACDD6F"),"water":Color("#5CB8C9"),"pulse":Color("#EF8FB1")}
 		var c:Color=colors.get(kind,accent)
 		var pulse:float=.36+.23*sin(world_clock*3.0)
-		if kind in ["steam","pulse"] and fmod(world_clock,2.4)>1.05:
+		if not _hazard_active(hazard):
 			pulse=.09
 		draw_rect(area,Color(c,pulse*.35))
 		draw_line(area.position,Vector2(area.end.x,area.position.y),Color(c,pulse),2,true)
@@ -1271,7 +1298,17 @@ func _draw_object(obj: Dictionary) -> void:
 	var item: Dictionary=obj["item"]
 	var kind: String=obj["kind"]
 	if kind=="doors":
-		var locked:=not run.meets(item.get("need",[]))
+		# An unexplained secret looks like a material seam, not a labelled portal.
+		if not WorldData.door_clue_known(item,run):
+			var seam:=Rect2(p.x-27,p.y-78,54,96)
+			draw_rect(seam,terrain.darkened(.32))
+			if terrain_texture!=null:draw_texture_rect(terrain_texture,seam,true,Color(1,1,1,.75))
+			draw_rect(seam,Color(accent,.24),false,2)
+			draw_line(p+Vector2(-12,-63),p+Vector2(12,-56),Color(accent,.48),2,true)
+			draw_line(p+Vector2(12,-56),p+Vector2(-8,-28),Color(accent,.32),2,true)
+			draw_circle(p+Vector2(13,-15),2+sin(world_clock*2)*.6,Color(accent,.65))
+			return
+		var locked:=not WorldData.door_is_unlocked(item,run)
 		var secret:=bool(item.get("secret",false))
 		var c:=Color("#EAA16D") if locked else accent
 		var h:=94.0
@@ -1292,8 +1329,8 @@ func _draw_object(obj: Dictionary) -> void:
 		if highlighted:
 			draw_arc(p+Vector2(0,-h-14),12+sin(world_clock*4)*2,0,TAU,32,Color("#F9D58A"),2,true)
 			draw_colored_polygon(PackedVector2Array([p+Vector2(-7,-h-19),p+Vector2(7,-h-19),p+Vector2(0,-h-6)]),Color("#F9D58A"))
-		var caption: String="?" if secret and not run.visited.has(item.get("to","")) else ("VERROU" if locked else ("OBJECTIF" if highlighted else "ACCÈS"))
-		if not secret or run.visited.has(item.get("to","")):
+		var caption: String="DÉCODÉ" if secret and not run.visited.has(item.get("to","")) else ("VERROU" if locked else ("OBJECTIF" if highlighted else "ACCÈS"))
+		if not secret or WorldData.door_clue_known(item,run):
 			var dest:String=String(item["to"])+" · "+String(item["label"])
 			draw_string(font,p+Vector2(-70,-h-28),dest,HORIZONTAL_ALIGNMENT_LEFT,185,12,Color("#F9D58A") if highlighted else c)
 		draw_string(font,p+Vector2(-30,-h+12),caption,HORIZONTAL_ALIGNMENT_LEFT,80,11,c)

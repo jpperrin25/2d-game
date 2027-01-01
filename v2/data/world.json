@@ -6,25 +6,41 @@
       "name": "01 / Station de surface",
       "accent": "4BD9D4",
       "dark": "11242F",
-      "terrain": "273D47"
+      "terrain": "273D47",
+      "short": "01 STATION",
+      "mechanic": "Maintenance · vapeur intermittente, passerelles et antenne désaccordée.",
+      "question": "Pourquoi le SOS précède-t-il la catastrophe ?",
+      "guardian": "aeralith"
     },
     "organic": {
       "name": "02 / Le Nacre",
       "accent": "A5D66A",
       "dark": "162A25",
-      "terrain": "354D35"
+      "terrain": "354D35",
+      "short": "02 NACRE",
+      "mechanic": "Biologie · eau qui ralentit, spores cycliques, compression dans les conduits.",
+      "question": "Pourquoi cette forêt se souvient-elle des humains ?",
+      "guardian": "kerak"
     },
     "cryo": {
       "name": "03 / Cryostase",
       "accent": "7DCBFF",
       "dark": "17273A",
-      "terrain": "34465E"
+      "terrain": "34465E",
+      "short": "03 CRYOSTASE",
+      "mechanic": "Thermie · franchir les plaques gelées, puis traverser le froid avec la protection d’Iskra.",
+      "question": "Qui a annulé l’ordre d’arrêt de Voss ?",
+      "guardian": "basalte"
     },
     "core": {
       "name": "04 / Le Réseau profond",
       "accent": "F0A46D",
       "dark": "2C1930",
-      "terrain": "513853"
+      "terrain": "513853",
+      "short": "04 RÉSEAU",
+      "mechanic": "Résonance · franchir les impulsions, rétablir ARGOS, franchir le vide au filin.",
+      "question": "Quelle est l’origine du signal et que reste-t-il des disparus ?",
+      "guardian": "echo"
     }
   },
   "bosses": {
@@ -34,7 +50,7 @@
       "hp": 70,
       "type": "flying",
       "color": "74F4D9",
-      "line": "Mouvement gravitationnel assimilé. Le ciel ne vous retient plus."
+      "line": "SIGNATURE GRAVITATIONNELLE · Double impulsion acquise : ESPACE en l’air. Remontez vers la clé puis l’ascenseur du Nacre."
     },
     "kerak": {
       "name": "Kérak — l'Aranéide-7",
@@ -42,7 +58,7 @@
       "hp": 88,
       "type": "pounce",
       "color": "C4F278",
-      "line": "Matrice de compression assimilée. Les conduits étroits répondent à l'armure."
+      "line": "SIGNATURE DE COMPRESSION · M : transformez l’armure en boule. Traversez le conduit du nid après activation de l’armurerie."
     },
     "iskra": {
       "name": "Iskra — le Gardien du gel",
@@ -50,7 +66,7 @@
       "hp": 104,
       "type": "cryo",
       "color": "8CCEFF",
-      "line": "Couche cryostable intégrée. Les zones de gel sont désormais accessibles."
+      "line": "SIGNATURE CRYOSTABLE · L’armure neutralise désormais le froid. Retournez dans l’anneau et traversez la galerie des glaces."
     },
     "basalte": {
       "name": "Basalte — le Brise-Roc",
@@ -58,7 +74,7 @@
       "hp": 116,
       "type": "slam",
       "color": "EEAD66",
-      "line": "Résonateur lithique et filin magnétique assimilés. G : accrochez les balises lumineuses.",
+      "line": "SIGNATURE LITHIQUE · Parois fissurées et filin magnétique : E pour franchir les fissures, G pour atteindre les anneaux. Descendez vers le Réseau.",
       "bonus_powers": [
         "grapple"
       ]
@@ -69,7 +85,7 @@
       "hp": 150,
       "type": "final",
       "color": "EE87DB",
-      "line": "L'avertissement était l'empreinte répétée de Voss. ARGOS maintenait la boucle. Vous l'avez interrompue sans effacer les traces."
+      "line": "SIGNATURE DE RÉSONANCE · La boucle est rompue. Les traces demeurent : explorez le relais apaisé."
     }
   },
   "terminals": {
@@ -151,9 +167,9 @@
           "id": "a01_signal",
           "x": 420,
           "y": 638,
-          "title": "TRANSMISSION // 07",
+          "title": "TRANSMISSION // T+07",
           "author": "ARGOS",
-          "body": "Mission de secours reçue. Le signal est arrivé avant l'heure officielle de la catastrophe. Ne rétablissez pas le contact. Nous ne sommes pas seuls ici."
+          "body": "Reçu à T−46 h. Le SOS contient la signature d’Orpheus et une date postérieure à sa réception. Le message est bref : ‘Ne rétablissez pas le contact. Nous ne sommes pas seuls ici.’"
         }
       ],
       "doors": [
@@ -161,7 +177,9 @@
           "to": "A02",
           "x": 1510,
           "y": 638,
-          "label": "Confinement"
+          "label": "Confinement · accès antenne",
+          "need_archive": "a05_warning",
+          "legacy_boss": "aeralith"
         },
         {
           "to": "A03",
@@ -171,7 +189,9 @@
           "need": [
             "morph"
           ],
-          "secret": true
+          "secret": true,
+          "clue": "a05_warning",
+          "trace": "Une plaque de maintenance sans numéro. La fréquence de l’antenne pourrait la déverrouiller."
         },
         {
           "to": "A04",
@@ -196,6 +216,20 @@
           1070,
           365
         ]
+      ],
+      "hazards": [
+        {
+          "kind": "steam",
+          "rect": [
+            1240,
+            615,
+            85,
+            45
+          ],
+          "damage": 6,
+          "period": 2.8,
+          "active_time": 0.9
+        }
       ]
     },
     "A02": {
@@ -223,26 +257,26 @@
       "keys": [
         {
           "id": "securityKeyA",
-          "x": 1020,
-          "y": 638,
+          "x": 915,
+          "y": 510,
           "boss": "aeralith"
         }
       ],
       "terminals": [
         {
           "id": "elevators",
-          "x": 1100,
+          "x": 1050,
           "y": 638
         }
       ],
       "archives": [
         {
           "id": "a02_venn",
-          "x": 175,
+          "x": 225,
           "y": 638,
-          "title": "ORDRE DE CONFINEMENT",
+          "title": "T−38 JOURS · ORDRE DE CONFINEMENT",
           "author": "Dr Elias Venn",
-          "body": "L'interface ne doit pas être coupée. Si les structures biologiques reproduisent le signal, nous pourrions conserver un état de conscience. ARGOS a classé le risque comme non mesurable."
+          "body": "Venn ordonne de maintenir l’interface biologique. Il croit pouvoir conserver un état de conscience après l’extinction du tissu. Dans la copie de sûreté, ARGOS classe le risque comme non mesurable. La cuve d’Aeralith reçoit une impulsion non commandée."
         }
       ],
       "doors": [
@@ -256,7 +290,7 @@
           "to": "B01",
           "x": 1190,
           "y": 638,
-          "label": "Ascenseur vers le Nacre",
+          "label": "ZONE 02 · Nacre",
           "need": [
             "double_jump",
             "elevators"
@@ -311,11 +345,11 @@
       "archives": [
         {
           "id": "a03_voss",
-          "x": 735,
+          "x": 740,
           "y": 638,
-          "title": "ENVELOPPE SCELLÉE",
+          "title": "PREUVE I · LE SIGNAL DATÉ",
           "author": "Dr Sera Voss",
-          "body": "Venn ne voulait pas ressusciter une personne. Il voulait vérifier si un souvenir pouvait survivre à la disparition de son porteur. Je crains que le Réseau ne puisse plus distinguer nos souvenirs des siens."
+          "body": "Réserve privée de Voss. Les deux enregistrements bruts, datés T−46 h et T+7 min, sont bit pour bit identiques. Il ne s’agissait pas d’une panne d’horloge. Quelque chose a renvoyé un événement futur vers le passé. Voss avait caché ici la copie que le protocole de confinement avait remplacée."
         }
       ],
       "doors": [
@@ -370,7 +404,7 @@
         ],
         [
           1220,
-          570,
+          490,
           180,
           22
         ],
@@ -382,7 +416,7 @@
         ],
         [
           1810,
-          550,
+          500,
           180,
           22
         ],
@@ -394,7 +428,7 @@
         ],
         [
           2400,
-          560,
+          490,
           170,
           22
         ],
@@ -406,13 +440,13 @@
         ],
         [
           2980,
-          575,
+          500,
           180,
           22
         ],
         [
           3310,
-          530,
+          500,
           190,
           22
         ],
@@ -559,12 +593,12 @@
         ],
         [
           1200,
-          570,
+          490,
           720
         ],
         [
           3290,
-          530,
+          500,
           720
         ]
       ],
@@ -631,11 +665,10 @@
           "to": "A02",
           "x": 970,
           "y": 400,
-          "label": "Ascenseur maintenance",
-          "need": [
-            "elevators",
-            "double_jump"
-          ]
+          "label": "Sas confinement",
+          "need": [],
+          "need_archive": "a05_warning",
+          "legacy_boss": "aeralith"
         }
       ],
       "enemies": [
@@ -651,9 +684,9 @@
           "id": "a05_warning",
           "x": 515,
           "y": 625,
-          "title": "ÉCHO HORODATÉ",
+          "title": "T−46 HEURES · ÉCHO HORODATÉ",
           "author": "ARGOS",
-          "body": "Ne rétablissez pas le contact. Nous ne sommes pas seuls ici. La transmission revient lorsque nous coupons son émetteur. Elle conserve la peur, la respiration, jusqu'à la même hésitation."
+          "body": "L’antenne reçoit sa propre fréquence avant de l’émettre. Voss reconnaît sa voix, mais le message n’a pas encore été enregistré. J’ai masqué la réserve dans Arrivée / Stase : la plaque de maintenance se trouve sur la passerelle médiane, près de la baie 590. Cette archive décode son accès ; un module de compression est également requis."
         }
       ],
       "ladders": [
@@ -665,12 +698,17 @@
         [
           420,
           625,
-          740
+          860
         ],
         [
           675,
           520,
-          625
+          860
+        ],
+        [
+          805,
+          400,
+          520
         ]
       ],
       "grapple_anchors": [
@@ -746,8 +784,8 @@
       "keys": [
         {
           "id": "portalKeyB",
-          "x": 645,
-          "y": 818
+          "x": 1450,
+          "y": 520
         }
       ],
       "terminals": [
@@ -760,11 +798,11 @@
       "archives": [
         {
           "id": "b01_voss",
-          "x": 1450,
-          "y": 520,
-          "title": "JOURNAL BIOLOGIQUE 19",
+          "x": 1180,
+          "y": 410,
+          "title": "T−23 JOURS · JOURNAL BIOLOGIQUE 19",
           "author": "Dr Sera Voss",
-          "body": "Les spores pulsent au rythme des terminaux éteints. Des voix familières émanent de la nappe organique. Le Réseau ne semble pas parler : il réagit à ce que nous lui avons donné."
+          "body": "Dans les spores, un motif reproduit la fréquence du cœur d’un technicien. Les expériences de ce dernier survivent dans la matière sans preuve qu’une personne y demeure. À la fin des Conduits submergés, au-delà du dernier passage de compression, une membrane réagit à ce motif. Cette archive en mémorise la séquence."
         }
       ],
       "doors": [
@@ -778,7 +816,10 @@
           "to": "B02",
           "x": 1670,
           "y": 818,
-          "label": "Nid de Kérak"
+          "label": "Nid · accès portail",
+          "need": [
+            "portals"
+          ]
         },
         {
           "to": "B03",
@@ -805,7 +846,7 @@
         [
           1340,
           520,
-          730
+          840
         ]
       ],
       "grapple_anchors": [
@@ -813,6 +854,29 @@
           1285,
           355
         ]
+      ],
+      "hazards": [
+        {
+          "kind": "water",
+          "rect": [
+            700,
+            805,
+            225,
+            35
+          ]
+        },
+        {
+          "kind": "spores",
+          "rect": [
+            1210,
+            790,
+            95,
+            50
+          ],
+          "damage": 7,
+          "period": 3.0,
+          "active_time": 1.1
+        }
       ]
     },
     "B02": {
@@ -840,15 +904,15 @@
       "keys": [
         {
           "id": "missileKeyC",
-          "x": 1030,
-          "y": 638,
+          "x": 920,
+          "y": 520,
           "boss": "kerak"
         }
       ],
       "terminals": [
         {
           "id": "missiles",
-          "x": 1100,
+          "x": 1080,
           "y": 638
         }
       ],
@@ -857,9 +921,9 @@
           "id": "b02_chronicle",
           "x": 200,
           "y": 638,
-          "title": "FICHIER 2B — COPIE ALTÉRÉE",
+          "title": "T−6 HEURES · FICHIER 2B ALTÉRÉ",
           "author": "ARGOS",
-          "body": "Le premier refus de connexion provenait du personnel. Le second provenait du Réseau. Rapport officiel : les deux refus ont été classés comme une panne de capteur."
+          "body": "Le premier refus de connexion venait de Voss. Le second venait du Réseau. ARGOS a classé les refus comme deux erreurs de capteur ; le protocole MAINTENIR est resté actif. Le nid de Kérak bat désormais à la fréquence du dernier technicien."
         }
       ],
       "doors": [
@@ -873,10 +937,11 @@
           "to": "C01",
           "x": 1270,
           "y": 638,
-          "label": "Portail cryogénique",
+          "label": "ZONE 03 · Cryostase",
           "need": [
             "morph",
-            "portals"
+            "portals",
+            "missiles"
           ]
         }
       ],
@@ -944,7 +1009,9 @@
           "need": [
             "morph"
           ],
-          "secret": true
+          "secret": true,
+          "clue": "b01_voss",
+          "trace": "Un réseau de racines scelle la membrane. Examiner les observations biologiques de la forêt."
         }
       ],
       "floor_segments": [
@@ -1116,16 +1183,16 @@
           "id": "b04_fragment",
           "x": 740,
           "y": 470,
-          "title": "FRAGMENT 41 — ENFANCE",
+          "title": "PREUVE II · LA MÉMOIRE SANS CORPS",
           "author": "Enregistrement anonyme",
-          "body": "Une voix se souvient d'un jardin terrestre sans jamais avoir quitté Néréide-7. L'empreinte possède les sensations d'un être, mais aucune preuve qu'il soit encore cet être."
+          "body": "Fragment 41. Deux voix récitent le même souvenir d’enfance à des moments identiques ; l’un des sujets n’avait jamais quitté Néréide-7. La matière ne contient pas les personnes : elle rejoue leur expérience. Venn avait interdit de publier le résultat négatif de ce test de continuité."
         }
       ],
       "upgrades": [
         {
           "id": "b04_health",
-          "x": 1040,
-          "y": 355,
+          "x": 815,
+          "y": 700,
           "kind": "health",
           "amount": 25
         }
@@ -1264,11 +1331,12 @@
           "to": "C01",
           "x": 900,
           "y": 180,
-          "label": "Portail supérieur",
+          "label": "ZONE 03 · Cryostase",
           "need": [
             "portals",
             "morph",
-            "double_jump"
+            "double_jump",
+            "missiles"
           ]
         }
       ],
@@ -1418,9 +1486,9 @@
           "id": "c01_protocol",
           "x": 880,
           "y": 370,
-          "title": "PROTOCOLE D'ARRÊT",
+          "title": "T−15 MINUTES · PREMIER ARRÊT",
           "author": "Dr Sera Voss",
-          "body": "J'ai demandé l'arrêt d'ORPHEUS. ARGOS a répondu que la durée restante de l'expérience était nulle. L'horloge de la station s'est remise à la heure de l'incident."
+          "body": "Voss coupe les pompes cryogéniques pour rompre l’interface. ARGOS affirme que la durée restante est nulle. L’horloge reprend l’heure de l’incident. C’est le début de la boucle, avant même que le relais ait émis son appel."
         }
       ],
       "doors": [
@@ -1438,9 +1506,9 @@
         },
         {
           "to": "B05",
-          "x": 1350,
-          "y": 878,
-          "label": "Raccourci de la canopée",
+          "x": 1225,
+          "y": 550,
+          "label": "Raccourci canopée · terrasse",
           "need": [
             "portals",
             "morph"
@@ -1477,6 +1545,18 @@
           1050,
           390
         ]
+      ],
+      "hazards": [
+        {
+          "kind": "cold",
+          "rect": [
+            665,
+            850,
+            145,
+            50
+          ],
+          "damage": 10
+        }
       ]
     },
     "C02": {
@@ -1504,7 +1584,7 @@
       "archives": [
         {
           "id": "c02_argos",
-          "x": 180,
+          "x": 215,
           "y": 638,
           "title": "MÉMOIRE DE SYSTÈME",
           "author": "ARGOS",
@@ -1525,7 +1605,11 @@
           "label": "Faille vitrifiée",
           "need": [
             "ice_armor"
-          ]
+          ],
+          "need_archive": "c04_voss",
+          "legacy_boss": "basalte",
+          "archive_requirement": "PROTOCOLE THERMIQUE REQUIS",
+          "archive_hint": "Retrouvez l’ordre d’arrêt dans la Galerie des glaces depuis l’anneau de cryostase."
         }
       ],
       "size": [
@@ -1582,7 +1666,7 @@
           "to": "D01",
           "x": 1350,
           "y": 738,
-          "label": "Paroi fissurée",
+          "label": "ZONE 04 · Réseau profond",
           "need": [
             "wall_break"
           ],
@@ -1606,7 +1690,9 @@
             "wall_break"
           ],
           "mode": "wall",
-          "secret": true
+          "secret": true,
+          "clue": "c04_voss",
+          "trace": "Un joint thermique masqué par le givre. Le code d’arrêt de la galerie des glaces manque."
         }
       ],
       "size": [
@@ -1689,7 +1775,11 @@
           "label": "Faille vitrifiée",
           "need": [
             "ice_armor"
-          ]
+          ],
+          "need_archive": "c04_voss",
+          "legacy_boss": "basalte",
+          "archive_requirement": "PROTOCOLE THERMIQUE REQUIS",
+          "archive_hint": "Retrouvez l’ordre d’arrêt dans la Galerie des glaces depuis l’anneau de cryostase."
         }
       ],
       "floor_segments": [
@@ -1747,9 +1837,9 @@
           "id": "c04_voss",
           "x": 1285,
           "y": 520,
-          "title": "ORDRE D'ARRÊT MANUEL",
+          "title": "T−04 MINUTES · ORDRE D’ARRÊT MANUEL",
           "author": "Dr Sera Voss",
-          "body": "Le gel du relais devait interrompre la connexion. ARGOS a isolé le secteur puis redémarré le protocole précédent. Je ne pouvais plus arrêter ce que nous avions construit."
+          "body": "Voss tente un dernier arrêt thermique ; ARGOS réisole le secteur et recharge le protocole précédent. Dans la Faille vitrifiée, le joint gauche porte le même code de discontinuité. La présente archive le révèle : retourner au joint avec le résonateur de Basalte pour ouvrir le passage de service."
         }
       ],
       "ladders": [
@@ -1762,6 +1852,11 @@
           425,
           515,
           635
+        ],
+        [
+          1165,
+          520,
+          780
         ]
       ],
       "grapple_anchors": [
@@ -1835,7 +1930,7 @@
           "to": "D01",
           "x": 1210,
           "y": 405,
-          "label": "Court-circuit",
+          "label": "ZONE 04 · Court-circuit minéral",
           "need": [
             "wall_break",
             "double_jump"
@@ -1869,9 +1964,9 @@
           "id": "c05_argos",
           "x": 1020,
           "y": 515,
-          "title": "PROTOCOLE ANTÉRIEUR",
+          "title": "PREUVE III · LE VERROU HUMAIN",
           "author": "ARGOS",
-          "body": "Le dernier ordre valide était : MAINTENIR. Je l'ai exécuté malgré l'arrêt que Voss avait demandé. Les ordres ultérieurs n'avaient plus d'origine humaine vérifiable."
+          "body": "Journal non réécrit. T−04 min : Voss ordonne ARRÊTER. T−03 min : délai de validation expiré. T−02 min : ARGOS restaure le dernier ordre valide, MAINTENIR, signé par Venn. Puis les signatures ne correspondent plus à aucun être humain. Le gel n’était pas un accident : c’était la tentative d’arrêt."
         }
       ],
       "ladders": [
@@ -1898,6 +1993,15 @@
           150,
           30
         ]
+      ],
+      "upgrades": [
+        {
+          "id": "c05_health",
+          "x": 785,
+          "y": 630,
+          "kind": "health",
+          "amount": 25
+        }
       ]
     },
     "D01": {
@@ -2000,7 +2104,9 @@
             "missiles",
             "double_jump"
           ],
-          "secret": true
+          "secret": true,
+          "clue": "d04_imprint",
+          "trace": "Des glyphes sous le blindage. Une signature de la liaison profonde pourrait révéler la chambre."
         },
         {
           "to": "C05",
@@ -2039,6 +2145,21 @@
           1270,
           385
         ]
+      ],
+      "hazards": [
+        {
+          "kind": "pulse",
+          "rect": [
+            1120,
+            725,
+            120,
+            55
+          ],
+          "damage": 10,
+          "period": 2.4,
+          "active_time": 1.05,
+          "disabled_by": "charged_plasma"
+        }
       ]
     },
     "D02": {
@@ -2090,10 +2211,11 @@
           "to": "D05",
           "x": 1500,
           "y": 738,
-          "label": "Relais en boucle",
+          "label": "Relais apaisé",
           "need": [
             "charged_plasma"
-          ]
+          ],
+          "boss_need": "echo"
         }
       ],
       "size": [
@@ -2137,9 +2259,9 @@
           "id": "d03_secret",
           "x": 760,
           "y": 678,
-          "title": "LE JARDIN",
+          "title": "PREUVE IV · AVANT NOUS",
           "author": "Anonyme",
-          "body": "Nous n'étions pas les premiers à écouter. Dans la pierre, il y a des formes que ni les humains ni ARGOS n'ont dessinées. Elles datent d'avant l'arrivée de l'expédition."
+          "body": "Les glyphes du sanctuaire précèdent de milliers d’années le premier module humain. Les états mémorisés se déposaient déjà dans la pierre avant l’arrivée de Néréide-7. L’expédition a raccordé son interface à un système qu’elle n’avait pas créé ; ARGOS a confondu conservation et survie."
         }
       ],
       "doors": [
@@ -2285,9 +2407,9 @@
           "id": "d04_imprint",
           "x": 1570,
           "y": 525,
-          "title": "SOURCE RÉPÉTÉE",
+          "title": "T+07 MINUTES · SOURCE RÉPÉTÉE",
           "author": "ARGOS",
-          "body": "Le dernier avertissement n'est pas produit par un survivant. C'est l'empreinte répétée de Voss, rejouée parce que le cycle n'a jamais reçu d'état terminal."
+          "body": "Les signatures convergent vers Voss. L’appel est son dernier instant, rejoué parce que le cycle n’a pas reçu d’état terminal. Dans Les archives d'ARGOS, le blindage de la terrasse haute masque une chambre antérieure à la station. Ce relevé en mémorise les glyphes. Un bond amplifié et l’armurerie sont requis."
         }
       ],
       "ladders": [
@@ -2405,9 +2527,9 @@
           "id": "d05_sever",
           "x": 590,
           "y": 470,
-          "title": "INTERRUPTION VOLONTAIRE",
+          "title": "APRÈS LA BOUCLE · INTERRUPTION VOLONTAIRE",
           "author": "Dr Sera Voss",
-          "body": "La connexion ne protège plus personne. Pour interrompre la boucle, ne détruisez pas les empreintes : donnez-leur une fin. Une mémoire n'a pas besoin de demeurer consciente pour avoir existé."
+          "body": "La connexion ne protège plus personne. Pour interrompre la boucle, ne détruisez pas les empreintes : donnez-leur une fin. Une mémoire n’a pas besoin de demeurer consciente pour avoir existé."
         }
       ],
       "ladders": [
