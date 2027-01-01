@@ -35,7 +35,7 @@ def room_svg(room,dark,terrain,accent):
         svg.append(f'<circle cx="{x:g}" cy="{y:g}" r="12" fill="none" stroke="#f6cb82" stroke-width="5"/><text x="{x:g}" y="{y-18:g}" text-anchor="middle" fill="#f6cb82" font-size="20">G</text>')
     for door in room.get("doors",[]):
         x,y=door["x"],door["y"]
-        c="#ffc776" if door.get("need") else "#a5e8db"
+        c="#ffc776" if any(door.get(key) for key in ("need","need_archive","clue","boss_need")) else "#a5e8db"
         svg.append(f'<rect x="{x-13:g}" y="{y-42:g}" width="26" height="42" stroke="{c}" fill="{dark}" stroke-width="4"/><text x="{x:g}" y="{y-49:g}" text-anchor="middle" fill="{c}" font-size="24">{esc(door["to"])}</text>')
     for item in room.get("archives",[]):
         svg.append(f'<circle cx="{item["x"]:g}" cy="{item["y"]-9:g}" r="9" fill="#c6a9ff"/>')
@@ -65,7 +65,9 @@ def render(world):
             out.append(room_svg(r,color(b["dark"],"#122632"),color(b["terrain"],"#45616e"),color(b["accent"],"#82f6e1")))
             out.append('<ul>')
             for door in r.get("doors",[]):
-                to=door["to"]; need=door.get("need",[]); mode=door.get("mode","")
+                to=door["to"]; need=list(door.get("need",[])); mode=door.get("mode","")
+                for key,label in (("need_archive","Archive"),("clue","Indice"),("boss_need","Gardien")):
+                    if door.get(key): need.append(label+" : "+str(door[key]))
                 out.append(f'<li><a href="#room-{esc(to)}">{esc(to)}</a> · {esc(door.get("label","Sortie"))}'+(f' <span class="lock">— {esc(", ".join(need))}</span>' if need else '')+(f' ({esc(mode)})' if mode else '')+'</li>')
             out.append('</ul></article>')
         out.append('</div></section>')
