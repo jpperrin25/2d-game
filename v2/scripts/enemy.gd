@@ -63,7 +63,14 @@ func _boss_flying() -> bool:
 	return id=="aeralith"
 
 func _boss_x(x: float) -> float:
-	return clampf(x,90.0,game.world_size.x-90.0)
+	var minimum:=90.0
+	var maximum:float=game.world_size.x-90.0
+	# Bosses must never pass behind a full-height tunnel partition:
+	# Kérak grants the very morph ability needed to traverse it.
+	for roof:Rect2 in WorldData.tunnel_roofs(game.room):
+		if origin_x<roof.position.x: maximum=minf(maximum,roof.position.x-70.0)
+		elif origin_x>roof.end.x:minimum=maxf(minimum,roof.end.x+70.0)
+	return clampf(x,minimum,maximum)
 
 func _begin_boss_pattern(p: ExpeditionPlayer) -> void:
 	var tiers:Array=BOSS_CYCLES.get(id,[["echo_fan"],["echo_columns"],["resonance_lane"]])

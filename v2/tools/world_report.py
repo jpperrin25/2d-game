@@ -23,6 +23,8 @@ def room_svg(room,dark,terrain,accent):
         svg.append(f'<rect x="{x:g}" y="{floor:g}" width="{span:g}" height="60" fill="{terrain}"/><path d="M{x:g} {floor:g}h{span:g}" stroke="{accent}" stroke-width="4"/>')
     for x,y,a,b in room.get("platforms",[]):
         svg.append(f'<rect x="{x:g}" y="{y:g}" width="{a:g}" height="{b:g}" rx="3" fill="{terrain}" stroke="{accent}" stroke-width="3"/>')
+    for x,span,clearance in room.get("morph_tunnels",[]):
+        svg.append(f'<rect x="{x:g}" y="0" width="{span:g}" height="{floor-clearance:g}" fill="{terrain}" stroke="{accent}" stroke-width="3"/><rect x="{x:g}" y="{floor-clearance:g}" width="{span:g}" height="{clearance:g}" fill="#07161e" stroke="#f6cb82" stroke-width="3"/><text x="{x+span/2:g}" y="{floor-clearance-10:g}" text-anchor="middle" fill="#f6cb82" font-size="18">M</text>')
     for hazard in room.get("hazards",[]):
         x,y,a,b=hazard["rect"]; svg.append(f'<rect x="{x:g}" y="{y:g}" width="{a:g}" height="{b:g}" fill="#f35a60" fill-opacity=".4" stroke="#fd8692" stroke-width="2"/>')
     for x,top,bottom in room.get("ladders",[]):

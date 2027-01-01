@@ -643,9 +643,9 @@ func _build_hud() -> void:
 	mission_label=_label("",14)
 	mission_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	right.add_child(mission_label)
-	boss_label=_label("",20,Color("#F6D6C0"))
-	boss_label.position=Vector2(400,106)
-	boss_label.size=Vector2(480,25)
+	boss_label=_label("",17,Color("#F6D6C0"))
+	boss_label.position=Vector2(240,106)
+	boss_label.size=Vector2(800,25)
 	boss_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	hud.add_child(boss_label)
 	bossbar=_bar(Color("#EA98C9"),100)
@@ -758,7 +758,7 @@ func _update_hud() -> void:
 	boss_label.visible=boss!=null and mode=="play"
 	bossbar.visible=boss_label.visible
 	if boss!=null:
-		boss_label.text=boss.display_name
+		boss_label.text=boss.display_name+"   /   "+boss.boss_status()
 		bossbar.max_value=boss.max_hp
 		bossbar.value=boss.hp
 	if mode!="play":

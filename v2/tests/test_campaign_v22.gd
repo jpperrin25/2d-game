@@ -60,6 +60,13 @@ func _run() -> void:
 		game._return_from_controls()
 		expect(game.mode=="pause","controls return to pause")
 	expect(game.has_method("_show_journal"),"mission journal available")
+	game.run=RunState.new()
+	game.player.state=game.run
+	game._set_play()
+	game._enter_room("B02","",Vector2(1000,658))
+	for e in game.enemies:
+		if e.id=="kerak":
+			expect(e._boss_x(1500)<1125-40,"Kérak stays in the reachable arena before morph reward")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(game.save_path))
 	await process_frame
 	print("CAMPAIGN_CHECKS ",checks," FAILURES ",failures)

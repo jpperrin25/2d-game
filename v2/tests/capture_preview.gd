@@ -115,6 +115,18 @@ func _capture() -> void:
 	game.touch_mode=2
 	game._update_hud()
 	game._set_play()
+	# Prepared phase 3 state, actual boss telegraph drawn by the game.
+	game.run.bosses.erase("iskra")
+	game._enter_room("C02","",Vector2(385,game.floor_y-2))
+	game.player.reset_for_room(Vector2(385,game.floor_y-2))
+	for e in game.enemies:
+		if e.id=="iskra":
+			e.hp=maxi(1,e.max_hp/4)
+			e.pattern_cursor=2
+			e._begin_boss_pattern(game.player)
+	game._update_camera(0.0,true)
+	game._update_hud()
+	await _shot("boss-phase")
 	game.player.health=0
 	game._show_death()
 	game._update_hud()
