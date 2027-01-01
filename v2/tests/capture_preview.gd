@@ -108,6 +108,34 @@ func _capture() -> void:
 	game._update_camera(0.0,true)
 	for i in range(10):await physics_frame
 	await _shot("morph-tunnel")
+	# Prepared shot from the actual input/action and articulated sprite.
+	game._enter_room("A01","",Vector2(394,game.floor_y-2))
+	game.player.reset_for_room(Vector2(394,game.floor_y-2))
+	game.player.face=1.0
+	game.player.invincible=0.0
+	for i in range(10): await physics_frame
+	game.player.fire_timer=0.0
+	Input.action_press("fire")
+	await physics_frame
+	await process_frame
+	await physics_frame
+	Input.action_release("fire")
+	game.set_physics_process(false)
+	game._update_camera(0.0,true)
+	await _shot("cannon-fire")
+	game.set_physics_process(true)
+	# Prepared threat view: the ordinary enemy's actual warning before attack.
+	game._enter_room("A01","",Vector2.ZERO)
+	for e in game.enemies:
+		if e.kind=="sentinel":
+			game.player.reset_for_room(e.position-Vector2(175,0))
+			game.player.invincible=0
+			e._ordinary_begin(game.player)
+			break
+	game.set_physics_process(false)
+	game._update_camera(0.0,true)
+	await _shot("enemy-warning")
+	game.set_physics_process(true)
 	game._enter_room("B01","",Vector2(550,818))
 	game.touch_mode=1
 	game._update_hud()
