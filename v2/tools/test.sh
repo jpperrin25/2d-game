@@ -30,4 +30,6 @@ test -f "$here/tests/test_runtime.gd"
 check runtime "$godot" --headless --path "$here" --script res://tests/test_runtime.gd --fixed-fps 60
 check exploration "$godot" --headless --path "$here" --script res://tests/test_exploration_ui.gd --fixed-fps 60
 check depth "$godot" --headless --path "$here" --script res://tests/test_depth.gd --fixed-fps 60
+check campaign_v22 "$godot" --headless --path "$here" --script res://tests/test_campaign_v22.gd --fixed-fps 60
+check touch_v22 "$godot" --headless --path "$here" --script res://tests/test_touch_v22.gd --fixed-fps 60
 echo 'Recette automatisée OK (ne remplace pas un playtest graphique).'

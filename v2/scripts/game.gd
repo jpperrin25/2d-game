@@ -5,6 +5,8 @@ const W := 1280.0
 const H := 720.0
 const FLOOR := 660.0
 const MAIN_FONT := "Noto Sans"
+const Guide = preload("res://scripts/campaign_guide.gd")
+const TouchPad = preload("res://scripts/touch_controls.gd")
 const SAVE_PATH := "user://orpheus-v2-campaign.json"
 var world_size := Vector2(1280,720)
 var floor_y := 660.0
@@ -62,6 +64,13 @@ var mode := "menu"
 var toast_text := ""
 var screen_flash := 0.0
 var target_interaction: Dictionary = {}
+var objective:Dictionary={}
+var objective_index:=-1
+var guide_enabled:=true
+var controls_return:="menu"
+var touch_mode:=0 # auto / on / off
+var touch_controls:Control
+var keyboard_hint:Label
 var font := ThemeDB.fallback_font
 
 func _ready() -> void:
@@ -181,6 +190,7 @@ func _setup_inputs() -> void:
 
 func _new_run() -> void:
 	run=RunState.new()
+	objective_index=-1
 	player.state=run
 	player.heal_full()
 	_enter_room(world["start"],"",Vector2.ZERO)
@@ -194,6 +204,7 @@ func _continue_run() -> void:
 		_show_toast("Sauvegarde introuvable ou invalide.",4)
 		return
 	run=loaded
+	objective_index=-1
 	player.state=run
 	player.heal_full()
 	_enter_room(run.checkpoint,"",run.checkpoint_pos)
@@ -661,6 +672,7 @@ func _build_hud() -> void:
 	controls.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	hud.add_child(controls)
 	gameplay_hud_nodes.append(controls)
+	keyboard_hint=controls
 	radar=RoomRadar.new()
 	radar.position=Vector2(23,495)
 	radar.size=Vector2(166,180)
@@ -673,6 +685,10 @@ func _build_hud() -> void:
 	signal_label.add_theme_color_override("font_outline_color",Color("#081923"))
 	signal_label.add_theme_constant_override("outline_size",4)
 	hud.add_child(signal_label)
+	touch_controls=TouchPad.new()
+	touch_controls.size=Vector2(W,H)
+	hud.add_child(touch_controls)
+	touch_controls.menu_request.connect(_touch_menu)
 	overlay=Control.new()
 	overlay.mouse_filter=Control.MOUSE_FILTER_STOP
 	hud.add_child(overlay)
@@ -702,7 +718,14 @@ func _update_hud() -> void:
 		return
 	for control:Control in gameplay_hud_nodes:
 		control.visible=mode=="play"
+	var touch_active:=mode=="play" and (touch_mode==1 or (touch_mode==0 and DisplayServer.is_touchscreen_available()))
+	if touch_controls!=null:
+		touch_controls.unlocked={"morph":run.has("morph"),"missile":run.has("missiles"),"charge":run.has("charged_plasma"),"grapple":run.has("grapple")}
+		touch_controls.set_active(touch_active)
+	if keyboard_hint!=null:keyboard_hint.visible=mode=="play" and not touch_active
+	prompt_label.position.y=521 if touch_active else 594
 	if radar!=null:
+		radar.position.y=305 if touch_active else 495
 		radar.set_player_position(player.position)
 		radar.modulate.a=radar.opacity_for(player.position-camera.position+Vector2(W,H)*.5)
 	if signal_label!=null:
@@ -713,7 +736,16 @@ func _update_hud() -> void:
 	hpbar.value=player.health
 	enbar.value=player.energy
 	info_label.text="%d/%d PV  •  %d ÉNERGIE   •  %d MISSILES   •  %d/5 MODULES" % [player.health,run.max_health,int(player.energy),player.missile_charge if run.has("missiles") else 0,run.powers.size()]
-	mission_label.text=biome["name"]+"\n"+_mission()
+	objective=Guide.current(world,run,room_id)
+	mission_label.text=Guide.ACTS[objective["act"]]+"\n"+_mission()
+	if radar!=null:
+		radar.route_target=objective["position"] if guide_enabled else Vector2(INF,INF)
+	if mode=="play" and objective_index!=int(objective["index"]):
+		var previous:=objective_index
+		objective_index=int(objective["index"])
+		if previous<0 or int(objective["act"])!=int(Guide.GOALS[mini(previous,Guide.GOALS.size()-1)][4]):
+			signal_label.text=Guide.TRANSMISSIONS[objective["act"]]
+			signal_time=13.0
 	var boss:NereideEnemy=null
 	for e: NereideEnemy in enemies:
 		if e.boss and e.hp>0:
@@ -729,23 +761,9 @@ func _update_hud() -> void:
 		prompt_label.text=""
 
 func _mission() -> String:
-	if run.won:
-		return "Signal apaisé / exploration libre"
-	if not run.has("double_jump"):
-		return "Explorer la station / Confinement"
-	if not run.has("elevators"):
-		return "Récupérer clé A / activer l'ascenseur"
-	if not run.has("morph"):
-		return "Traverser le Nacre / trouver Kérak"
-	if not run.has("portals"):
-		return "Rétablir les portails"
-	if not run.has("ice_armor"):
-		return "Cryostase / trouver Iskra"
-	if not run.has("wall_break"):
-		return "Explorer la faille vitrifiée"
-	if not run.has("charged_plasma"):
-		return "Retrouver la clé D et la console"
-	return "Atteindre le cœur du Réseau"
+	if objective.is_empty():
+		return ""
+	return Guide.description(objective,world) if guide_enabled else String(biome["name"])+" / Guidage désactivé"
 
 func _show_toast(text: String,secs: float) -> void:
 	toast_text=text
@@ -756,6 +774,7 @@ func _show_toast(text: String,secs: float) -> void:
 
 func _clear_overlay(next: String,title: String,kicker: String) -> void:
 	mode=next
+	if touch_controls!=null: touch_controls.set_active(false)
 	for c: Node in overlay_box.get_children():
 		overlay_box.remove_child(c)
 		c.queue_free()
@@ -816,27 +835,89 @@ func _set_play() -> void:
 	_update_hud()
 
 func _show_menu() -> void:
-	_clear_overlay("menu","O R P H E U S","NÉRÉIDE-7    //    LOST SIGNAL    //    V2.1 / EXPLORATION")
-	_paragraph("Le signal a précédé la catastrophe.\nNéréide-7 vous attend. Quelque chose y respire encore.",21)
+	_clear_overlay("menu","O R P H E U S","NÉRÉIDE-7    //    LOST SIGNAL    //    V2.2 / CAMPAGNE")
+	_paragraph("Un SOS reçu avant la catastrophe. Un équipage disparu.\nVous êtes Orpheus, envoyé sur Néréide-7 pour retrouver la source du signal.",21)
 	_button("01   /   Nouvelle mission",_new_run)
 	_button("02   /   Continuer la mission",_continue_run,not FileAccess.file_exists(save_path))
 	_button("03   /   Commandes et systèmes",_show_controls)
 	_button("Audio : coupé" if audio_muted else "Audio : actif",_toggle_audio)
 	_button("Décors : enrichis" if scene_details else "Décors : essentiels",_toggle_details)
+	_button(_touch_label(),_toggle_touch)
 	if not OS.has_feature("web"):
 		_button("Quitter",func(): get_tree().quit())
+
+func _touch_label()->String:
+	return ["Tactile : automatique","Tactile : activé","Tactile : désactivé"][touch_mode]
+
+func _toggle_touch()->void:
+	touch_mode=(touch_mode+1)%3
+	if mode=="menu":_show_menu()
+	elif mode=="pause":_show_pause()
+
+func _touch_menu(action:String)->void:
+	if mode!="play":return
+	match action:
+		"pause":_show_pause()
+		"map":_show_map()
+		"codex":_show_codex()
 
 func _toggle_details() -> void:
 	scene_details=not scene_details
 	if mode=="menu": _show_menu()
 	elif mode=="pause": _show_pause()
 
+func _command_row(keys:String, action:String) -> void:
+	var row:=HBoxContainer.new()
+	var col:=_label(keys,18,Color("#91EBDC"))
+	col.custom_minimum_size.x=204
+	row.add_child(col)
+	var desc:=_label(action,18)
+	desc.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	desc.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	row.add_child(desc)
+	overlay_box.add_child(row)
+
 func _show_controls() -> void:
-	_clear_overlay("controls","Commandes","DOSSIER D'EXPÉDITION")
-	_paragraph("Clavier : flèches ou Q/D (A/D) pour avancer, Espace pour sauter, Maj pour courir. F : plasma, Z / Haut : viser haut, S / Bas : viser bas en l'air. Près d’une échelle, Haut/Bas ou Z/S pour grimper ; Espace : lâcher et sauter. G maintenu : grappin magnétique débloqué, relâcher pour conserver l’élan. Ctrl/K : dash. E : interaction. M : morphose débloquée, R : missile débloqué, C maintenu puis relâché : plasma chargé. TAB : carte, I : archives, V : audio, Échap : pause.",18)
-	_paragraph("Manette : stick gauche / croix, A : saut, X : tir, Y : interaction, B : dash, LB : morphose, RB : missile, clic stick droit : charge, clic stick gauche : grappin ; axe vertical : échelle. Start : pause, Back : carte.",18)
-	_paragraph("Les checkpoints soignent et sauvegardent. Les modules et clés sont persistés immédiatement. Les créatures ordinaires réapparaissent au retour dans une salle.",18)
-	_button("Menu principal",_show_menu)
+	controls_return="pause" if mode=="pause" else "menu"
+	_clear_overlay("controls","Commandes clavier","MANUEL DE L'ARMURE / AZERTY + QWERTY")
+	for pair:Array in [
+		["Q / D · A / D · flèches","Se déplacer"],
+		["ESPACE","Saut / double saut après déblocage"],
+		["MAJ","Courir"],
+		["F / J","Tirer au plasma"],
+		["Z / S · haut / bas","Viser / monter et descendre une échelle"],
+		["E","Interagir, ouvrir, sauvegarder"],
+		["CTRL / K","Dash d'esquive"],
+		["M","Morphose (une fois acquise)"],
+		["R","Projectile lourd (débloqué)"],
+		["C (maintenir)","Charger puis relâcher le plasma"],
+		["G (maintenir)","Filin magnétique (débloqué)"],
+		["TAB","Atlas et itinéraire"],
+		["I","Archives"],
+		["V / ÉCHAP","Audio / pause"]]:
+		_command_row(pair[0],pair[1])
+	_paragraph("TACTILE : choisissez le mode dans le menu. Tournez le téléphone en paysage. Deux pouces : croix à gauche, actions à droite. Les pouvoirs non acquis restent grisés.",15)
+	_paragraph("MANETTE : stick gauche / croix, A saut, X tir, Y interaction, B dash, LB morphose, RB projectile lourd, clic stick droit charge, clic stick gauche grappin, Start pause, Back carte.",15)
+	_button("Retour",_return_from_controls)
+
+func _return_from_controls() -> void:
+	if controls_return=="pause":_show_pause()
+	else:_show_menu()
+
+func _show_journal() -> void:
+	_clear_overlay("journal","Journal de mission","DOSSIER ORPHEUS / TRANSMISSIONS")
+	var current:=Guide.current(world,run,room_id)
+	for n in range(int(current["act"])+1):
+		_paragraph(Guide.ACTS[n],20)
+		_paragraph(Guide.TRANSMISSIONS[n],17)
+	_paragraph("OBJECTIF ACTUEL",18)
+	_paragraph(Guide.description(current,world),18)
+	_paragraph("Les archives consultées contiennent les preuves de cette expédition. Les voies secondaires et les réserves sont libres à explorer.",16)
+	_button("Retour mission",_set_play)
+
+func _toggle_guide() -> void:
+	guide_enabled=not guide_enabled
+	_show_pause()
 
 func _show_pause() -> void:
 	_clear_overlay("pause","Mission suspendue","RELAIS ARGOS  /  LIAISON MAINTENUE")
@@ -844,7 +925,11 @@ func _show_pause() -> void:
 	_button("Reprendre l'exploration",_set_play)
 	_button("Carte des secteurs",_show_map)
 	_button("Archives collectées",_show_codex)
+	_button("Journal de mission",_show_journal)
+	_button("Commandes clavier et manette",_show_controls)
+	_button("Guidage : actif" if guide_enabled else "Guidage : désactivé",_toggle_guide)
 	_button("Décors : enrichis" if scene_details else "Décors : essentiels",_toggle_details)
+	_button(_touch_label(),_toggle_touch)
 	_button("Retour au menu (dernière sauvegarde)",_show_menu)
 
 func _show_death() -> void:
@@ -873,6 +958,8 @@ func _show_map() -> void:
 	_clear_overlay("map","Atlas de Néréide-7","%d / %d SALLES DÉCOUVERTES"%[run.visited.size(),world["rooms"].size()])
 	var map_view:=WorldMapView.new()
 	map_view.setup(world,run,room_id)
+	map_view.highlighted_route=Guide.current(world,run,room_id)["route"] if guide_enabled else []
+	_paragraph(Guide.description(Guide.current(world,run,room_id),world),17)
 	overlay_box.add_child(map_view)
 	var module_names: Dictionary = {"double_jump":"Double saut","morph":"Morphose","ice_armor":"Armure cryo","wall_break":"Brise-paroi","grapple":"Filin magnétique"}
 	var labels:=PackedStringArray()
@@ -896,7 +983,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("pause"):
 		if mode=="play":
 			_show_pause()
-		elif mode in ["pause","map","codex","archive","ending"]:
+		elif mode=="controls":
+			_return_from_controls()
+		elif mode in ["pause","map","codex","archive","ending","journal"]:
 			_set_play()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("map") and mode in ["play","map"]:
@@ -957,6 +1046,19 @@ func _draw() -> void:
 		var y:=fmod(float(i)*143.3+sin(world_clock*.4+i)*32.0,world_size.y-80)
 		draw_circle(Vector2(x,y),1.0+float(i%3)*.65,Color(accent,.13))
 	if scene_details: scene_depth.draw_foreground(self,view_origin,world_clock)
+	if mode=="play" and guide_enabled and not objective.is_empty():
+		var target:Vector2=objective.get("position",Vector2(INF,INF))
+		if target.is_finite():
+			var pos:=target-Vector2(0,100)
+			var safe:=Rect2(view_origin+Vector2(220,210),Vector2(W-440,H-340))
+			var marker:=pos.clamp(safe.position,safe.end)
+			if not safe.has_point(pos):
+				var dir:Vector2=(pos-marker).normalized()
+				var tip:=marker+dir*11
+				draw_colored_polygon(PackedVector2Array([tip,marker-dir*7+dir.orthogonal()*7,marker-dir*7-dir.orthogonal()*7]),Color("#F9D58A"))
+				draw_string(font,marker+Vector2(-42,-15),"%d m" % int(player.position.distance_to(target)/32),HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("#F9D58A"))
+			elif objective.get("next","")=="":
+				draw_arc(marker,13+sin(world_clock*4)*2,0,TAU,32,Color("#F9D58A"),2,true)
 	if screen_flash>0:
 		draw_rect(Rect2(0,0,world_size.x,world_size.y),Color(accent,screen_flash*.5))
 
@@ -1140,7 +1242,14 @@ func _draw_object(obj: Dictionary) -> void:
 			var sweep:=fmod(world_clock*29,h-15)
 			draw_line(Vector2(p.x-19,t+sweep+8),Vector2(p.x+19,t+sweep+8),Color(c,.30),2,true)
 		draw_rect(Rect2(p.x-7,p.y-10,14,7),c)
-		var caption: String="?" if secret and locked else ("VERROU" if locked else "ACCÈS")
+		var highlighted:bool=guide_enabled and objective.get("next","")==item.get("to","") and not locked
+		if highlighted:
+			draw_arc(p+Vector2(0,-h-14),12+sin(world_clock*4)*2,0,TAU,32,Color("#F9D58A"),2,true)
+			draw_colored_polygon(PackedVector2Array([p+Vector2(-7,-h-19),p+Vector2(7,-h-19),p+Vector2(0,-h-6)]),Color("#F9D58A"))
+		var caption: String="?" if secret and not run.visited.has(item.get("to","")) else ("VERROU" if locked else ("OBJECTIF" if highlighted else "ACCÈS"))
+		if not secret or run.visited.has(item.get("to","")):
+			var dest:String=String(item["to"])+" · "+String(item["label"])
+			draw_string(font,p+Vector2(-70,-h-28),dest,HORIZONTAL_ALIGNMENT_LEFT,185,12,Color("#F9D58A") if highlighted else c)
 		draw_string(font,p+Vector2(-30,-h+12),caption,HORIZONTAL_ALIGNMENT_LEFT,80,11,c)
 		return
 	var color:=accent

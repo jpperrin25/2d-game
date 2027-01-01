@@ -8,6 +8,7 @@ var room:Dictionary={}
 var progress:RunState
 var current_id:=""
 var player_pos:=Vector2.ZERO
+var route_target:=Vector2(INF,INF)
 var dimensions:=Vector2.ONE
 var hue:=Color("#83E7DA")
 var scale_factor:=1.0
@@ -80,6 +81,10 @@ func _draw() -> void:
 	if room.has("checkpoint"):
 		var checkpoint:=project(WorldData.to_vec(room["checkpoint"]))
 		draw_arc(checkpoint,4,0,TAU,16,Color("#B7E3FF"),1.3,true)
+	if route_target.is_finite():
+		var goal:=project(route_target.clamp(Vector2.ZERO,dimensions))
+		draw_arc(goal,5,0,TAU,16,Color("#F9D58A"),1.8,true)
+		draw_circle(goal,2,Color("#F9D58A"))
 	var p:=project(player_pos)
 	draw_circle(p,6,Color(hue,.17))
 	draw_circle(p,3.8,Color("#EDFFFC"))

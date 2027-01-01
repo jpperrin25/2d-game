@@ -5,6 +5,7 @@ extends Control
 var campaign: Dictionary = {}
 var progress: RunState
 var current_id := ""
+var highlighted_route:Array=[]
 
 func setup(data: Dictionary, state: RunState, current: String) -> void:
 	campaign=data
@@ -78,6 +79,9 @@ func _draw() -> void:
 			done[edge]=true
 			var locked:=not progress.meets(door.get("need",[]))
 			var c:=Color("#AE8057") if locked else Color("#517D85")
+			var ai:=highlighted_route.find(rid)
+			var bi:=highlighted_route.find(other)
+			if ai>=0 and bi>=0 and absi(ai-bi)==1: c=Color("#F9D58A")
 			var a:Vector2=positions[rid].get_center()
 			var b:Vector2=positions[other].get_center()
 			draw_line(a,b,c,2.0,true)
@@ -88,10 +92,11 @@ func _draw() -> void:
 		var rect:Rect2=positions[rid]
 		var visited:=progress.visited.has(rid)
 		var here:=rid==current_id
+		var on_route:=highlighted_route.has(rid)
 		var title:String=rid+"  "+String(campaign["rooms"][rid]["name"]) if visited else rid+"  ?"
 		draw_rect(rect,Color("#265357") if here else (Color("#203D47") if visited else Color("#162B36")))
-		draw_rect(rect,Color("#A9FFF1") if here else (Color("#6C9FA2") if visited else Color("#395660")),false,2.0)
+		draw_rect(rect,Color("#A9FFF1") if here else (Color("#F9D58A") if on_route else (Color("#6C9FA2") if visited else Color("#395660"))),false,2.0)
 		draw_string(f,rect.position+Vector2(8,19),_fit_text(f,title,rect.size.x-20.0,12),HORIZONTAL_ALIGNMENT_LEFT,int(rect.size.x-16.0),12,Color("#E3F8F3") if visited else Color("#8BA5AD"))
 		if here:
 			draw_circle(rect.position+Vector2(rect.size.x-8,6),3,Color("#92FFE8"))
-	draw_string(f,Vector2(10,size.y-9),"ACTUEL : cyan     DÉCOUVERT : bleu     VERROU : ambre     SECRET : révélé à la découverte",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("#B0C7CA"))
+	draw_string(f,Vector2(10,size.y-9),"ACTUEL : cyan     ROUTE : or     VERROU : ambre     SECRET : révélé à la découverte",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("#B0C7CA"))
