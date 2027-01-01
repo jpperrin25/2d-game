@@ -37,6 +37,11 @@ var solids: Array[Rect2] = []
 var level: Node2D
 var world_clock := 0.0
 var hud: CanvasLayer
+var radar: RoomRadar
+var screen_decor: ExpeditionScreenDecor
+var signal_label: Label
+var signal_time:=0.0
+var scene_details:=true
 var overlay: Control
 var overlay_box: VBoxContainer
 var overlay_panel: PanelContainer
@@ -258,7 +263,14 @@ func _enter_room(next: String, from: String, exact: Vector2) -> void:
 				break
 	player.reset_for_room(pos)
 	_update_camera(0.0,true)
+	var first_visit:=not run.visited.has(room_id)
 	run.visited[room_id]=true
+	if radar!=null:
+		radar.setup(world,run,room_id)
+		radar.set_player_position(player.position)
+	if signal_label!=null:
+		signal_label.text=EnvironmentalStory.hint(room_id)
+		signal_time=8.0 if first_visit else 4.0
 	screen_flash=.22
 	queue_redraw()
 	_update_hud()
@@ -344,6 +356,7 @@ func _physics_process(dt: float) -> void:
 	world_clock+=dt
 	screen_flash=maxf(0,screen_flash-dt)
 	toast_time=maxf(0,toast_time-dt)
+	if mode=="play": signal_time=maxf(0,signal_time-dt)
 	toast_label.visible=toast_time>0
 	toast_label.modulate.a=minf(1.0,toast_time*2.0)
 	if mode=="play":
@@ -646,6 +659,18 @@ func _build_hud() -> void:
 	controls.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	hud.add_child(controls)
 	gameplay_hud_nodes.append(controls)
+	radar=RoomRadar.new()
+	radar.position=Vector2(23,495)
+	radar.size=Vector2(166,180)
+	hud.add_child(radar)
+	gameplay_hud_nodes.append(radar)
+	signal_label=_label("",14,Color("#BEE8E5"))
+	signal_label.position=Vector2(24,118)
+	signal_label.size=Vector2(342,65)
+	signal_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	signal_label.add_theme_color_override("font_outline_color",Color("#081923"))
+	signal_label.add_theme_constant_override("outline_size",4)
+	hud.add_child(signal_label)
 	overlay=Control.new()
 	overlay.mouse_filter=Control.MOUSE_FILTER_STOP
 	hud.add_child(overlay)
@@ -654,6 +679,8 @@ func _build_hud() -> void:
 	overlay_shade.color=Color("#08131ED8")
 	overlay_shade.size=Vector2(W,H)
 	overlay.add_child(overlay_shade)
+	screen_decor=ExpeditionScreenDecor.new()
+	overlay.add_child(screen_decor)
 	overlay_panel=PanelContainer.new()
 	overlay_panel.position=Vector2(260,105)
 	overlay_panel.size=Vector2(760,510)
@@ -672,7 +699,11 @@ func _update_hud() -> void:
 	if hud==null or player==null:
 		return
 	for control:Control in gameplay_hud_nodes:
-		control.visible=mode not in ["menu","controls"]
+		control.visible=mode=="play"
+	if radar!=null: radar.set_player_position(player.position)
+	if signal_label!=null:
+		signal_label.visible=mode=="play" and signal_time>0 and not signal_label.text.is_empty()
+		signal_label.modulate.a=minf(1,signal_time)
 	title_label.text="ORPHEUS   //   "+room_id+"   •   "+room["name"]
 	hpbar.max_value=run.max_health
 	hpbar.value=player.health
@@ -725,15 +756,25 @@ func _clear_overlay(next: String,title: String,kicker: String) -> void:
 		overlay_box.remove_child(c)
 		c.queue_free()
 	overlay.visible=true
+	screen_decor.configure(next,accent)
 	var cinema:=next=="menu"
 	overlay_shade.color=Color("#08131E7A" if cinema else "#08131ED8")
-	overlay_panel.position=Vector2(72,113) if cinema else Vector2(260,105)
-	overlay_panel.size=Vector2(630,490) if cinema else Vector2(760,510)
-	overlay_box.custom_minimum_size=Vector2(568 if cinema else 710,0)
-	overlay_panel.add_theme_stylebox_override("panel",_style(Color("#102632DC" if cinema else "#132935EC"),Color("#5F9DA8")))
-	var small:=_label(kicker,15,Color("#87DED6"))
+	overlay_panel.position=Vector2(72,100) if cinema else Vector2(260,105)
+	overlay_panel.size=Vector2(655,548) if cinema else Vector2(760,510)
+	overlay_box.custom_minimum_size=Vector2(598 if cinema else 710,0)
+	var dead:=next=="dead"
+	var panel_style:=_style(Color("#211B24F2" if dead else ("#102632EE" if cinema else "#132935F2")),Color("#E5A06F" if dead else "#69B7B4"))
+	panel_style.set_border_width(SIDE_LEFT,3)
+	panel_style.shadow_color=Color("#000000A0")
+	panel_style.shadow_size=14
+	panel_style.content_margin_left=22
+	panel_style.content_margin_right=22
+	panel_style.content_margin_top=20
+	panel_style.content_margin_bottom=16
+	overlay_panel.add_theme_stylebox_override("panel",panel_style)
+	var small:=_label(kicker,14,Color("#E7A47D" if dead else "#87DED6"))
 	overlay_box.add_child(small)
-	var big:=_label(title,36,Color("#E8F4EA"))
+	var big:=_label(title,46 if cinema else 39,Color("#F4EBD8"))
 	big.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	overlay_box.add_child(big)
 	var sep:=HSeparator.new()
@@ -748,16 +789,21 @@ func _button(text: String,fn: Callable,disabled: bool=false) -> void:
 	var b:=Button.new()
 	b.text=text
 	b.disabled=disabled
-	b.custom_minimum_size=Vector2(0,42)
+	b.custom_minimum_size=Vector2(0,46)
+	b.alignment=HORIZONTAL_ALIGNMENT_LEFT
 	b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	b.add_theme_font_size_override("font_size",19)
-	b.add_theme_stylebox_override("normal",_style(Color("#173B49"),Color("#426C7A")))
+	var normal:=_style(Color("#33242B" if mode=="dead" else "#173742"),Color("#A56C58" if mode=="dead" else "#426C7A"))
+	normal.set_border_width(SIDE_LEFT,3)
+	b.add_theme_stylebox_override("normal",normal)
 	b.add_theme_stylebox_override("hover",_style(Color("#245567"),Color("#83E4D6")))
 	b.add_theme_stylebox_override("focus",_style(Color("#1C4657"),Color("#ACFFF1")))
 	b.pressed.connect(fn)
+	var first_enabled:=true
+	for c:Node in overlay_box.get_children():
+		if c is Button and not c.disabled: first_enabled=false
 	overlay_box.add_child(b)
-	if overlay_box.get_child_count()==5 and not disabled:
-		b.grab_focus()
+	if first_enabled and not disabled: b.grab_focus()
 
 func _set_play() -> void:
 	mode="play"
@@ -765,13 +811,20 @@ func _set_play() -> void:
 	_update_hud()
 
 func _show_menu() -> void:
-	_clear_overlay("menu","O R P H E U S","NÉRÉIDE-7    //    LOST SIGNAL    //    V2 ALPHA")
-	_paragraph("Le dernier signal a précédé la catastrophe.\nUne mission de secours devient une enquête sur le Réseau.",21)
-	_button("Nouvelle mission",_new_run)
-	_button("Continuer la mission",_continue_run,not FileAccess.file_exists(save_path))
-	_button("Commandes et systèmes",_show_controls)
+	_clear_overlay("menu","O R P H E U S","NÉRÉIDE-7    //    LOST SIGNAL    //    V2.1 / EXPLORATION")
+	_paragraph("Le signal a précédé la catastrophe.\nNéréide-7 vous attend. Quelque chose y respire encore.",21)
+	_button("01   /   Nouvelle mission",_new_run)
+	_button("02   /   Continuer la mission",_continue_run,not FileAccess.file_exists(save_path))
+	_button("03   /   Commandes et systèmes",_show_controls)
 	_button("Audio : coupé" if audio_muted else "Audio : actif",_toggle_audio)
-	_button("Quitter",func(): get_tree().quit())
+	_button("Décors : enrichis" if scene_details else "Décors : essentiels",_toggle_details)
+	if not OS.has_feature("web"):
+		_button("Quitter",func(): get_tree().quit())
+
+func _toggle_details() -> void:
+	scene_details=not scene_details
+	if mode=="menu": _show_menu()
+	elif mode=="pause": _show_pause()
 
 func _show_controls() -> void:
 	_clear_overlay("controls","Commandes","DOSSIER D'EXPÉDITION")
@@ -781,15 +834,17 @@ func _show_controls() -> void:
 	_button("Menu principal",_show_menu)
 
 func _show_pause() -> void:
-	_clear_overlay("pause","Mission suspendue","RELAIS ARGOS")
-	_button("Reprendre",_set_play)
+	_clear_overlay("pause","Mission suspendue","RELAIS ARGOS  /  LIAISON MAINTENUE")
+	_paragraph(room_id+"  •  "+room["name"]+"   /   "+str(player.health)+" PV",18)
+	_button("Reprendre l'exploration",_set_play)
 	_button("Carte des secteurs",_show_map)
 	_button("Archives collectées",_show_codex)
+	_button("Décors : enrichis" if scene_details else "Décors : essentiels",_toggle_details)
 	_button("Retour au menu (dernière sauvegarde)",_show_menu)
 
 func _show_death() -> void:
-	_clear_overlay("dead","Signal interrompu","ARMURE HORS SERVICE")
-	_paragraph("Votre mémoire d'expédition est synchronisée au dernier relais. Les modules acquis et les archives sauvegardées sont conservés.")
+	_clear_overlay("dead","SIGNAL PERDU","GAME OVER  /  ARMURE HORS SERVICE")
+	_paragraph("Le relais conserve les traces de votre dernière synchronisation. Les modules acquis et les archives sauvegardées vous attendent.")
 	_button("Revenir au checkpoint",_continue_run)
 	_button("Menu principal",_show_menu)
 
@@ -874,6 +929,7 @@ func _draw() -> void:
 	for rect: Rect2 in solids:
 		_draw_terrain(rect)
 	_draw_architecture()
+	if scene_details: _draw_environmental_mark()
 	_draw_hazards()
 	_draw_traversal()
 	for obj: Dictionary in _objects():
@@ -896,6 +952,16 @@ func _draw() -> void:
 		draw_circle(Vector2(x,y),1.0+float(i%3)*.65,Color(accent,.13))
 	if screen_flash>0:
 		draw_rect(Rect2(0,0,world_size.x,world_size.y),Color(accent,screen_flash*.5))
+
+func _draw_environmental_mark() -> void:
+	var mark:=EnvironmentalStory.mark(room_id)
+	if mark.is_empty(): return
+	var spawn:=WorldData.to_vec(room["spawn"])
+	var p:=Vector2(clampf(spawn.x+125,60,world_size.x-310),clampf(spawn.y-145,85,world_size.y-100))
+	var width:=font.get_string_size(mark,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x+18
+	draw_rect(Rect2(p,Vector2(width,27)),Color("#0B2029A8"))
+	draw_line(p,p+Vector2(2,27),Color(accent,.70),2,true)
+	draw_string(font,p+Vector2(9,18),mark,HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color(accent,.83))
 
 func _draw_traversal() -> void:
 	for ladder:Array in room.get("ladders",[]):

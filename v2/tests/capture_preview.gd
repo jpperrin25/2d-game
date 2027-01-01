@@ -72,5 +72,13 @@ func _capture() -> void:
 	for i in range(10): await physics_frame
 	await _shot("B05-tall")
 
+	game._show_pause()
+	game._update_hud()
+	await _shot("pause")
+	game._set_play()
+	game.player.health=0
+	game._show_death()
+	game._update_hud()
+	await _shot("game-over")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(CAPTURE_SAVE))
 	quit(1 if failures>0 else 0)
