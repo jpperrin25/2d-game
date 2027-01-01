@@ -140,5 +140,29 @@ func _run() -> void:
 	await frames(1)
 	Input.action_release("morph")
 	expect(not game.player.morphed and "verrouillée" in game.toast_text,"locked morph gives clear feedback")
+	# Integration with the new enemy grounding: a natural horizontal shot
+	# from the visible cannon still hits a small ordinary enemy on its floor.
+	for entry: Array in [["A01","sentinel"],["B01","mite"]]:
+		game._enter_room(entry[0],"",Vector2.ZERO)
+		await frames(2)
+		var target_enemy: NereideEnemy=null
+		for e: NereideEnemy in game.enemies:
+			if e.kind==entry[1]:
+				target_enemy=e
+				break
+		expect(target_enemy!=null,"live "+str(entry[1])+" encountered")
+		if target_enemy==null:
+			continue
+		var point:=target_enemy.position
+		game.player.reset_for_room(point-Vector2(145,1))
+		game.player.invincible=10
+		game.player.face=1
+		await frames(8)
+		var initial_hp:=target_enemy.hp
+		game.player.fire_timer=0
+		Input.action_press("fire")
+		await frames(30)
+		Input.action_release("fire")
+		expect(target_enemy.hp<initial_hp,"standing cannon can hit actual grounded "+str(entry[1]))
 	print("Cannon and morph v2.3: %d checks, %d failures"%[checks,failures])
 	quit(1 if failures>0 else 0)
