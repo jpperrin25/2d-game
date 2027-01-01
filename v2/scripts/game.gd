@@ -169,9 +169,11 @@ func _setup_inputs() -> void:
 	for action: String in binds:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)
-		for physical: int in binds[action]:
+		for logical: int in binds[action]:
 			var event := InputEventKey.new()
-			event.physical_keycode=physical
+			# The controls menu advertises printed letters, not QWERTY positions.
+			# In particular French M physically occupies the US semicolon key.
+			event.keycode=logical
 			InputMap.action_add_event(action,event)
 	var joy: Dictionary = {"jump":JOY_BUTTON_A,"fire":JOY_BUTTON_X,"interact":JOY_BUTTON_Y,
 		"dash":JOY_BUTTON_B,"morph":JOY_BUTTON_LEFT_SHOULDER,"missile":JOY_BUTTON_RIGHT_SHOULDER,
