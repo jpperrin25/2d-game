@@ -93,7 +93,7 @@ func _draw() -> void:
 		var visited:=progress.visited.has(rid)
 		var here:=rid==current_id
 		var on_route:=highlighted_route.has(rid)
-		var title:String=rid+"  "+String(campaign["rooms"][rid]["name"]) if visited else rid+"  ?"
+		var title:String=rid+"  "+String(campaign["rooms"][rid]["name"]) if visited or on_route else rid+"  ?"
 		draw_rect(rect,Color("#265357") if here else (Color("#203D47") if visited else Color("#162B36")))
 		draw_rect(rect,Color("#A9FFF1") if here else (Color("#F9D58A") if on_route else (Color("#6C9FA2") if visited else Color("#395660"))),false,2.0)
 		draw_string(f,rect.position+Vector2(8,19),_fit_text(f,title,rect.size.x-20.0,12),HORIZONTAL_ALIGNMENT_LEFT,int(rect.size.x-16.0),12,Color("#E3F8F3") if visited else Color("#8BA5AD"))

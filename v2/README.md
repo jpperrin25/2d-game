@@ -1,4 +1,4 @@
-# ORPHEUS — Néréide-7 / Lost Signal V2.1 alpha
+# ORPHEUS — Néréide-7 / Lost Signal V2.2 alpha
 
 Reconstruction personnelle **Godot 4.8 / GDScript**, distincte de la V1 Epitech Java/LibGDX conservée sur la branche archive/v1-epitech. Moteur de rendu Compatibility, cible matériel modeste ; le HP a rendu via llvmpipe logiciel, pas de benchmark annoncé. Campagne courte originale : la station de surface, le Nacre, Cryostase et le Réseau profond. 20 salles (dont 4 secrètes), 5 rencontres de boss dont les 3 canons historiques; retour en arrière, 5 modules (dont filin magnétique), quatre clés/terminaux séparés, arsenal fictif, archives, trois extensions PV et sauvegarde locale. La V2 alpha n'est pas une production commerciale achevée.
 
@@ -55,4 +55,12 @@ godot --headless --path v2 --export-release Web "$PWD/v2/build/web/index.html"
 python3 -m http.server 8000 --directory v2/build/web
 ```
 
-Ouvrir http://localhost:8000/ ; le preset ne requiert pas de threads/Cross-Origin-Isolation. En production servir en HTTPS avec MIME application/wasm. Le dossier build est ignoré du dépôt source ; le portfolio héberge le paquet compilé, en chargement volontaire. Sauvegardes propres à l’origine et au navigateur ; aucune synchronisation serveur ni multijoueur. La version clavier/manette est testée sous Chromium, pas encore jouée sur iOS ou manette physique.
+Ouvrir http://localhost:8000/ ; le preset ne requiert pas de threads/Cross-Origin-Isolation. En production servir en HTTPS avec MIME application/wasm. Le dossier build est ignoré du dépôt source ; le portfolio héberge le paquet compilé, en chargement volontaire. Sauvegardes propres à l’origine et au navigateur ; aucune synchronisation serveur ni multijoueur. Commandes tactiles multi-touch, activées automatiquement sur écran tactile ou manuellement depuis les menus. Paysage recommandé ; pas encore de playtest sur un iPhone réel ou une manette physique.
+
+## V2.2 — campagne, combats, conduits et ergonomie
+
+- `campaign_guide.gd` : treize objectifs, quatre actes et transmissions qui se débloquent selon la progression réelle. Calcul de chemin sur les portes ouvertes (BFS), radar avec cible, balises et route dorée dans l’atlas. Le journal garde les transmissions accessibles sans dévoiler les secrets.
+- `morph_tunnels: [[x,largeur,hauteur_libre]]` : six passages dont le plafond est physique. L’armure debout ne passe pas ; la boule compacte passe ; la remise debout est refusée tant que le plafond l’obstrue. Les cloisons ne peuvent être franchies par un saut ou un dash debout.
+- Les cinq boss possèdent trois tiers de santé et quinze attaques distinctes au total : anticipation visible, attaque, récupération et mutation. Des fenêtres permettent de contre-attaquer. La mort masque le sprite, les particules signalent la défaite et le moteur conserve les références nécessaires à l’attribution de récompense.
+- Les sorties en fin d’échelle vérifient la plateforme voisine, la place disponible et la collision du personnage ; on peut avancer à gauche ou à droite sans sauter. 
+- Les commandes clavier sont affichées en deux colonnes depuis le menu et la pause. Le tactile peut contrôler simultanément mouvement, saut et tir et relâche les entrées en pause ou lors d'une annulation/focus perdu.

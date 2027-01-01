@@ -1,6 +1,6 @@
 # ORPHEUS — Néréide-7 / Lost Signal
 
-**V2.1 alpha personnelle · Godot 4.8 · GDScript**
+**V2.2 alpha personnelle · Godot 4.8 · GDScript**
 
 Une station scientifique silencieuse, un réseau organique incompris, des archives contradictoires. ORPHEUS est un metroidvania 2D original dont l'exploration repose sur des capacités, des connexions et le retour dans les anciennes salles.
 
@@ -8,7 +8,7 @@ Une station scientifique silencieuse, un réseau organique incompris, des archiv
 
 ## Jouer en ligne
 
-[ORPHEUS dans le portfolio](https://jpperrin25.github.io/html/projet-metroidvania.html#gm-live) — export Web Godot, jeu individuel local au navigateur. Pas de service multijoueur et pas de compte. Ordinateur conseillé (clavier/manette).
+[ORPHEUS dans le portfolio](https://jpperrin25.github.io/html/projet-metroidvania.html#gm-live) — export Web Godot, jeu individuel local au navigateur. Pas de service multijoueur et pas de compte. Clavier/manette ou commandes tactiles (paysage recommandé ; appareil iOS physique non testé).
 
 ## Jouer localement
 
@@ -22,7 +22,7 @@ Sur Linux x86_64, depuis ce dépôt :
 Le script installe un moteur Godot portable officiel et vérifie son SHA-512. Si Godot 4.8 est déjà installé, on peut ouvrir `v2/project.godot` et lancer F5 directement ou définir `GODOT_BIN`.
 
 - Clavier : Q/D ou A/D/flèches, espace saut, F tir, E interaction, TAB carte, I archives, Esc pause, V audio, Z/S ou Haut/Bas échelles, G maintenu grappin après Basalte.
-- Les commandes complètes (dash, morphose, tir chargé, manette) sont dans le menu.
+- Les commandes complètes sont dans le menu principal et la pause. Sur téléphone, sélection automatique ou manuelle du tactile.
 - Aucun service cloud ni compte nécessaire pour jouer. Sauvegarde locale ; le jeu ne collecte pas de données.
 
 ## Première campagne V2
@@ -33,7 +33,7 @@ Le script installe un moteur Godot portable officiel et vérifie son SHA-512. Si
 | Défis | 5 boss, 5 modules, 4 clés/terminaux indépendants, 4 secrets, 20 archives |
 | Graphismes | 4 fonds panoramiques originaux, 13 sprites de base, 8 poses de déplacement, 4 matières de terrain, 14 décors à couches, 10 icônes |
 | Son | 4 ambiances environnementales et 6 effets originaux, désactivables |
-| Systèmes | Combat fictif, projectiles, sauts/plateformes, échelles et grappin, caméra, radar circulaire et carte graphique, codex, sauvegarde |
+| Systèmes | Combat fictif à trois phases, sauts/plateformes, échelles avec sortie naturelle, six conduits Morphose, grappin, guidage, journal, radar, atlas, sauvegarde |
 
 ## Recette et extension
 
@@ -42,7 +42,7 @@ Le script installe un moteur Godot portable officiel et vérifie son SHA-512. Si
 python3 -B v2/tools/world_report.py --output v2/docs/atlas-maps.html
 ```
 
-Recette automatisée : 122 assertions moteur, 44 assertions d’interface/récit, 29 assertions de profondeur, 6 tests du monde et 5 tests d’assets (206 vérifications). Les tests de moteur simulent des entrées, des interactions et un accès préparé aux salles ; ils ne sont pas un playthrough humain complet. La carte et les captures sont des preuves de l’alpha et non des promesses de produit commercial fini.
+Recette automatisée : voir les résultats V2.2 dans le document de validation, dont les tests spécifiques aux phases des boss, aux conduits, aux échelles, au guidage et au tactile. Les tests de moteur simulent des entrées, des interactions et un accès préparé aux salles ; ils ne sont pas un playthrough humain complet. La carte et les captures sont des preuves de l’alpha et non des promesses de produit commercial fini.
 
 Les dossiers [v2/README.md](v2/README.md), [audit et direction](v2/docs/AUDIT-ET-DIRECTION-V2.md), [recette](v2/docs/VALIDATION-ALPHA.md) et [atlas de conception](v2/docs/atlas-maps.html) décrivent l'architecture et la façon d'ajouter un biome, des pièces et des accès depuis le registre de données.
 
