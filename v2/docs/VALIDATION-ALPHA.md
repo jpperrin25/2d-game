@@ -27,3 +27,14 @@ Le jeu est une alpha jouable, pas une production commerciale achevée. Les anima
 - Sorties latérales d’échelles contrôlées par les collisions, sans téléportation ni saut obligatoire ; tests des obstacles et absence de plateforme.
 - Guidage de treize objectifs, quatre actes, journal de transmissions et itinéraire des accès réellement ouverts. Tableau des commandes et interface tactile multi-touch.
 - Recette native avec entrées simulées et états de progression préparés, sauvegardes isolées. Les captures sont des vues du moteur ; aucun playthrough humain intégral ou mesure de performances, et aucun appareil iOS physique testé.
+
+
+## V2.3 — retours de jeu, pouvoirs et enquête
+
+- **742 vérifications automatisées réussies**, zéro échec : 125 moteur, 44 exploration/interface, 29 profondeur, 21 objectifs/route, 9 tactile, 44 conduits, 160 scénarios de boss, 13 échelles, 7 clavier logique, 44 canon/morphose, 121 ennemis ordinaires, 62 indices/portes, 20 traversées physiques, 32 signatures des boss, 6 monde et 5 assets.
+- Le retour utilisateur en B02 a exposé le décalage entre code physique QWERTY et M français. Le premier test échouait quatre fois avant correction ; sept contrôles réels d'événements clavier passent après correction.
+- Le canon tire depuis la bouche visible, avec recul et flash, en quatre directions ; les assertions vérifient également des impacts sur deux ennemis ordinaires au sol. La morphose est une sphère blindée originale en rotation, compatible avec les plafonds de 30–32 unités.
+- Les sept familles ordinaires ont des attaques distinctes et les cinq gardiens préfigurent leurs pouvoirs : rebonds d'Aeralith, compression basse de Kérak, coque cryostable d'Iskra, attraction magnétique et impact de Basalte, charge résonante de l'Écho. La fissure de Basalte est un effet temporaire, non une destruction permanente de la scène.
+- Progression : 15 objectifs, quatre biomes et 20 salles, 20 archives, quatre secrets à indices et quatre extensions PV. Les parcours frais A04/A05, le portail de B01 et la galerie de C04 avant Basalte sont testés par de vraies entrées de déplacement, saut, échelle et interaction ; combat isolé pour ces scénarios. Le passage B05 de C01 est déplacé sur une terrasse distincte : C02 et B05 distants de 367 unités, minimum de 259 unités entre portes dans toute la campagne. Les anciennes sauvegardes restent compatibles.
+- 20 captures 1280 × 720 du moteur, dont la sphère, le tir et le signal d'attaque ordinaire. Les vues de recette initialisent des états de progression représentatifs : elles ne constituent pas une partie complète filmée.
+- La difficulté, la lisibilité subjective, la compatibilité Safari/iPhone physique et le playtest intégral restent à vérifier avec un joueur.
