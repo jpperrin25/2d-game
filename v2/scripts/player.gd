@@ -26,6 +26,9 @@ var jump_sprite: Texture2D
 var land_sprite: Texture2D
 var land_timer := 0.0
 var climb_ladder: Array = []
+var mantle_active := false
+var mantle_target := Vector2.ZERO
+var mantle_timeout := 0.0
 var grapple_active := false
 var grapple_anchor := Vector2.ZERO
 var grapple_cooldown := 0.0
@@ -66,6 +69,7 @@ func reset_for_room(pos: Vector2) -> void:
 	dash_timer = 0.0
 	land_timer = 0.0
 	climb_ladder.clear()
+	mantle_active = false
 	grapple_active = false
 	grapple_cooldown = 0.0
 	invincible = maxf(invincible, .25)
@@ -98,6 +102,7 @@ func damage(amount: int, from_x: float) -> void:
 	health = maxi(0, health-amount)
 	invincible = 0.85
 	hurt_flash = 0.16
+	mantle_active = false
 	climb_ladder = []
 	grapple_active = false
 	grapple_cooldown = .30
@@ -136,6 +141,7 @@ func step(dt: float) -> void:
 	if absf(horizontal) > .05:
 		face = signf(horizontal)
 	if Input.is_action_just_pressed("morph") and state.has("morph"):
+		mantle_active = false
 		climb_ladder = []
 		grapple_active = false
 		if morphed:
@@ -148,6 +154,7 @@ func step(dt: float) -> void:
 			game.spawn_effect(position-Vector2(0,15),Color("#A1F4C8"),8)
 		_set_shape(morphed)
 	if Input.is_action_just_pressed("dash") and dash_cooldown <= 0.0 and energy >= 18.0:
+		mantle_active = false
 		climb_ladder = []
 		grapple_active = false
 		dash_timer = .14
@@ -213,6 +220,11 @@ func step(dt: float) -> void:
 func _traversal_step(dt: float, horizontal: float) -> bool:
 	if morphed:
 		return false
+	if mantle_active:
+		if Input.is_action_just_pressed("jump") or Input.is_action_just_pressed("grapple"):
+			mantle_active=false
+		else:
+			return _step_mantle(dt)
 	if state.has("grapple") and Input.is_action_just_pressed("grapple") and grapple_cooldown<=0.0 and energy>=12.0:
 		var target:Vector2=game.find_grapple_anchor(position+Vector2(0,-25),GRAPPLE_RANGE)
 		if target.is_finite():
@@ -254,6 +266,12 @@ func _traversal_step(dt: float, horizontal: float) -> bool:
 		return true
 	var top:=float(climb_ladder[1])
 	var bottom:=float(climb_ladder[2])
+	# At the final rung, stepping toward an adjacent physical ledge uses a
+	# short collision-checked mantle. Works with up still held or released.
+	if absf(horizontal)>.15 and vertical<.15 and position.y<=top+3.0:
+		if _start_ladder_mantle(signf(horizontal),top):
+			climb_ladder=[]
+			return _step_mantle(dt)
 	if absf(horizontal)>.15 and absf(vertical)<.15:
 		climb_ladder=[]
 		velocity.x=horizontal*260.0
@@ -266,6 +284,55 @@ func _traversal_step(dt: float, horizontal: float) -> bool:
 	air_jump_used=false
 	grace=0.0
 	buffer=0.0
+	return true
+
+# The player may climb out only from the last rung, toward a real nearby
+# platform at the ladder's height. Prefer the closest compatible platform.
+# Test clearance at the exact standing collider dimensions, including the
+# tiny lift that keeps the feet off the side of the solid during crossing.
+func _start_ladder_mantle(direction: float, top: float) -> bool:
+	var best_distance:=72.0
+	var target:=Vector2(INF,INF)
+	for ledge:Rect2 in game.solids:
+		if ledge.size.x<36.0 or absf(ledge.position.y-top)>4.0:
+			continue
+		var edge:=ledge.position.x if direction>0 else ledge.end.x
+		var gap:float=(edge-position.x)*direction
+		if gap < -1.0 or gap>54.0:
+			continue
+		var candidate:=Vector2(edge+direction*19.0,ledge.position.y-2.0)
+		var distance:=absf(candidate.x-position.x)
+		if distance>=best_distance:
+			continue
+		var vertical_move:=Vector2(0,candidate.y-position.y)
+		if test_move(transform,vertical_move):
+			continue
+		var lifted:=transform.translated(vertical_move)
+		if test_move(lifted,Vector2(candidate.x-position.x,0)):
+			continue
+		best_distance=distance
+		target=candidate
+	if not target.is_finite():
+		return false
+	mantle_target=target
+	mantle_active=true
+	mantle_timeout=.48
+	grace=0.0
+	buffer=0.0
+	return true
+
+func _step_mantle(dt:float) -> bool:
+	mantle_timeout-=dt
+	var offset:=mantle_target-position
+	if mantle_timeout<=0.0 or (absf(offset.x)<.4 and absf(offset.y)<.4):
+		mantle_active=false
+		return false # ordinary gravity lands on the target ledge
+	# Lift first, then move sideways. Both phases use move_and_slide normally;
+	# no position assignment, no skipping collisions, no mid-air mantle.
+	if absf(offset.y)>.4:
+		velocity=Vector2(0,clampf(offset.y/dt,-180.0,180.0))
+	else:
+		velocity=Vector2(clampf(offset.x/dt,-260.0,260.0),0)
 	return true
 
 func _draw() -> void:
